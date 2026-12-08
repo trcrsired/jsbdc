@@ -1,9 +1,8 @@
-const VERSION = '2026-12-08-5';
+const VERSION = '2026-12-08-9';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 
 const CORE = [
   './',
-  './index.html',
   './app.js',
   './app.css',
   './manifest.webmanifest',
@@ -72,10 +71,17 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
+    const scopePath = new URL(self.registration.scope).pathname;
+    if (new URL(request.url).pathname !== scopePath) return;
     event.respondWith(
       (async () => {
-        const cached = await caches.match('./index.html');
-        return cached || fetch(request);
+        const cached = await caches.match('./');
+        if (cached) return cached;
+        try {
+          return await fetch(request);
+        } catch {
+          return new Response('Offline', { status: 503, statusText: 'Offline' });
+        }
       })(),
     );
     return;

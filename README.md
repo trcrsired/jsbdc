@@ -38,7 +38,7 @@
 
 - **纯静态 HTML / CSS / JavaScript**，无 React、无 TypeScript、无 npm 构建步骤
 - 单页应用：只加载 `index.html` 一次，所有页面（复习、词库、成绩、测验、设置等）都是应用内视图
-- **URL 始终是应用根路径**（`/` 或 `/jsbdc/`），不会出现 `/review.html`、`/review` 之类的独立页面
+- **URL 始终是应用根路径**（`/` 或 `/jsbdc/`），所有页面都是应用内视图，不会产生新的 HTML 或路径
 - IndexedDB 保存学习记录与成绩，localStorage 保存设置、队列和测验结果
 - 原生 Service Worker 预缓存应用和全部词库，离线可用
 - 浏览器 Web Speech API 负责 WebTTS；英语可选有道在线发音
@@ -47,15 +47,17 @@
 
 `docs/` 目录就是完整应用，不需要安装依赖或构建。
 
-- **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`；`_redirects` 已配置 `/* /index.html 200` 的 SPA 回退。
-- **GitHub Pages**：发布 `main` 分支的 `/docs` 目录；`404.html` 与 `.nojekyll` 用于直接访问和 PWA 路由。
+- **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`。
+- **GitHub Pages**：发布 `main` 分支的 `/docs` 目录；`.nojekyll` 保留。
 - 本地预览：
 
 ```bash
 python3 -m http.server 8080 -d docs
 ```
 
-直接访问 `/` 即可。`/review/`、`/score/` 等目录只是直接访问时的入口（避免 404），加载后前端仍会切换视图，并把地址栏归一化回应用根路径。
+`docs/` 里**只有一个 HTML 文件**：`docs/index.html`。所有页面（复习、词库、成绩、测验、设置等）都是这个 HTML 里的应用内视图，由 JavaScript 切换。
+
+应用 URL 始终是 `/`（GitHub Pages 为 `/jsbdc/`）。Service Worker 只缓存 `./` 和静态资源，不处理其他路径。
 
 ## 词库数据
 

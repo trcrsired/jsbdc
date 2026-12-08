@@ -3171,19 +3171,7 @@ const render = () => {
 
 /* ---------- 导航 ---------- */
 
-const initialView = () => {
-  let path = location.pathname;
-  const base = APP_BASE.pathname;
-  if (path + '/' === base) path = '';
-  else if (path.startsWith(base)) path = path.slice(base.length);
-  path = path
-    .replace(/\/index\.html$/i, '')
-    .replace(/\.html$/i, '')
-    .replace(/^\/+|\/+$/g, '');
-  const first = path.split('/')[0];
-  if (VIEWS.has(first)) return first;
-  return settings.userBookId ? 'review' : 'select-book';
-};
+const initialView = () => (settings.userBookId ? 'review' : 'select-book');
 
 const afterViewEnter = (view) => {
   if (view === 'select-book') {
@@ -3322,6 +3310,124 @@ const putInChunks = async (store, values, size = 800) => {
   }
 };
 
+const idleExam = () => ({
+  phase: 'idle',
+  bookId: null,
+  words: [],
+  index: 0,
+  revealed: false,
+  results: {},
+  busy: false,
+});
+
+const reloadAfterImport = async () => {
+  applyTheme();
+  document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
+  state.examRecords = readExamRecords();
+  state.exam = idleExam();
+  state.promptShown = false;
+  state.details = null;
+  state.entry = null;
+  state.entryWord = null;
+  state.entryLoading = false;
+
+  const bookId = Number(settings.userBookId) || 0;
+  const book = state.books.find((item) => item.id === bookId);
+
+  if (!book) {
+    state.currentBook = null;
+    state.words = {};
+    state.wordOrder = [];
+    state.queue = [];
+    state.currentWord = null;
+    state.scores = [];
+    state.todayScore = 0;
+    state.currentScore = 0;
+    state.completedRatio = 0;
+    state.ready = true;
+    state.busy = false;
+    state.view = 'select-book';
+    render();
+    history.replaceState({ view: state.view, depth: 0 }, '', APP_BASE.pathname);
+    navigationDepth = 0;
+    void loadBookDetails();
+    return true;
+  }
+
+  state.view = 'review';
+  state.ready = false;
+  state.loadMessage = t('loading.book', { name: bookName(book) });
+  state.busy = false;
+  render();
+
+  try {
+    if (state.currentBook?.id === book.id && state.wordOrder.length > 0) {
+      // 同一本书：复用已加载的词表，只重新读取学习记录，避免二次网络请求。
+      const relation = state.wordOrder;
+      const existing = await storeBulkGet('userWords', relation);
+      const now = Date.now();
+      const words = {};
+      relation.forEach((word, index) => {
+        words[word] = existing[index] ?? createRecord(word, now);
+      });
+      state.currentBook = book;
+      state.words = words;
+      const currentScore = computeCurrentScore(words);
+      const { scores, todayScore } = await initScoresForBook(book.id, currentScore);
+      state.scores = scores;
+      state.todayScore = todayScore;
+      state.currentScore = currentScore;
+      state.completedRatio =
+        book.count > 0 ? (currentScore / book.count) * 100 : 0;
+      state.queue = readQueue(book.id).filter((word) => Boolean(words[word]));
+      state.reviewMode = 'ask';
+      state.markKnown = false;
+      state.entry = null;
+      state.entryWord = null;
+      state.entryLoading = false;
+      state.lastAutoPlayed = null;
+      state.ready = true;
+      state.busy = false;
+      await ensureQueue();
+      render();
+      maybeAutoPlay();
+      setTimeout(maybePromptExam, 120);
+    } else {
+      await loadBook(book.id);
+      state.view = 'review';
+      state.ready = true;
+      state.busy = false;
+      render();
+    }
+  } catch (error) {
+    state.ready = true;
+    state.busy = false;
+    state.view = 'select-book';
+    state.currentBook = null;
+    state.words = {};
+    state.wordOrder = [];
+    state.queue = [];
+    state.currentWord = null;
+    state.scores = [];
+    state.todayScore = 0;
+    state.currentScore = 0;
+    state.completedRatio = 0;
+    render();
+    showToast(
+      error instanceof Error ? error.message : t('book.loadFailed'),
+      'error',
+    );
+    history.replaceState({ view: state.view, depth: 0 }, '', APP_BASE.pathname);
+    navigationDepth = 0;
+    return false;
+  }
+
+  history.replaceState({ view: state.view, depth: 0 }, '', APP_BASE.pathname);
+  navigationDepth = 0;
+  render();
+  return true;
+};
+
 const handleImportFile = async (file) => {
   if (!file) return;
   const input = document.getElementById('importFile');
@@ -3406,8 +3512,8 @@ const handleImportFile = async (file) => {
       renderOverlays();
     }
 
-    showToast(t('profile.imported'), 'success');
-    setTimeout(() => location.reload(), 700);
+    const loaded = await reloadAfterImport();
+    if (loaded) showToast(t('profile.imported'), 'success');
   } catch (error) {
     state.importing = false;
     renderOverlays();
