@@ -1,4 +1,4 @@
-const VERSION = '2026-12-08-9';
+const VERSION = '2026-12-08-10';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 
 const CORE = [
@@ -46,8 +46,33 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      const urls = [...new Set([...CORE, ...(await dataUrls())])];
-      await cache.addAll(urls);
+      const urls = [...CORE];
+      try {
+        urls.push(...(await dataUrls()));
+      } catch (error) {
+        console.error('dataUrls failed', error);
+      }
+      const failed = [];
+      for (const url of [...new Set(urls)]) {
+        try {
+          await cache.add(url);
+        } catch (error) {
+          failed.push(url);
+        }
+      }
+      if (failed.length) {
+        const failedUrl = new URL('./_sw-failed.json', self.registration.scope);
+        await cache.put(
+          failedUrl,
+          new Response(JSON.stringify(failed), {
+            headers: { 'content-type': 'application/json' },
+          }),
+        );
+        const clients = await self.clients.matchAll();
+        for (const client of clients) {
+          client.postMessage({ type: 'SW_CACHE_FAILED', failed });
+        }
+      }
     })(),
   );
 });
