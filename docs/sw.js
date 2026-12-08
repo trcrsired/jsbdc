@@ -1,4 +1,4 @@
-const VERSION = '2026-12-08-10';
+const VERSION = '2026-12-08-11';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 
 const CORE = [
@@ -29,10 +29,41 @@ const CORE = [
   './assets/voice-yes.webp',
 ];
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const fetchJson = async (url, attempts = 4) => {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      const response = await fetch(url, { cache: 'no-store' });
+      if (response.ok) return response.json();
+      lastError = new Error(`HTTP ${response.status}`);
+    } catch (error) {
+      lastError = error;
+    }
+    await sleep(250 * (attempt + 1));
+  }
+  throw lastError;
+};
+
+const addWithRetry = async (cache, url, attempts = 4) => {
+  let lastError;
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    try {
+      await cache.add(url);
+      return;
+    } catch (error) {
+      lastError = error;
+    }
+    await sleep(300 * (attempt + 1));
+  }
+  throw lastError;
+};
+
 const dataUrls = async () => {
   const [books, index] = await Promise.all([
-    fetch('./data/books.json').then((response) => response.json()),
-    fetch('./data/dictionary/index.json').then((response) => response.json()),
+    fetchJson('./data/books.json'),
+    fetchJson('./data/dictionary/index.json'),
   ]);
   return [
     './data/books.json',
@@ -55,7 +86,7 @@ self.addEventListener('install', (event) => {
       const failed = [];
       for (const url of [...new Set(urls)]) {
         try {
-          await cache.add(url);
+          await addWithRetry(cache, url);
         } catch (error) {
           failed.push(url);
         }
