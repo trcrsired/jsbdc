@@ -15,7 +15,7 @@ export default {
         return new Response('Method Not Allowed', { status: 405, headers: cors });
       }
       const word = (url.searchParams.get('word') || '').trim();
-      if (!word || word.length > 80) {
+      if (!word || word.length > 300) {
         return new Response('Bad word', { status: 400, headers: cors });
       }
       const language = url.searchParams.get('le') === 'ja' ? 'ja' : 'en';
