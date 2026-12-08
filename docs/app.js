@@ -5,7 +5,7 @@
    单页应用：只在 /（或 /jsbdc/）加载一次，所有页面都是视图
    ============================================================ */
 
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.1';
 const FEEDBACK_EMAIL = 'derekxu416@hotmail.com';
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
@@ -350,6 +350,16 @@ const STRINGS = {
     'voice.japaneseNote':
       '选择有道发音时，日语单词、相关词和例句会使用有道日语发音（le=ja），点击朗读时缓存到 OPFS；接口失败自动改用浏览器 ja-JP 语音。',
     'voice.testJa': '试听 こんにちは',
+    'voice.russianTitle': '俄语发音',
+    'voice.russianNote':
+      '选择有道发音时，俄语单词、相关词和例句会使用有道俄语音频（le=ru），点击朗读时缓存到 OPFS；接口失败自动改用浏览器 ru-RU 语音。',
+    'voice.testRu': '试听 привет',
+    'voice.arabicTitle': '阿拉伯语发音',
+    'voice.arabicNote':
+      '阿拉伯语只使用浏览器 ar-SA 语音（WebTTS），不提供有道发音和离线语音包；请先在系统中安装阿拉伯语语音。',
+    'voice.testAr': '试听 مرحبا',
+    'voice.packArabic':
+      '阿拉伯语使用浏览器 ar-SA 语音，不提供有道离线语音包。',
     'voice.youdaoFallback': '有道发音不可用，已改用浏览器语音',
     'voice.packTitle': '离线语音包',
     'voice.packDesc':
@@ -658,6 +668,16 @@ const STRINGS = {
     'voice.japaneseNote':
       'When Youdao is selected, Japanese words, related words and examples use Youdao Japanese audio (le=ja), cached in OPFS when read; fallback to browser ja-JP on failure.',
     'voice.testJa': 'Test こんにちは',
+    'voice.russianTitle': 'Russian speech',
+    'voice.russianNote':
+      'When Youdao is selected, Russian words, related words and examples use Youdao Russian audio (le=ru), cached in OPFS when read; fallback to browser ru-RU on failure.',
+    'voice.testRu': 'Test привет',
+    'voice.arabicTitle': 'Arabic speech',
+    'voice.arabicNote':
+      'Arabic uses browser ar-SA WebTTS only. Youdao audio and offline audio packs are not offered for Arabic; install an Arabic system voice first.',
+    'voice.testAr': 'Test مرحبا',
+    'voice.packArabic':
+      'Arabic uses browser ar-SA WebTTS; no Youdao offline audio pack is available.',
     'voice.youdaoFallback': 'Youdao audio unavailable; using browser speech',
     'voice.packTitle': 'Offline audio pack',
     'voice.packDesc':
@@ -813,6 +833,19 @@ const BOOK_NAMES = {
   45: { zh: 'JLPT N3', en: 'JLPT N3' },
   46: { zh: 'JLPT N2', en: 'JLPT N2' },
   47: { zh: 'JLPT N1', en: 'JLPT N1' },
+  51: { zh: '俄语 TORFL A1', en: 'TORFL A1' },
+  52: { zh: '俄语 TORFL A2', en: 'TORFL A2' },
+  53: { zh: '俄语 TORFL B1', en: 'TORFL B1' },
+  54: { zh: '俄语 TORFL B2', en: 'TORFL B2' },
+  55: { zh: '俄语 TORFL C1', en: 'TORFL C1' },
+  56: { zh: '俄语 TORFL C2', en: 'TORFL C2' },
+  61: { zh: '阿拉伯语 CEFR A1', en: 'Arabic CEFR A1' },
+  62: { zh: '阿拉伯语 CEFR A2', en: 'Arabic CEFR A2' },
+  63: { zh: '阿拉伯语 CEFR B1', en: 'Arabic CEFR B1' },
+  64: { zh: '阿拉伯语 CEFR B2', en: 'Arabic CEFR B2' },
+  65: { zh: '阿拉伯语 CEFR C1', en: 'Arabic CEFR C1' },
+  66: { zh: '阿拉伯语 CEFR C2', en: 'Arabic CEFR C2' },
+  67: { zh: '阿拉伯语 综合词汇', en: 'Arabic Vocabulary' },
 };
 
 const t = (key, params) => {
@@ -947,6 +980,8 @@ const dictGroupForWord = (word, language = 'en') => {
   const first = [...String(word || '')][0] || '';
   const code = first.codePointAt(0) ?? 0;
   if (language === 'ja') return `ja-${code % DICT_GROUP_COUNT}`;
+  if (language === 'ru') return `ru-${code % DICT_GROUP_COUNT}`;
+  if (language === 'ar') return `ar-${code % DICT_GROUP_COUNT}`;
   const lower = first.toLowerCase();
   return /^[a-z]$/.test(lower) ? lower : `ja-${code % DICT_GROUP_COUNT}`;
 };
@@ -1019,15 +1054,32 @@ const pickVoice = (lang, voiceUri) => {
   );
 };
 
+// Youdao supports Japanese (le=ja) and Russian (le=ru) dictionary audio.
+// Arabic sentence audio is unreliable, so Arabic deliberately uses WebTTS only.
+const youdaoLanguage = (language) => {
+  if (language === 'ja') return 'ja';
+  if (language === 'ru') return 'ru';
+  return null;
+};
+
+const canUseYoudao = (language) => youdaoLanguage(language) !== null;
+
+const canPronounce = (language) =>
+  speechSupported() || (canUseYoudao(language) && audioSupported());
+
 const speechLang = (language, type) => {
   if (language === 'ja') return 'ja-JP';
+  if (language === 'ru') return 'ru-RU';
+  if (language === 'ar') return 'ar-SA';
   return type === 'uk' ? 'en-GB' : 'en-US';
 };
 
-const youdaoUrl = (word, type, language) =>
-  `${YOUDAO_BASE}?audio=${encodeURIComponent(word)}&type=${
+const youdaoUrl = (word, type, language) => {
+  const le = youdaoLanguage(language);
+  return `${YOUDAO_BASE}?audio=${encodeURIComponent(word)}&type=${
     type === 'uk' ? 1 : 2
-  }${language === 'ja' ? '&le=ja' : ''}`;
+  }${le ? `&le=${le}` : ''}`;
+};
 
 const releasePackedUrl = () => {
   if (!packedObjectUrl) return;
@@ -1076,7 +1128,7 @@ const speakWord = (word, language = 'en', options = {}) => {
   const value = String(word || '').trim();
   if (!value) return false;
 
-  if (!options.skipPack) {
+  if (!options.skipPack && language !== 'ar') {
     void speakPacked(value, language, request).then((played) => {
       if (!played && request === speechRequestToken) {
         speakWord(value, language, { ...options, skipPack: true });
@@ -1087,7 +1139,8 @@ const speakWord = (word, language = 'en', options = {}) => {
 
   const silent = options.silent === true;
   const type = options.type ?? settings.pronunciationType;
-  const engine = options.engine ?? settings.pronunciationEngine;
+  const engine =
+    language === 'ar' ? 'webtts' : options.engine ?? settings.pronunciationEngine;
 
   if (engine === 'webtts') {
     releasePackedUrl();
@@ -1104,7 +1157,8 @@ const speakWord = (word, language = 'en', options = {}) => {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(value);
     utterance.lang = speechLang(language, type);
-    utterance.rate = language === 'ja' ? 0.9 : 0.95;
+    utterance.rate =
+      language === 'ja' || language === 'ar' || language === 'ru' ? 0.9 : 0.95;
     const voice = pickVoice(utterance.lang, settings.webttsVoiceUri);
     if (voice) utterance.voice = voice;
     utterance.onerror = (event) => {
@@ -1200,8 +1254,9 @@ const speakTextWebTts = (value, language, silent = false) => {
   }
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(value);
-  utterance.lang = language === 'ja' ? 'ja-JP' : 'en-US';
-  utterance.rate = language === 'ja' ? 0.9 : 0.95;
+  utterance.lang = speechLang(language, 'us');
+  utterance.rate =
+    language === 'ja' || language === 'ar' || language === 'ru' ? 0.9 : 0.95;
   const voice = pickVoice(utterance.lang, settings.webttsVoiceUri);
   if (voice) utterance.voice = voice;
   window.speechSynthesis.speak(utterance);
@@ -1209,6 +1264,7 @@ const speakTextWebTts = (value, language, silent = false) => {
 };
 
 const speakYoudaoText = async (value, language, request) => {
+  if (!canUseYoudao(language)) return false;
   if (request !== speechRequestToken) return true;
   const cached = await getPhraseAudioFile(language, value);
   if (cached) {
@@ -1220,7 +1276,7 @@ const speakYoudaoText = async (value, language, request) => {
   try {
     const response = await fetch(
       `${AUDIO_PACK_API}?word=${encodeURIComponent(value)}&le=${
-        language === 'ja' ? 'ja' : 'en'
+        youdaoLanguage(language) ?? 'en'
       }&type=2`,
     );
     if (!response.ok) return false;
@@ -1240,7 +1296,7 @@ const speakText = (text, language = 'en') => {
   const value = String(text || '').trim();
   if (!value) return false;
 
-  if (settings.pronunciationEngine !== 'youdao') {
+  if (settings.pronunciationEngine !== 'youdao' || !canUseYoudao(language)) {
     speakTextWebTts(value, language);
     return true;
   }
@@ -1637,6 +1693,10 @@ const startAudioPackDownload = async () => {
     return;
   }
   const language = book.language ?? 'en';
+  if (!canUseYoudao(language)) {
+    showToast(t('voice.packArabic'), 'default');
+    return;
+  }
   const estimated = words.length * (language === 'ja' ? 24000 : 12000);
   const confirmed = await confirmDialog({
     title: t('voice.packDownloadTitle'),
@@ -1703,7 +1763,7 @@ const startAudioPackDownload = async () => {
         } else {
           const response = await fetch(
             `${AUDIO_PACK_API}?word=${encodeURIComponent(word)}&le=${
-              language === 'ja' ? 'ja' : 'en'
+              youdaoLanguage(language) ?? 'en'
             }&type=2`,
           );
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -2590,7 +2650,12 @@ const ttsButton = (text, language, label) => `
     text,
   )}" data-lang="${esc(language)}" aria-label="${esc(label)}" title="${esc(
     label,
-  )}" ${speechSupported() || (settings.pronunciationEngine === 'youdao' && audioSupported()) ? '' : 'disabled'}>🔊</button>
+  )}" ${
+    speechSupported() ||
+    (settings.pronunciationEngine === 'youdao' && canUseYoudao(language) && audioSupported())
+      ? ''
+      : 'disabled'
+  }>🔊</button>
 `;
 
 const detailSection = (label, content) => `
@@ -2614,7 +2679,7 @@ const pairList = (
         ([text, meaning]) => `
       <div class="pair ${readable ? 'pair--readable' : ''}">
         <div class="pair__body">
-          <p class="pair__english">${esc(text)}</p>
+          <p class="pair__english" dir="auto">${esc(text)}</p>
           ${meaning ? `<p class="pair__chinese">${esc(meaning)}</p>` : ''}
         </div>
         ${readable ? ttsButton(text, language, label) : ''}
@@ -2623,6 +2688,15 @@ const pairList = (
       .join('')}
   </div>
 `;
+
+const languageWordClass = (language) => {
+  if (language === 'ja') return 'review-word--ja';
+  if (language === 'ar') return 'review-word--ar';
+  if (language === 'ru') return 'review-word--ru';
+  return '';
+};
+
+const textDirection = (language) => (language === 'ar' ? 'rtl' : 'ltr');
 
 const renderDetails = (entry, loading, language) => {
   if (loading) {
@@ -2639,7 +2713,7 @@ const renderDetails = (entry, loading, language) => {
   if (entry.sm) {
     sections.push(
       detailSection(
-        language === 'ja' ? t('word.reading') : t('word.phonetic'),
+        language === 'ja' || language === 'ar' ? t('word.reading') : t('word.phonetic'),
         `<p class="detail-soundmark">${esc(entry.sm)}</p>`,
       ),
     );
@@ -2660,12 +2734,14 @@ const renderDetails = (entry, loading, language) => {
   if (settings.showWordGroup && entry.wg?.length) {
     sections.push(
       detailSection(
-        language === 'ja' ? t('word.related') : t('word.phrase'),
+        language === 'ja' || language === 'ar' ? t('word.related') : t('word.phrase'),
         pairList(
           entry.wg,
           language,
           true,
-          language === 'ja' ? t('word.readRelated') : t('word.readPhrase'),
+          language === 'ja' || language === 'ar'
+            ? t('word.readRelated')
+            : t('word.readPhrase'),
         ),
       ),
     );
@@ -2677,7 +2753,7 @@ const renderDetails = (entry, loading, language) => {
         t('word.example'),
         `<div class="pair example-sentence">
           <div class="pair__body">
-            <p class="pair__english">${esc(sentence[0])}</p>
+            <p class="pair__english" dir="auto">${esc(sentence[0])}</p>
             ${sentence[1] ? `<p class="pair__chinese">${esc(sentence[1])}</p>` : ''}
           </div>
           ${ttsButton(sentence[0], language, t('word.readExample'))}
@@ -2686,9 +2762,15 @@ const renderDetails = (entry, loading, language) => {
     );
   }
 
-  return `<div class="word-details ${language === 'ja' ? 'word-details--ja' : ''}">${sections.join(
-    '',
-  )}</div>`;
+  const detailsClass =
+    language === 'ja'
+      ? 'word-details--ja'
+      : language === 'ar'
+        ? 'word-details--ar'
+        : language === 'ru'
+          ? 'word-details--ru'
+          : '';
+  return `<div class="word-details ${detailsClass}">${sections.join('')}</div>`;
 };
 
 /* ---------- 视图：复习 ---------- */
@@ -2754,14 +2836,14 @@ const renderReview = () => {
       <div class="review-scroll">
         <div class="review-scroll__inner">
           <div class="word-row">
-            <h1 class="review-word ${language === 'ja' ? 'review-word--ja' : ''}">${esc(
-              record.english,
-            )}</h1>
+            <h1 class="review-word ${languageWordClass(language)}" dir="${textDirection(
+              language,
+            )}">${esc(record.english)}</h1>
             <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
               t('review.play'),
-            )}" ${speechSupported() || audioSupported() ? '' : 'disabled'}>
+            )}" ${canPronounce(language) ? '' : 'disabled'}>
               <img src="${asset(
-                speechSupported() || audioSupported() ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
+                canPronounce(language) ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
               )}" alt="" />
             </button>
           </div>
@@ -3140,14 +3222,14 @@ const renderExam = () => {
         }%"></span></div>
         <div class="exam-word-card">
           <div class="word-row">
-            <h1 class="review-word exam-word ${
-              language === 'ja' ? 'review-word--ja' : ''
-            }">${esc(word)}</h1>
+            <h1 class="review-word exam-word ${languageWordClass(language)}" dir="${textDirection(
+              language,
+            )}">${esc(word)}</h1>
             <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
               t('review.play'),
-            )}" ${speechSupported() || audioSupported() ? '' : 'disabled'}>
+            )}" ${canPronounce(language) ? '' : 'disabled'}>
               <img src="${asset(
-                speechSupported() || audioSupported() ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
+                canPronounce(language) ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
               )}" alt="" />
             </button>
           </div>
@@ -3428,9 +3510,20 @@ const renderOption = () => `
 const renderAudioPackSection = () => {
   const book = state.currentBook;
   if (!book) return '';
+  const language = book.language ?? 'en';
+  if (language === 'ar') {
+    return `
+      <section class="settings-section">
+        <h2 class="section-title">${esc(t('voice.packTitle'))}</h2>
+        <div class="card">
+          <p class="card__title">${esc(bookName(book))}</p>
+          <p class="card__text">${esc(t('voice.packArabic'))}</p>
+        </div>
+      </section>
+    `;
+  }
   const pack = state.audioPack;
   const words = new Set(state.wordOrder).size;
-  const language = book.language ?? 'en';
   const estimate = words * (language === 'ja' ? 24000 : 12000);
   const manifest = pack.pack;
   const running = pack.running;
@@ -3534,6 +3627,9 @@ const renderVoice = () => {
     (voice) => voice.voiceURI === settings.webttsVoiceUri,
   );
   const isYoudao = settings.pronunciationEngine === 'youdao';
+  const currentLang = state.currentBook?.language ?? 'en';
+  const webTtsActive = !isYoudao || !canUseYoudao(currentLang);
+  const activeEngine = webTtsActive ? 'webtts' : 'youdao';
 
   return `
     ${pageHeader(t('voice.title'), t('voice.subtitle'))}
@@ -3563,6 +3659,12 @@ const renderVoice = () => {
             <button type="button" class="button button--ghost" data-action="test-voice-ja">${esc(
               t('voice.testJa'),
             )}</button>
+            <button type="button" class="button button--ghost" data-action="test-voice-ru">${esc(
+              t('voice.testRu'),
+            )}</button>
+            <button type="button" class="button button--ghost" data-action="test-voice-ar">${esc(
+              t('voice.testAr'),
+            )}</button>
             <button type="button" class="button button--ghost" data-action="stop-voice">${esc(
               t('voice.stop'),
             )}</button>
@@ -3584,7 +3686,7 @@ const renderVoice = () => {
       </section>
 
       ${
-        !isYoudao
+        webTtsActive
           ? `<section class="settings-section">
               <h2 class="section-title">${esc(t('voice.voice'))}</h2>
               <p class="muted-text">${esc(t('voice.voiceHint'))}</p>
@@ -3632,14 +3734,14 @@ const renderVoice = () => {
         <h2 class="section-title">${esc(t('voice.diag'))}</h2>
         <div class="diag-list">
           <div class="diag-row"><span>${esc(t('voice.engine'))}</span><span>${
-            isYoudao ? t('voice.youdao') : t('voice.webtts')
+            activeEngine === 'youdao' ? t('voice.youdao') : t('voice.webtts')
           }</span></div>
           <div class="diag-row"><span>${esc(t('voice.supported'))}</span><span class="${
             audioSupported() ? 'diag-ok' : 'diag-error'
           }">${audioSupported() ? t('voice.supported') : t('voice.unsupported')}</span></div>
-          <div class="diag-row"><span>${esc(t('voice.current'))}</span><span>${
-            settings.pronunciationType === 'uk' ? t('voice.ukWeb') : t('voice.usWeb')
-          }</span></div>
+          <div class="diag-row"><span>${esc(t('voice.current'))}</span><span>${esc(
+            speechLang(currentLang, settings.pronunciationType),
+          )}</span></div>
           <div class="diag-row"><span>${esc(t('voice.selectedVoice'))}</span><span>${esc(
             selectedVoice
               ? `${selectedVoice.name} (${selectedVoice.lang})`
@@ -3650,6 +3752,12 @@ const renderVoice = () => {
 
       <p class="note">
         <strong>${esc(t('voice.japaneseTitle'))}</strong>${esc(t('voice.japaneseNote'))}
+      </p>
+      <p class="note">
+        <strong>${esc(t('voice.russianTitle'))}</strong>${esc(t('voice.russianNote'))}
+      </p>
+      <p class="note">
+        <strong>${esc(t('voice.arabicTitle'))}</strong>${esc(t('voice.arabicNote'))}
       </p>
       <p class="note">
         <strong>${esc(t('voice.noSoundTitle'))}</strong>${esc(t('voice.noSoundText'))}
@@ -3742,9 +3850,9 @@ const renderAbout = () => `
     <p class="about-text">${esc(t('about.text'))}</p>
     <div class="about-facts">
       <div class="about-fact"><span class="about-fact__value">${
-        state.books.length || 20
+        state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">30,472</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">39,117</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
@@ -4556,6 +4664,12 @@ const handleAction = (action, element, event) => {
       break;
     case 'test-voice-ja':
       speakWord('こんにちは', 'ja', { engine: settings.pronunciationEngine });
+      break;
+    case 'test-voice-ru':
+      speakWord('привет', 'ru', { engine: settings.pronunciationEngine });
+      break;
+    case 'test-voice-ar':
+      speakWord('مرحبا', 'ar', { engine: 'webtts' });
       break;
     case 'pack-download':
       void startAudioPackDownload();

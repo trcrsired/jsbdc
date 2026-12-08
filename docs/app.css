@@ -13,3 +13,10 @@
 .menu-item__glyph{width:22px;text-align:center;color:var(--muted);font-size:18px}
 .noscript{display:block;padding:32px;text-align:center}
 .page{animation:none}
+
+/* Russian and Arabic word typography */
+.review-word--ru{letter-spacing:-.01em;font-weight:400;font-family:Segoe UI,system-ui,-apple-system,Noto Sans,Roboto,Arial,sans-serif}
+.review-word--ar{letter-spacing:0;font-weight:500;line-height:1.35;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
+.word-details--ar .pair__english,.word-details--ar .detail-soundmark{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
+.word-details--ar .pair__english{text-align:right;line-height:1.9}
+.word-details--ru .pair__english{line-height:1.65}

@@ -18,10 +18,11 @@ export default {
       if (!word || word.length > 300) {
         return new Response('Bad word', { status: 400, headers: cors });
       }
-      const language = url.searchParams.get('le') === 'ja' ? 'ja' : 'en';
+      const requested = url.searchParams.get('le');
+      const language = requested === 'ja' || requested === 'ru' ? requested : 'en';
       const type = url.searchParams.get('type') === '1' ? '1' : '2';
       const target = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=${type}${
-        language === 'ja' ? '&le=ja' : ''
+        language === 'en' ? '' : `&le=${language}`
       }`;
       try {
         const upstream = await fetch(target, {
