@@ -459,16 +459,16 @@ const STRINGS = {
     'profile.exportHint':
       '导出为 JSON 文件，包含单词记忆状态、成绩和当前队列，可在其他设备导入。',
     'profile.import': '导入学习进度',
-    'profile.importHint': '选择之前导出的 JSON 文件。导入会覆盖当前设备上的学习进度。',
+    'profile.importHint': '选择之前导出的 JSON 文件。导入会与当前进度合并，不会覆盖已有进度。',
     'profile.exported': '学习进度已导出',
-    'profile.imported': '学习进度已导入，正在刷新...',
+    'profile.imported': '学习进度已合并',
     'profile.invalid': '文件格式不正确，无法导入',
-    'profile.importTitle': '导入学习进度',
+    'profile.importTitle': '合并学习进度',
     'profile.importMessage':
-      '将导入 {words} 条单词记录和 {scores} 条成绩记录，并覆盖当前进度，是否继续？',
-    'profile.importConfirm': '导入',
+      '将合并 {words} 条单词记录和 {scores} 条成绩记录；同一单词保留更高的记忆等级。',
+    'profile.importConfirm': '合并',
     'profile.reading': '正在读取文件...',
-    'profile.importing': '正在导入学习进度，请稍候...',
+    'profile.importing': '正在合并学习进度，请稍候...',
     'profile.failed': '导入失败：{message}',
     'profile.exportFailed': '导出失败：{message}',
     'profile.note': '备份文件仅包含学习进度，不包含词库数据。词库会随应用一起加载。',
@@ -768,16 +768,16 @@ const STRINGS = {
       'Exports a JSON file with word memory states, scores and the current queue. You can import it on another device.',
     'profile.import': 'Import progress',
     'profile.importHint':
-      'Choose a JSON file exported earlier. Importing replaces the progress on this device.',
+      'Choose a JSON file exported earlier. Importing merges with the current progress and does not replace it.',
     'profile.exported': 'Progress exported',
-    'profile.imported': 'Progress imported. Reloading...',
+    'profile.imported': 'Progress merged',
     'profile.invalid': 'Invalid file format. Nothing was imported.',
-    'profile.importTitle': 'Import progress',
+    'profile.importTitle': 'Merge progress',
     'profile.importMessage':
-      'Import {words} word records and {scores} score records and replace the current progress?',
-    'profile.importConfirm': 'Import',
+      'Merge {words} word records and {scores} score records. For the same word, the higher memory level is kept.',
+    'profile.importConfirm': 'Merge',
     'profile.reading': 'Reading file...',
-    'profile.importing': 'Importing progress, please wait...',
+    'profile.importing': 'Merging progress, please wait...',
     'profile.failed': 'Import failed: {message}',
     'profile.exportFailed': 'Export failed: {message}',
     'profile.note': 'Backup files contain study progress only; word books are bundled with the app.',
@@ -4076,6 +4076,84 @@ const reloadAfterImport = async () => {
   return true;
 };
 
+
+const mergeWordRecord = (current, imported) => {
+  if (!current) return imported;
+  if (!imported) return current;
+  const preferImported =
+    imported.rememberLevel > current.rememberLevel ||
+    (imported.rememberLevel === current.rememberLevel &&
+      (imported.rememberTimes > current.rememberTimes ||
+        (imported.rememberTimes === current.rememberTimes &&
+          imported.lastRememberingAt > current.lastRememberingAt)));
+  const base = preferImported ? imported : current;
+  return {
+    ...base,
+    english: base.english,
+    rememberLevel: Math.max(current.rememberLevel, imported.rememberLevel),
+    rememberTimes: Math.max(current.rememberTimes, imported.rememberTimes),
+    startRememberingAt: base.startRememberingAt,
+    lastRememberingAt: Math.max(
+      current.lastRememberingAt,
+      imported.lastRememberingAt,
+    ),
+    isInTheWordBook: current.isInTheWordBook || imported.isInTheWordBook,
+    rememberCounter: Math.max(current.rememberCounter, imported.rememberCounter),
+    notRememberCounter: Math.max(
+      current.notRememberCounter,
+      imported.notRememberCounter,
+    ),
+  };
+};
+
+const mergeWordCollections = (current, imported) => {
+  const map = new Map();
+  for (const record of current) {
+    if (record) map.set(record.english, record);
+  }
+  for (const record of imported) {
+    if (!record) continue;
+    map.set(record.english, mergeWordRecord(map.get(record.english), record));
+  }
+  return [...map.values()];
+};
+
+const mergeScoreCollections = (current, imported) => {
+  const map = new Map();
+  for (const record of [...current, ...imported]) {
+    if (!record) continue;
+    const existing = map.get(record.id);
+    if (!existing || record.score > existing.score) map.set(record.id, record);
+  }
+  return [...map.values()];
+};
+
+const mergeQueues = (current, imported) => {
+  const keys = new Set([...Object.keys(current), ...Object.keys(imported)]);
+  for (const key of keys) {
+    const currentQueue = Array.isArray(current[key]) ? current[key] : [];
+    const importedQueue = Array.isArray(imported[key]) ? imported[key] : [];
+    const merged = [...new Set([...currentQueue, ...importedQueue])];
+    try {
+      localStorage.setItem(queueKey(key), JSON.stringify(merged));
+    } catch {
+      // ignore quota errors
+    }
+  }
+};
+
+const mergeExamRecord = (current, imported) => {
+  if (!current) return imported;
+  if (!imported) return current;
+  return {
+    ...current,
+    passed: Boolean(current.passed || imported.passed),
+    date: Math.max(current.date || 0, imported.date || 0),
+    total: Math.max(current.total || 0, imported.total || 0),
+    passedCount: Math.max(current.passedCount || 0, imported.passedCount || 0),
+  };
+};
+
 const handleImportFile = async (file) => {
   if (!file) return;
   const input = document.getElementById('importFile');
@@ -4098,61 +4176,45 @@ const handleImportFile = async (file) => {
         scores: scores.length,
       }),
       confirmText: t('profile.importConfirm'),
-      danger: true,
     });
     if (!confirmed) return;
 
     state.importing = true;
     renderOverlays();
     try {
-      await storeClear('userWords');
-      await storeClear('scores');
-      await putInChunks('userWords', userWords);
-      await putInChunks('scores', scores);
+      const currentWords = (await storeGetAll('userWords'))
+        .map(normalizeImportedWord)
+        .filter(Boolean);
+      const currentScores = (await storeGetAll('scores'))
+        .map(normalizeImportedScore)
+        .filter(Boolean);
+      const mergedWords = mergeWordCollections(currentWords, userWords);
+      const mergedScores = mergeScoreCollections(currentScores, scores);
 
-      clearQueues();
-      for (const [bookId, queue] of Object.entries(raw.queues ?? {})) {
-        if (!Array.isArray(queue)) continue;
-        try {
-          localStorage.setItem(
-            queueKey(bookId),
-            JSON.stringify(queue.filter((item) => typeof item === 'string')),
-          );
-        } catch {
-          // localStorage 配额不足时跳过队列
-        }
-      }
+      // Upsert the merged records without deleting existing progress.
+      await putInChunks('userWords', mergedWords);
+      await putInChunks('scores', mergedScores);
 
-      clearExamRecords();
+      mergeQueues(readQueues(), raw.queues ?? {});
+
+      const currentExams = readExamRecords();
       for (const record of Object.values(raw.exams ?? {})) {
-        if (record && typeof record.bookId === 'number') writeExamRecord(record);
+        if (!record || typeof record.bookId !== 'number') continue;
+        const merged = mergeExamRecord(
+          currentExams[String(record.bookId)],
+          record,
+        );
+        writeExamRecord(merged);
       }
       state.examRecords = readExamRecords();
 
-      if (raw.settings) {
-        const patch = raw.settings;
-        if (typeof patch.userBookId === 'number') settings.userBookId = patch.userBookId;
-        if (patch.orderType === 0 || patch.orderType === 1) settings.orderType = patch.orderType;
-        if (typeof patch.autoPlayVoice === 'boolean') settings.autoPlayVoice = patch.autoPlayVoice;
-        if (patch.pronunciationType === 'us' || patch.pronunciationType === 'uk') {
-          settings.pronunciationType = patch.pronunciationType;
-        }
-        if (patch.pronunciationEngine === 'webtts' || patch.pronunciationEngine === 'youdao') {
-          settings.pronunciationEngine = patch.pronunciationEngine;
-        }
-        if (typeof patch.webttsVoiceUri === 'string') settings.webttsVoiceUri = patch.webttsVoiceUri;
-        if (typeof patch.showWordGroup === 'boolean') settings.showWordGroup = patch.showWordGroup;
-        if (typeof patch.showSynonym === 'boolean') settings.showSynonym = patch.showSynonym;
-        if (typeof patch.showSentence === 'boolean') settings.showSentence = patch.showSentence;
-        if (patch.language === 'zh' || patch.language === 'en') settings.language = patch.language;
-        if (patch.theme === 'light' || patch.theme === 'dark' || patch.theme === 'system') {
-          settings.theme = patch.theme;
-        }
-        if (
-          patch.learnerLanguage === 'zh'
-        ) {
-          settings.learnerLanguage = 'zh';
-        }
+      // Progress is merged; keep this device's settings. Only adopt the
+      // imported book if this device has no book selected yet.
+      if (
+        settings.userBookId === 0 &&
+        typeof raw.settings?.userBookId === 'number'
+      ) {
+        settings.userBookId = raw.settings.userBookId;
         saveSettings();
       }
     } finally {
