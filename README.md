@@ -47,7 +47,7 @@
 
 `docs/` 目录就是完整应用，不需要安装依赖或构建。
 
-- **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`。
+- **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`；`_worker.js` 保证只有 `/` 返回应用，其他路径返回 404。
 - **GitHub Pages**：发布 `main` 分支的 `/docs` 目录；`.nojekyll` 保留。
 - 本地预览：
 
