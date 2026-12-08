@@ -367,6 +367,7 @@ const STRINGS = {
     'voice.packProxy': '下载需要联网；音频通过有道接口获取。',
     'voice.packDownload': '下载本词书语音包',
     'voice.packContinue': '继续下载',
+    'voice.packRetry': '重试缺失音频',
     'voice.packCancel': '取消下载',
     'voice.packDelete': '删除本词书语音包',
     'voice.packClear': '清除全部离线语音',
@@ -672,6 +673,7 @@ const STRINGS = {
     'voice.packProxy': 'Downloading requires a network connection; audio comes from Youdao.',
     'voice.packDownload': 'Download audio pack',
     'voice.packContinue': 'Continue download',
+    'voice.packRetry': 'Retry missing audio',
     'voice.packCancel': 'Cancel download',
     'voice.packDelete': 'Delete this book pack',
     'voice.packClear': 'Clear all offline audio',
@@ -3376,9 +3378,11 @@ const renderAudioPackSection = () => {
                               t('voice.packCancel'),
                             )}</button>`
                           : `<button type="button" class="button button--primary" data-action="pack-download">${esc(
-                              manifest && done < total
+                              manifest && done + failed < total
                                 ? t('voice.packContinue')
-                                : t('voice.packDownload'),
+                                : manifest && failed > 0
+                                  ? t('voice.packRetry')
+                                  : t('voice.packDownload'),
                             )}</button>`
                       }
                       ${
