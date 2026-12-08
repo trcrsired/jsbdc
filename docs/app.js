@@ -427,6 +427,7 @@ const STRINGS = {
       '将导入 {words} 条单词记录和 {scores} 条成绩记录，并覆盖当前进度，是否继续？',
     'profile.importConfirm': '导入',
     'profile.reading': '正在读取文件...',
+    'profile.importing': '正在导入学习进度，请稍候...',
     'profile.failed': '导入失败：{message}',
     'profile.exportFailed': '导出失败：{message}',
     'profile.note': '备份文件仅包含学习进度，不包含词库数据。词库会随应用一起加载。',
@@ -697,6 +698,7 @@ const STRINGS = {
       'Import {words} word records and {scores} score records and replace the current progress?',
     'profile.importConfirm': 'Import',
     'profile.reading': 'Reading file...',
+    'profile.importing': 'Importing progress, please wait...',
     'profile.failed': 'Import failed: {message}',
     'profile.exportFailed': 'Export failed: {message}',
     'profile.note': 'Backup files contain study progress only; word books are bundled with the app.',
@@ -1139,6 +1141,7 @@ const state = {
   voices: [],
   installPrompt: null,
   achievementTab: 0,
+  importing: false,
 };
 
 let confirmResolver = null;
@@ -2949,12 +2952,12 @@ const renderProfile = () => {
             <h3 class="setting-row__title">${esc(t('profile.import'))}</h3>
             <p class="setting-row__desc">${esc(t('profile.importHint'))}</p>
           </div>
-          <button type="button" class="button button--ghost button--block" data-action="import">${esc(
+          <label class="button button--ghost button--block" for="importFile">${esc(
             t('profile.import'),
-          )}</button>
+          )}</label>
         </div>
       </section>
-      <input id="importFile" type="file" accept="application/json,.json" style="display:none" data-role="import-file" />
+      <input id="importFile" type="file" accept="application/json,.json" hidden data-role="import-file" />
       <p class="note">${esc(t('profile.note'))}</p>
     </div>
   `;
@@ -3080,6 +3083,17 @@ const renderOverlays = () => {
                 t('menu.about'),
               )}</span></button>
             </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  if (state.importing) {
+    html += `
+      <div class="overlay">
+        <div class="dialog" role="dialog" aria-modal="true">
+          <div class="inline-loading" role="status">
+            <span class="loading-spinner loading-spinner--small"></span>
+            ${esc(t('profile.importing'))}
           </div>
         </div>
       </div>`;
@@ -3265,36 +3279,94 @@ const exportProgress = async () => {
   }
 };
 
+const importNumber = (value, fallback) => {
+  const number = Number(value);
+  return Number.isFinite(number) ? number : fallback;
+};
+
+const normalizeImportedWord = (value) => {
+  if (!value || typeof value.english !== 'string' || !value.english.trim()) return null;
+  const level = Math.max(
+    0,
+    Math.min(ACHIEVEMENT_LEVEL, Math.floor(importNumber(value.rememberLevel, 0))),
+  );
+  const inBook =
+    typeof value.isInTheWordBook === 'boolean' ? value.isInTheWordBook : level > 0;
+  return {
+    english: value.english.trim(),
+    rememberLevel: level,
+    rememberTimes: Math.max(0, Math.floor(importNumber(value.rememberTimes, 0))),
+    startRememberingAt: importNumber(value.startRememberingAt, Date.now()),
+    lastRememberingAt: importNumber(value.lastRememberingAt, Date.now()),
+    isInTheWordBook: inBook,
+    rememberCounter: Math.max(0, Math.floor(importNumber(value.rememberCounter, 0))),
+    notRememberCounter: Math.max(0, Math.floor(importNumber(value.notRememberCounter, 0))),
+  };
+};
+
+const normalizeImportedScore = (value) => {
+  if (!value || typeof value.date !== 'string' || !value.date) return null;
+  const bookId = Math.floor(importNumber(value.bookId, 0));
+  const date = value.date;
+  return {
+    id: typeof value.id === 'string' && value.id ? value.id : `${bookId}:${date}`,
+    bookId,
+    date,
+    score: importNumber(value.score, 0),
+  };
+};
+
+const putInChunks = async (store, values, size = 800) => {
+  for (let index = 0; index < values.length; index += size) {
+    await storeBulkPut(store, values.slice(index, index + size));
+  }
+};
+
 const handleImportFile = async (file) => {
   if (!file) return;
-    try {
-      const raw = JSON.parse(await file.text());
-      if (raw?.app !== 'jsbdc' || !Array.isArray(raw.userWords) || !Array.isArray(raw.scores)) {
-        throw new Error(t('profile.invalid'));
-      }
-      const confirmed = await confirmDialog({
-        title: t('profile.importTitle'),
-        message: t('profile.importMessage', {
-          words: raw.userWords.length,
-          scores: raw.scores.length,
-        }),
-        confirmText: t('profile.importConfirm'),
-        danger: true,
-      });
-      if (!confirmed) return;
+  const input = document.getElementById('importFile');
+  try {
+    const raw = JSON.parse(await file.text());
+    if (raw?.app !== 'jsbdc' || !Array.isArray(raw.userWords) || !Array.isArray(raw.scores)) {
+      throw new Error(t('profile.invalid'));
+    }
 
+    const userWords = raw.userWords.map(normalizeImportedWord).filter(Boolean);
+    const scores = raw.scores.map(normalizeImportedScore).filter(Boolean);
+    if (raw.userWords.length > 0 && userWords.length === 0) {
+      throw new Error(t('profile.invalid'));
+    }
+
+    const confirmed = await confirmDialog({
+      title: t('profile.importTitle'),
+      message: t('profile.importMessage', {
+        words: userWords.length,
+        scores: scores.length,
+      }),
+      confirmText: t('profile.importConfirm'),
+      danger: true,
+    });
+    if (!confirmed) return;
+
+    state.importing = true;
+    renderOverlays();
+    try {
       await storeClear('userWords');
       await storeClear('scores');
-      await storeBulkPut('userWords', raw.userWords);
-      await storeBulkPut('scores', raw.scores);
+      await putInChunks('userWords', userWords);
+      await putInChunks('scores', scores);
 
       clearQueues();
       for (const [bookId, queue] of Object.entries(raw.queues ?? {})) {
         if (!Array.isArray(queue)) continue;
-        localStorage.setItem(
-          queueKey(bookId),
-          JSON.stringify(queue.filter((item) => typeof item === 'string')),
-        );
+        try {
+          localStorage.setItem(
+            queueKey(bookId),
+            JSON.stringify(queue.filter((item) => typeof item === 'string')),
+          );
+        } catch {
+          // localStorage 配额不足时跳过队列
+        }
       }
 
       clearExamRecords();
@@ -3322,26 +3394,32 @@ const handleImportFile = async (file) => {
         if (patch.theme === 'light' || patch.theme === 'dark' || patch.theme === 'system') {
           settings.theme = patch.theme;
         }
+        if (
+          patch.learnerLanguage === 'zh'
+        ) {
+          settings.learnerLanguage = 'zh';
+        }
         saveSettings();
       }
-
-      showToast(t('profile.imported'), 'success');
-      setTimeout(() => location.reload(), 700);
-    } catch (error) {
-      showToast(
-        t('profile.failed', {
-          message: error instanceof Error ? error.message : String(error),
-        }),
-        'error',
-      );
+    } finally {
+      state.importing = false;
+      renderOverlays();
     }
-  const input = document.getElementById('importFile');
-  if (input) input.value = '';
-};
 
-const importProgress = () => {
-  const input = document.getElementById('importFile');
-  if (input) input.click();
+    showToast(t('profile.imported'), 'success');
+    setTimeout(() => location.reload(), 700);
+  } catch (error) {
+    state.importing = false;
+    renderOverlays();
+    showToast(
+      t('profile.failed', {
+        message: error instanceof Error ? error.message : String(error),
+      }),
+      'error',
+    );
+  } finally {
+    if (input) input.value = '';
+  }
 };
 
 /* ---------- 安装 / 更新 ---------- */
@@ -3592,9 +3670,6 @@ const handleAction = (action, element, event) => {
     case 'export':
       void exportProgress();
       break;
-    case 'import':
-      importProgress();
-      break;
     case 'install':
       void installApp();
       break;
@@ -3685,6 +3760,23 @@ const init = async () => {
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (settings.theme === 'system') applyTheme();
+});
+
+const reportUnexpectedError = (reason) => {
+  console.error('Unexpected error', reason);
+  try {
+    showToast(reason instanceof Error ? reason.message : String(reason), 'error');
+  } catch {
+    // ignore
+  }
+};
+
+window.addEventListener('error', (event) => {
+  reportUnexpectedError(event.error ?? event.message);
+});
+
+window.addEventListener('unhandledrejection', (event) => {
+  reportUnexpectedError(event.reason);
 });
 
 window.addEventListener('beforeinstallprompt', (event) => {
