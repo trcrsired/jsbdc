@@ -1,6 +1,47 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const cors = {
+      'access-control-allow-origin': '*',
+      'access-control-allow-methods': 'GET,OPTIONS',
+      'access-control-allow-headers': '*',
+    };
+
+    if (url.pathname === '/api/voice') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, { status: 204, headers: cors });
+      }
+      if (request.method !== 'GET') {
+        return new Response('Method Not Allowed', { status: 405, headers: cors });
+      }
+      const word = (url.searchParams.get('word') || '').trim();
+      if (!word || word.length > 80) {
+        return new Response('Bad word', { status: 400, headers: cors });
+      }
+      const language = url.searchParams.get('le') === 'ja' ? 'ja' : 'en';
+      const type = url.searchParams.get('type') === '1' ? '1' : '2';
+      const target = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=${type}${
+        language === 'ja' ? '&le=ja' : ''
+      }`;
+      try {
+        const upstream = await fetch(target, {
+          headers: { 'user-agent': 'Mozilla/5.0' },
+        });
+        if (!upstream.ok) {
+          return new Response('No audio', { status: 404, headers: cors });
+        }
+        return new Response(upstream.body, {
+          status: 200,
+          headers: {
+            ...cors,
+            'content-type': upstream.headers.get('content-type') || 'audio/mpeg',
+            'cache-control': 'public, max-age=31536000',
+          },
+        });
+      } catch {
+        return new Response('Audio proxy failed', { status: 502, headers: cors });
+      }
+    }
 
     // Use a clean request for static assets. Browser/service-worker requests
     // can carry headers that make the Pages SPA fallback return index.html

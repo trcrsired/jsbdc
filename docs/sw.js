@@ -1,4 +1,4 @@
-const VERSION = '2026-12-08-16';
+const VERSION = '2026-12-08-18';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 let isUpdate = false;
 
@@ -137,6 +137,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  if (url.pathname === '/api/voice') return;
 
   if (request.mode === 'navigate') {
     const scopePath = new URL(self.registration.scope).pathname;

@@ -48,6 +48,10 @@ const thisScript = document.currentScript;
 const APP_BASE = new URL('./', thisScript ? thisScript.src : location.href);
 const url = (path) => new URL(path, APP_BASE).href;
 const asset = (path) => url(path);
+const AUDIO_PACK_API =
+  location.hostname === 'jsbdc.pages.dev'
+    ? '/api/voice'
+    : 'https://jsbdc.pages.dev/api/voice';
 
 const $ = (selector) => document.querySelector(selector);
 const esc = (value) =>
@@ -213,6 +217,8 @@ const STRINGS = {
     'word.example': '例句',
     'word.readExample': '朗读例句',
     'word.readSynonyms': '朗读同义词',
+    'word.readRelated': '朗读相关词',
+    'word.readPhrase': '朗读词组',
     'word.ttsUnsupported': '当前浏览器不支持语音合成',
     'about.title': '关于',
     'about.lead': '学习英语是长期过程，如不坚持，本应用对您的帮助甚微。',
@@ -345,6 +351,38 @@ const STRINGS = {
       '选择有道发音时，日语会使用有道日语音频（le=ja）；如果接口不可用或没有该词，会自动改用浏览器 ja-JP 语音。',
     'voice.testJa': '试听 こんにちは',
     'voice.youdaoFallback': '有道发音不可用，已改用浏览器语音',
+    'voice.packTitle': '离线语音包',
+    'voice.packDesc':
+      '为当前词书下载单词发音，保存到本机 OPFS。相同单词只保存一份，跨词书不会重复下载。',
+    'voice.packWebtts':
+      '浏览器 WebTTS 可用，语音包是可选的；仅在没有合适语音或需要固定离线音色时下载。',
+    'voice.packNoWebtts':
+      '当前浏览器没有可用的 WebTTS；下载语音包后可离线播放单词发音。',
+    'voice.packUnsupported': '此浏览器不支持 OPFS，无法保存离线语音包。',
+    'voice.packWords': '单词数',
+    'voice.packEstimated': '预计大小',
+    'voice.packStorage': '站点存储占用',
+    'voice.packProgressLabel': '已保存',
+    'voice.packDedupe': '相同单词只保存一份，跨词书不会重复下载。',
+    'voice.packProxy': '下载需要联网；音频通过有道接口获取。',
+    'voice.packDownload': '下载本词书语音包',
+    'voice.packContinue': '继续下载',
+    'voice.packCancel': '取消下载',
+    'voice.packDelete': '删除本词书语音包',
+    'voice.packClear': '清除全部离线语音',
+    'voice.packDownloadTitle': '下载语音包',
+    'voice.packDownloadMessage': '将下载 {count} 个单词的发音，预计 {size}。是否继续？',
+    'voice.packDone': '语音包下载完成',
+    'voice.packCancelled': '已取消下载',
+    'voice.packFailed': '有 {count} 个单词没有可用音频',
+    'voice.packDeleteTitle': '删除语音包',
+    'voice.packDeleteMessage':
+      '删除本词书的语音包？共享的音频文件只有在其他词书不再使用时才会删除。',
+    'voice.packDeleted': '语音包已删除',
+    'voice.packClearTitle': '清除全部离线语音',
+    'voice.packClearMessage':
+      '清除所有词书的离线语音？这会删除本机保存的全部单词音频。',
+    'voice.packCleared': '离线语音已清除',
     'voice.test': '试听 ability',
     'voice.stop': '停止',
     'voice.type': '发音类型',
@@ -484,6 +522,8 @@ const STRINGS = {
     'word.example': 'Example',
     'word.readExample': 'Read example sentence',
     'word.readSynonyms': 'Read synonyms',
+    'word.readRelated': 'Read related word',
+    'word.readPhrase': 'Read phrase',
     'word.ttsUnsupported': 'Speech synthesis is not supported in this browser',
     'about.title': 'About',
     'about.lead': 'Learning English takes time. Without consistency, this app can only help a little.',
@@ -616,6 +656,39 @@ const STRINGS = {
       'When Youdao is selected, Japanese uses Youdao Japanese audio (le=ja); if it fails or the word has no audio, the app falls back to browser ja-JP speech.',
     'voice.testJa': 'Test こんにちは',
     'voice.youdaoFallback': 'Youdao audio unavailable; using browser speech',
+    'voice.packTitle': 'Offline audio pack',
+    'voice.packDesc':
+      'Download word pronunciation for the current book into OPFS. Duplicate words are stored only once and shared across books.',
+    'voice.packWebtts':
+      'Browser WebTTS is available, so the pack is optional. Download it only if you have no suitable voice or want a fixed offline voice.',
+    'voice.packNoWebtts':
+      'No usable WebTTS was detected in this browser. Download the pack to play word audio offline.',
+    'voice.packUnsupported': 'This browser does not support OPFS, so offline audio packs cannot be stored.',
+    'voice.packWords': 'Words',
+    'voice.packEstimated': 'Estimated size',
+    'voice.packStorage': 'Site storage',
+    'voice.packProgressLabel': 'Saved',
+    'voice.packDedupe': 'Duplicate words are stored only once and are not downloaded again across books.',
+    'voice.packProxy': 'Downloading requires a network connection; audio comes from Youdao.',
+    'voice.packDownload': 'Download audio pack',
+    'voice.packContinue': 'Continue download',
+    'voice.packCancel': 'Cancel download',
+    'voice.packDelete': 'Delete this book pack',
+    'voice.packClear': 'Clear all offline audio',
+    'voice.packDownloadTitle': 'Download audio pack',
+    'voice.packDownloadMessage':
+      'Download pronunciation for {count} words? Estimated size: {size}.',
+    'voice.packDone': 'Audio pack downloaded',
+    'voice.packCancelled': 'Download cancelled',
+    'voice.packFailed': '{count} words have no available audio',
+    'voice.packDeleteTitle': 'Delete audio pack',
+    'voice.packDeleteMessage':
+      'Delete the audio pack for this book? Shared audio files are removed only when no other book uses them.',
+    'voice.packDeleted': 'Audio pack deleted',
+    'voice.packClearTitle': 'Clear all offline audio',
+    'voice.packClearMessage':
+      'Clear offline audio for all books? All word audio stored on this device will be deleted.',
+    'voice.packCleared': 'Offline audio cleared',
     'voice.test': 'Test “ability”',
     'voice.stop': 'Stop',
     'voice.type': 'Accent',
@@ -916,6 +989,8 @@ const preloadGroups = async (words, language = 'en') => {
 
 let audioElement = null;
 let audioToken = 0;
+let speechRequestToken = 0;
+let packedObjectUrl = null;
 const YOUDAO_BASE = 'https://dict.youdao.com/dictvoice';
 
 const speechSupported = () =>
@@ -948,17 +1023,72 @@ const youdaoUrl = (word, type, language) =>
     type === 'uk' ? 1 : 2
   }${language === 'ja' ? '&le=ja' : ''}`;
 
+const releasePackedUrl = () => {
+  if (!packedObjectUrl) return;
+  URL.revokeObjectURL(packedObjectUrl);
+  packedObjectUrl = null;
+};
+
+const speakPacked = async (word, language, request) => {
+  if (!opfsSupported()) return false;
+  if (request !== speechRequestToken) return true;
+  const file = await getPackedAudioFile(language, word);
+  if (!file) return false;
+  if (request !== speechRequestToken) return true;
+  if (!audioSupported()) return false;
+  if (speechSupported()) window.speechSynthesis.cancel();
+  if (!audioElement) audioElement = new Audio();
+
+  const token = ++audioToken;
+  releasePackedUrl();
+  const url = URL.createObjectURL(file);
+  packedObjectUrl = url;
+  const cleanup = () => {
+    if (packedObjectUrl === url) {
+      URL.revokeObjectURL(url);
+      packedObjectUrl = null;
+    }
+  };
+
+  audioElement.onerror = cleanup;
+  audioElement.onended = cleanup;
+  audioElement.pause();
+  audioElement.src = url;
+
+  try {
+    await audioElement.play();
+    return true;
+  } catch {
+    cleanup();
+    if (token !== audioToken || request !== speechRequestToken) return true;
+    return false;
+  }
+};
+
 const speakWord = (word, language = 'en', options = {}) => {
-  const silent = options.silent === true;
-  const type = options.type ?? settings.pronunciationType;
-  const engine = options.engine ?? settings.pronunciationEngine;
+  const request = ++speechRequestToken;
   const value = String(word || '').trim();
   if (!value) return false;
 
+  if (!options.skipPack) {
+    void speakPacked(value, language, request).then((played) => {
+      if (!played && request === speechRequestToken) {
+        speakWord(value, language, { ...options, skipPack: true });
+      }
+    });
+    return true;
+  }
+
+  const silent = options.silent === true;
+  const type = options.type ?? settings.pronunciationType;
+  const engine = options.engine ?? settings.pronunciationEngine;
+
   if (engine === 'webtts') {
+    releasePackedUrl();
     if (audioElement) {
       audioToken += 1;
       audioElement.onerror = null;
+      audioElement.onended = null;
       audioElement.pause();
     }
     if (!speechSupported()) {
@@ -991,14 +1121,20 @@ const speakWord = (word, language = 'en', options = {}) => {
     return false;
   }
 
+  releasePackedUrl();
   if (!audioElement) audioElement = new Audio();
   const token = ++audioToken;
 
   const fallback = () => {
-    if (token !== audioToken) return;
+    if (token !== audioToken || request !== speechRequestToken) return;
     audioToken += 1;
     if (speechSupported()) {
-      speakWord(value, language, { engine: 'webtts', type, silent: true });
+      speakWord(value, language, {
+        engine: 'webtts',
+        type,
+        silent: true,
+        skipPack: true,
+      });
       if (!silent) showToast(t('voice.youdaoFallback'), 'default');
     } else if (!silent) {
       showToast(t('voice.webttsUnsupported'), 'error');
@@ -1006,6 +1142,7 @@ const speakWord = (word, language = 'en', options = {}) => {
   };
 
   audioElement.onerror = fallback;
+  audioElement.onended = null;
   audioElement.pause();
   audioElement.src = youdaoUrl(value, type, language);
   audioElement.load();
@@ -1014,9 +1151,12 @@ const speakWord = (word, language = 'en', options = {}) => {
 };
 
 const speakText = (text, language = 'en') => {
+  speechRequestToken += 1;
+  releasePackedUrl();
   if (audioElement) {
     audioToken += 1;
     audioElement.onerror = null;
+    audioElement.onended = null;
     audioElement.pause();
   }
   if (!speechSupported()) return false;
@@ -1033,10 +1173,13 @@ const speakText = (text, language = 'en') => {
 };
 
 const stopSpeak = () => {
+  speechRequestToken += 1;
   audioToken += 1;
+  releasePackedUrl();
   if (speechSupported()) window.speechSynthesis.cancel();
   if (audioElement) {
     audioElement.onerror = null;
+    audioElement.onended = null;
     audioElement.pause();
   }
 };
@@ -1174,6 +1317,19 @@ const state = {
   installPrompt: null,
   achievementTab: 0,
   importing: false,
+  audioPack: {
+    supported: Boolean(navigator.storage?.getDirectory),
+    loading: false,
+    running: false,
+    cancel: false,
+    total: 0,
+    done: 0,
+    failed: 0,
+    bytes: 0,
+    usage: 0,
+    quota: 0,
+    pack: null,
+  },
 };
 
 let confirmResolver = null;
@@ -1183,6 +1339,346 @@ let toastTimer = null;
 let updatePromptWorker = null;
 
 const currentLanguage = () => state.currentBook?.language ?? 'en';
+
+
+/* ---------- OPFS 离线语音包 ---------- */
+
+const AUDIO_PACK_ROOT = 'jsbdc-audio';
+let audioPackRootPromise = null;
+const audioHashCache = new Map();
+
+const opfsSupported = () => Boolean(navigator.storage?.getDirectory);
+
+const formatBytes = (bytes) => {
+  if (!bytes) return '0 MB';
+  const mb = bytes / 1024 / 1024;
+  return mb >= 1024 ? `${(mb / 1024).toFixed(2)} GB` : `${mb.toFixed(1)} MB`;
+};
+
+const getOpfsRoot = async () => {
+  if (!opfsSupported()) return null;
+  if (!audioPackRootPromise) audioPackRootPromise = navigator.storage.getDirectory();
+  try {
+    return await audioPackRootPromise;
+  } catch {
+    audioPackRootPromise = null;
+    return null;
+  }
+};
+
+const getAudioPackRoot = async (create = false) => {
+  const root = await getOpfsRoot();
+  if (!root) return null;
+  try {
+    return await root.getDirectoryHandle(AUDIO_PACK_ROOT, { create });
+  } catch {
+    return null;
+  }
+};
+
+const getAudioLanguageDir = async (language, create = false) => {
+  const root = await getAudioPackRoot(create);
+  if (!root) return null;
+  try {
+    return await root.getDirectoryHandle(language, { create });
+  } catch {
+    return null;
+  }
+};
+
+const audioHash = async (word) => {
+  if (audioHashCache.has(word)) return audioHashCache.get(word);
+  let hash;
+  try {
+    const digest = await crypto.subtle.digest(
+      'SHA-256',
+      new TextEncoder().encode(word),
+    );
+    hash = [...new Uint8Array(digest)]
+      .map((value) => value.toString(16).padStart(2, '0'))
+      .join('');
+  } catch {
+    let value = 0x811c9dc5;
+    for (let index = 0; index < word.length; index += 1) {
+      value ^= word.charCodeAt(index);
+      value = Math.imul(value, 0x01000193);
+    }
+    hash = (value >>> 0).toString(16);
+  }
+  audioHashCache.set(word, hash);
+  return hash;
+};
+
+const emptyAudioIndex = () => ({ version: 1, packs: {}, files: {} });
+
+const loadAudioIndex = async () => {
+  const root = await getAudioPackRoot(false);
+  if (!root) return emptyAudioIndex();
+  try {
+    const fileHandle = await root.getFileHandle('index.json');
+    const data = JSON.parse(await (await fileHandle.getFile()).text());
+    if (!data || typeof data !== 'object') return emptyAudioIndex();
+    return {
+      version: 1,
+      packs: data.packs && typeof data.packs === 'object' ? data.packs : {},
+      files: data.files && typeof data.files === 'object' ? data.files : {},
+    };
+  } catch {
+    return emptyAudioIndex();
+  }
+};
+
+const saveAudioIndex = async (index) => {
+  const root = await getAudioPackRoot(true);
+  if (!root) return;
+  const fileHandle = await root.getFileHandle('index.json', { create: true });
+  const writable = await fileHandle.createWritable();
+  await writable.write(
+    new Blob([JSON.stringify(index)], { type: 'application/json' }),
+  );
+  await writable.close();
+};
+
+const packedAudioPath = async (language, word) =>
+  `${language}/${await audioHash(word)}.mp3`;
+
+const getPackedAudioFile = async (language, word) => {
+  const dir = await getAudioLanguageDir(language, false);
+  if (!dir) return null;
+  try {
+    const fileHandle = await dir.getFileHandle(`${await audioHash(word)}.mp3`);
+    return await fileHandle.getFile();
+  } catch {
+    return null;
+  }
+};
+
+const writePackedAudioFile = async (language, word, blob) => {
+  const dir = await getAudioLanguageDir(language, true);
+  if (!dir) throw new Error('OPFS unavailable');
+  const fileHandle = await dir.getFileHandle(`${await audioHash(word)}.mp3`, {
+    create: true,
+  });
+  const writable = await fileHandle.createWritable();
+  await writable.write(blob);
+  await writable.close();
+  return packedAudioPath(language, word);
+};
+
+const deletePackedAudioFile = async (file) => {
+  const [language, name] = String(file).split('/');
+  if (!language || !name) return;
+  const dir = await getAudioLanguageDir(language, false);
+  if (!dir) return;
+  try {
+    await dir.removeEntry(name);
+  } catch {
+    // ignore
+  }
+};
+
+const refreshAudioPackInfo = async () => {
+  const supported = opfsSupported();
+  let pack = null;
+  let usage = 0;
+  let quota = 0;
+  if (supported && state.currentBook) {
+    try {
+      const index = await loadAudioIndex();
+      pack = index.packs[String(state.currentBook.id)] ?? null;
+    } catch {
+      pack = null;
+    }
+    try {
+      const estimate = await navigator.storage.estimate();
+      usage = estimate.usage ?? 0;
+      quota = estimate.quota ?? 0;
+    } catch {
+      // ignore
+    }
+  }
+  state.audioPack = {
+    ...state.audioPack,
+    supported,
+    pack,
+    usage,
+    quota,
+    loading: false,
+  };
+  if (state.view === 'voice') render();
+};
+
+const startAudioPackDownload = async () => {
+  const book = state.currentBook;
+  if (!book || state.audioPack.running) return;
+  if (!opfsSupported()) {
+    showToast(t('voice.packUnsupported'), 'error');
+    return;
+  }
+  const words = [...new Set(state.wordOrder)];
+  if (!words.length) {
+    showToast(t('exam.noWords'), 'error');
+    return;
+  }
+  const language = book.language ?? 'en';
+  const estimated = words.length * (language === 'ja' ? 24000 : 12000);
+  const confirmed = await confirmDialog({
+    title: t('voice.packDownloadTitle'),
+    message: t('voice.packDownloadMessage', {
+      count: formatCount(words.length),
+      size: formatBytes(estimated),
+    }),
+    confirmText: t('voice.packDownload'),
+  });
+  if (!confirmed) return;
+
+  try {
+    await navigator.storage.persist?.();
+  } catch {
+    // ignore
+  }
+
+  const index = await loadAudioIndex();
+  const packId = String(book.id);
+  const pack = {
+    language,
+    total: words.length,
+    done: 0,
+    failed: 0,
+    updatedAt: Date.now(),
+  };
+  index.packs[packId] = pack;
+  state.audioPack = {
+    ...state.audioPack,
+    running: true,
+    cancel: false,
+    total: words.length,
+    done: 0,
+    failed: 0,
+    bytes: 0,
+    pack,
+  };
+  render();
+
+  let cursor = 0;
+  const worker = async () => {
+    while (true) {
+      if (state.audioPack.cancel) return;
+      const indexAt = cursor;
+      cursor += 1;
+      if (indexAt >= words.length) return;
+      const word = words[indexAt];
+      const key = `${language}:${word}`;
+      const previous = index.files[key];
+      const packs = Array.isArray(previous?.packs)
+        ? [...previous.packs]
+        : [];
+      if (!packs.map(String).includes(packId)) packs.push(packId);
+
+      try {
+        const existingFile = await getPackedAudioFile(language, word);
+        if (existingFile) {
+          index.files[key] = {
+            file: await packedAudioPath(language, word),
+            size: existingFile.size,
+            packs,
+          };
+          state.audioPack.done += 1;
+        } else {
+          const response = await fetch(
+            `${AUDIO_PACK_API}?word=${encodeURIComponent(word)}&le=${
+              language === 'ja' ? 'ja' : 'en'
+            }&type=2`,
+          );
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const blob = await response.blob();
+          if (blob.size < 1000) throw new Error('empty audio');
+          const file = await writePackedAudioFile(language, word, blob);
+          index.files[key] = { file, size: blob.size, packs };
+          state.audioPack.done += 1;
+          state.audioPack.bytes += blob.size;
+        }
+      } catch {
+        state.audioPack.failed += 1;
+      }
+
+      pack.done = state.audioPack.done;
+      pack.failed = state.audioPack.failed;
+      const processed = state.audioPack.done + state.audioPack.failed;
+      if (processed % 10 === 0) render();
+    }
+  };
+
+  await Promise.all([worker(), worker(), worker(), worker()]);
+  const cancelled = state.audioPack.cancel;
+  pack.done = state.audioPack.done;
+  pack.failed = state.audioPack.failed;
+  pack.updatedAt = Date.now();
+  await saveAudioIndex(index);
+  state.audioPack.running = false;
+  state.audioPack.cancel = false;
+  await refreshAudioPackInfo();
+  render();
+  if (cancelled) {
+    showToast(t('voice.packCancelled'), 'default');
+  } else if (state.audioPack.failed > 0) {
+    showToast(
+      t('voice.packFailed', { count: formatCount(state.audioPack.failed) }),
+      'default',
+    );
+  } else {
+    showToast(t('voice.packDone'), 'success');
+  }
+};
+
+const deleteAudioPack = async () => {
+  const book = state.currentBook;
+  if (!book) return;
+  const confirmed = await confirmDialog({
+    title: t('voice.packDeleteTitle'),
+    message: t('voice.packDeleteMessage'),
+    confirmText: t('voice.packDelete'),
+    danger: true,
+  });
+  if (!confirmed) return;
+  stopSpeak();
+  const index = await loadAudioIndex();
+  const packId = String(book.id);
+  for (const [key, entry] of Object.entries(index.files)) {
+    entry.packs = (entry.packs ?? []).filter((id) => String(id) !== packId);
+    if (entry.packs.length === 0) {
+      await deletePackedAudioFile(entry.file);
+      delete index.files[key];
+    }
+  }
+  delete index.packs[packId];
+  await saveAudioIndex(index);
+  await refreshAudioPackInfo();
+  render();
+  showToast(t('voice.packDeleted'), 'success');
+};
+
+const clearAudioPacks = async () => {
+  const confirmed = await confirmDialog({
+    title: t('voice.packClearTitle'),
+    message: t('voice.packClearMessage'),
+    confirmText: t('voice.packClear'),
+    danger: true,
+  });
+  if (!confirmed) return;
+  stopSpeak();
+  try {
+    const root = await getOpfsRoot();
+    await root?.removeEntry(AUDIO_PACK_ROOT, { recursive: true });
+  } catch {
+    // ignore
+  }
+  audioPackRootPromise = null;
+  await refreshAudioPackInfo();
+  render();
+  showToast(t('voice.packCleared'), 'success');
+};
+
 
 const createRecord = (english, now = Date.now()) => ({
   english,
@@ -1990,7 +2486,12 @@ const detailSection = (label, content) => `
   </section>
 `;
 
-const pairList = (pairs, language, readable = false) => `
+const pairList = (
+  pairs,
+  language,
+  readable = false,
+  label = t('word.readSynonyms'),
+) => `
   <div class="pair-list">
     ${(pairs || [])
       .map(
@@ -2000,7 +2501,7 @@ const pairList = (pairs, language, readable = false) => `
           <p class="pair__english">${esc(text)}</p>
           ${meaning ? `<p class="pair__chinese">${esc(meaning)}</p>` : ''}
         </div>
-        ${readable ? ttsButton(text, language, t('word.readSynonyms')) : ''}
+        ${readable ? ttsButton(text, language, label) : ''}
       </div>`,
       )
       .join('')}
@@ -2034,14 +2535,22 @@ const renderDetails = (entry, loading, language) => {
   }
   if (settings.showSynonym && entry.syns?.length) {
     sections.push(
-      detailSection(t('word.synonym'), pairList(entry.syns, language, true)),
+      detailSection(
+        t('word.synonym'),
+        pairList(entry.syns, language, true, t('word.readSynonyms')),
+      ),
     );
   }
   if (settings.showWordGroup && entry.wg?.length) {
     sections.push(
       detailSection(
         language === 'ja' ? t('word.related') : t('word.phrase'),
-        pairList(entry.wg, language),
+        pairList(
+          entry.wg,
+          language,
+          true,
+          language === 'ja' ? t('word.readRelated') : t('word.readPhrase'),
+        ),
       ),
     );
   }
@@ -2799,6 +3308,102 @@ const renderOption = () => `
 
 /* ---------- 视图：发音 ---------- */
 
+
+const renderAudioPackSection = () => {
+  const book = state.currentBook;
+  if (!book) return '';
+  const pack = state.audioPack;
+  const words = new Set(state.wordOrder).size;
+  const language = book.language ?? 'en';
+  const estimate = words * (language === 'ja' ? 24000 : 12000);
+  const manifest = pack.pack;
+  const running = pack.running;
+  const done = running ? pack.done : (manifest?.done ?? 0);
+  const failed = running ? pack.failed : (manifest?.failed ?? 0);
+  const total = running ? pack.total : (manifest?.total ?? words);
+  const processed = done + failed;
+  const percent = total > 0 ? Math.min(100, Math.round((processed / total) * 100)) : 0;
+
+  return `
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('voice.packTitle'))}</h2>
+      <div class="card">
+        <p class="card__title">${esc(bookName(book))}</p>
+        <p class="card__text">${esc(t('voice.packDesc'))}</p>
+        <p class="muted-text">${esc(
+          speechSupported() ? t('voice.packWebtts') : t('voice.packNoWebtts'),
+        )}</p>
+        ${
+          pack.loading
+            ? `<div class="inline-loading" role="status"><span class="loading-spinner loading-spinner--small"></span>${esc(
+                t('common.loading'),
+              )}</div>`
+            : `<div class="diag-list" style="margin-top:10px">
+                <div class="diag-row"><span>${esc(
+                  t('voice.packWords'),
+                )}</span><span>${formatCount(words)}</span></div>
+                <div class="diag-row"><span>${esc(
+                  t('voice.packEstimated'),
+                )}</span><span>${formatBytes(estimate)}</span></div>
+                <div class="diag-row"><span>${esc(
+                  t('voice.packStorage'),
+                )}</span><span>${formatBytes(pack.usage)} / ${formatBytes(
+                  pack.quota,
+                )}</span></div>
+                ${
+                  manifest
+                    ? `<div class="diag-row"><span>${esc(
+                        t('voice.packProgressLabel'),
+                      )}</span><span>${formatCount(done)} / ${formatCount(
+                        total,
+                      )}${failed ? ` · ${formatCount(failed)}` : ''}</span></div>`
+                    : ''
+                }
+              </div>
+              ${
+                running
+                  ? `<div class="exam-progress__track" style="margin-top:12px"><span class="exam-progress__fill" style="width:${percent}%"></span></div>`
+                  : ''
+              }
+              <p class="muted-text">${esc(t('voice.packDedupe'))}</p>
+              ${
+                !pack.supported
+                  ? `<p class="warning-text">${esc(t('voice.packUnsupported'))}</p>`
+                  : `<div class="voice-test-actions">
+                      ${
+                        running
+                          ? `<button type="button" class="button button--ghost" data-action="pack-cancel">${esc(
+                              t('voice.packCancel'),
+                            )}</button>`
+                          : `<button type="button" class="button button--primary" data-action="pack-download">${esc(
+                              manifest && done < total
+                                ? t('voice.packContinue')
+                                : t('voice.packDownload'),
+                            )}</button>`
+                      }
+                      ${
+                        manifest && !running
+                          ? `<button type="button" class="button button--ghost" data-action="pack-delete">${esc(
+                              t('voice.packDelete'),
+                            )}</button>`
+                          : ''
+                      }
+                      ${
+                        !running
+                          ? `<button type="button" class="button button--ghost" data-action="pack-clear">${esc(
+                              t('voice.packClear'),
+                            )}</button>`
+                          : ''
+                      }
+                    </div>
+                    <p class="muted-text">${esc(t('voice.packProxy'))}</p>`
+              }`
+        }
+      </div>
+    </section>
+  `;
+};
+
 const renderVoice = () => {
   const voices = [...state.voices].sort((left, right) => {
     const leftEnglish = left.lang.toLowerCase().startsWith('en') ? 0 : 1;
@@ -2901,6 +3506,8 @@ const renderVoice = () => {
             </section>`
           : ''
       }
+
+      ${renderAudioPackSection()}
 
       <section class="settings-section">
         <h2 class="section-title">${esc(t('voice.diag'))}</h2>
@@ -3212,7 +3819,9 @@ const afterViewEnter = (view) => {
   if (view === 'select-book') {
     if (!state.details) void loadBookDetails();
   } else if (view === 'voice') {
+    state.audioPack = { ...state.audioPack, loading: true };
     refreshVoices();
+    void refreshAudioPackInfo();
   } else if (view === 'score') {
     void refreshScores().then(render);
   } else if (view === 'exam' && state.exam.phase === 'idle' && state.currentBook) {
@@ -3766,6 +4375,19 @@ const handleAction = (action, element, event) => {
       break;
     case 'test-voice-ja':
       speakWord('こんにちは', 'ja', { engine: settings.pronunciationEngine });
+      break;
+    case 'pack-download':
+      void startAudioPackDownload();
+      break;
+    case 'pack-cancel':
+      state.audioPack.cancel = true;
+      render();
+      break;
+    case 'pack-delete':
+      void deleteAudioPack();
+      break;
+    case 'pack-clear':
+      void clearAudioPacks();
       break;
     case 'stop-voice':
       stopSpeak();
