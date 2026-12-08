@@ -7,6 +7,14 @@ export default {
       return env.ASSETS.fetch(request);
     }
 
+    // Service-worker script requests can be treated as navigation by the
+    // Pages SPA fallback. Fetch the real asset with a clean request.
+    if (url.pathname === '/sw.js') {
+      return env.ASSETS.fetch(
+        new Request(new URL('/sw.js', url.origin), { method: 'GET' }),
+      );
+    }
+
     const response = await env.ASSETS.fetch(request);
     const type = response.headers.get('content-type') || '';
 
