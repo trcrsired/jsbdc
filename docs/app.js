@@ -1,0 +1,3702 @@
+'use strict';
+
+/* ============================================================
+   极速背单词 · 无框架 Web / PWA 实现
+   单页应用：只在 /（或 /jsbdc/）加载一次，所有页面都是视图
+   ============================================================ */
+
+const APP_VERSION = '2.0';
+const FEEDBACK_EMAIL = 'derekxu416@hotmail.com';
+const MINUTE = 60 * 1000;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
+
+const FORGET_TIME_POINTS = [
+  0,
+  3 * MINUTE,
+  7 * MINUTE,
+  3 * HOUR,
+  9 * HOUR,
+  22 * HOUR,
+  2 * DAY,
+  3 * DAY,
+  5 * DAY,
+  7 * DAY,
+  50000 * DAY,
+];
+const ACHIEVEMENT_LEVEL = FORGET_TIME_POINTS.length - 2;
+const NEW_WORD_REMEMBER_TIMES = 3;
+const MIN_QUEUE_WORD_COUNT = 7;
+const INCREASE_QUEUE_WORD_COUNT = 7;
+const EXAM_WORD_COUNT = 50;
+const EXAM_FAILED_LEVEL = ACHIEVEMENT_LEVEL - 1;
+const DICT_GROUP_COUNT = 10;
+
+const VIEWS = new Set([
+  'review',
+  'select-book',
+  'score',
+  'achievement',
+  'exam',
+  'voice',
+  'option',
+  'profile',
+  'about',
+]);
+
+const thisScript = document.currentScript;
+const APP_BASE = new URL('./', thisScript ? thisScript.src : location.href);
+const url = (path) => new URL(path, APP_BASE).href;
+const asset = (path) => url(path);
+
+const $ = (selector) => document.querySelector(selector);
+const esc = (value) =>
+  String(value ?? '').replace(/[&<>"']/g, (character) => {
+    return {
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[character];
+  });
+
+const pad = (value) => String(value).padStart(2, '0');
+const dateKey = (date = new Date()) =>
+  `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+const previousDateKey = (date = new Date()) => {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() - 1);
+  return dateKey(copy);
+};
+const scoreId = (bookId, date) => `${bookId}:${date}`;
+
+const stableOrderRandom = (value) => {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  const result = hash >>> 0;
+  return (result & 0xff) + ((result >>> 8) & 0xff);
+};
+
+const insertAt = (list, index, value) => {
+  const safeIndex = Math.min(Math.max(index, 0), list.length);
+  list.splice(safeIndex, 0, value);
+};
+
+const shuffle = (input) => {
+  const list = [...input];
+  for (let index = list.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    [list[index], list[swap]] = [list[swap], list[index]];
+  }
+  return list;
+};
+
+/* ---------- 设置 ---------- */
+
+const detectLanguage = () => {
+  const preferred = navigator.languages?.[0] ?? navigator.language ?? 'en';
+  return preferred.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+};
+
+const DEFAULT_SETTINGS = {
+  userBookId: 0,
+  orderType: 1,
+  autoPlayVoice: true,
+  pronunciationType: 'us',
+  pronunciationEngine: 'webtts',
+  webttsVoiceUri: '',
+  showWordGroup: true,
+  showSynonym: true,
+  showSentence: true,
+  language: detectLanguage(),
+  learnerLanguage: 'zh',
+  theme: 'system',
+};
+
+const loadSettings = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem('jsbdc-settings') || 'null');
+    const saved = raw?.state ?? raw ?? {};
+    return {
+      ...DEFAULT_SETTINGS,
+      ...saved,
+      orderType: saved.orderType === 0 ? 0 : 1,
+      autoPlayVoice: saved.autoPlayVoice !== false,
+      pronunciationEngine: saved.pronunciationEngine === 'youdao' ? 'youdao' : 'webtts',
+      pronunciationType: saved.pronunciationType === 'uk' ? 'uk' : 'us',
+      language: saved.language === 'zh' || saved.language === 'en' ? saved.language : detectLanguage(),
+      learnerLanguage: 'zh',
+      theme:
+        saved.theme === 'light' || saved.theme === 'dark' || saved.theme === 'system'
+          ? saved.theme
+          : 'system',
+      webttsVoiceUri: typeof saved.webttsVoiceUri === 'string' ? saved.webttsVoiceUri : '',
+    };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+};
+
+let settings = loadSettings();
+
+const saveSettings = () => {
+  try {
+    localStorage.setItem('jsbdc-settings', JSON.stringify({ state: settings, version: 3 }));
+  } catch {
+    // ignore
+  }
+};
+
+const resolveTheme = () => {
+  if (settings.theme !== 'system') return settings.theme;
+  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+const applyTheme = () => {
+  const resolved = resolveTheme();
+  document.documentElement.dataset.theme = resolved;
+  document.documentElement.style.colorScheme = resolved;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#000000' : '#f5f7fa');
+};
+
+/* ---------- 翻译 ---------- */
+
+const STRINGS = {
+  zh: {
+    'app.title': '极速背单词',
+    'app.version': 'Web 版 · v{version}',
+    'app.feedbackSubject': '{title} 反馈',
+    'common.cancel': '取消',
+    'common.confirm': '确认',
+    'common.back': '返回',
+    'common.menu': '菜单',
+    'common.retry': '重试',
+    'common.installed': '已安装',
+    'common.current': '当前',
+    'common.wordCount': '{count} 个',
+    'common.loading': '正在加载',
+    'common.failed': '加载失败',
+    'nav.achievement': '学习成果',
+    'nav.score': '成绩',
+    'nav.books': '词库',
+    'nav.more': '更多',
+    'menu.title': '更多',
+    'menu.voice': '发音设置',
+    'menu.settings': '设置',
+    'menu.profile': '个人资料',
+    'menu.feedback': '反馈意见',
+    'menu.rate': '给个好评',
+    'menu.about': '关于',
+    'menu.thanks': '感谢支持！',
+    'empty.title': '无词可学，休息一下',
+    'empty.text': '当前词库已经学完，去成绩页看看成果吧。',
+    'loading.starting': '正在启动',
+    'loading.books': '正在加载词库...',
+    'loading.records': '正在加载学习记录...',
+    'loading.book': '正在加载 {name}...',
+    'loading.initFailed': '初始化失败',
+    'loading.saveFailed': '保存失败',
+    'loading.clearSuccess': '清除学习记录成功',
+    'loading.clearFailed': '清除失败',
+    'word.empty': '词典中暂无该词条。',
+    'word.phonetic': '音标',
+    'word.reading': '假名',
+    'word.meaning': '释义',
+    'word.synonym': '同义',
+    'word.phrase': '词组',
+    'word.related': '相关词',
+    'word.example': '例句',
+    'word.readExample': '朗读例句',
+    'word.readSynonyms': '朗读同义词',
+    'word.ttsUnsupported': '当前浏览器不支持语音合成',
+    'about.title': '关于',
+    'about.lead': '学习英语是长期过程，如不坚持，本应用对您的帮助甚微。',
+    'about.text':
+      '本应用基于 2013 年 Windows Phone 版《极速背单词 免费版》逆向重写，保留原版的词库、记忆曲线、学习队列和成绩体系，并适配现代手机浏览器与 PWA。',
+    'about.books': '本词书',
+    'about.entries': '个词条',
+    'about.offline': '离线',
+    'about.pwa': 'PWA 可用',
+    'about.feedback': '反馈意见',
+    'about.install': '安装到主屏幕',
+    'about.github': 'GitHub 仓库',
+    'about.license': '许可证：GPLv3',
+    'about.footnote':
+      '原版作者：DerekXu · 本版本为非官方个人重写版，仅用于学习与交流。学习记录与设置仅保存在本机浏览器中，不会上传。',
+    'achievement.title': '学习成果',
+    'achievement.tabs': '学习成果分类',
+    'achievement.tab.review': '待复习单词',
+    'achievement.tab.learned': '学会的单词',
+    'achievement.tab.learning': '在学的单词',
+    'achievement.total': '共 {count} 个',
+    'achievement.level': '记忆级别',
+    'achievement.empty': '暂无单词',
+    'achievement.limit': '显示前 {shown} 个，共 {total} 个',
+    'review.noWords': '目前没有需要记忆的单词',
+    'review.addKnown': '加为熟词',
+    'review.addKnownMessage':
+      '当前单词加为熟词后，将不再出现在你的复习和学习计划中，是否继续？',
+    'review.markKnownHint': '不再出现在复习和学习计划中',
+    'review.addKnownSuccess': '已加为熟词',
+    'review.status.mature': '熟词',
+    'review.status.learning': '学习中',
+    'review.status.new': '生词',
+    'review.queue': '{count} 个待学',
+    'review.play': '播放发音',
+    'review.promptTitle': '这个单词认识吗？',
+    'review.promptHint': '先回忆意思，再选择“认识”或“不认识”。',
+    'review.dontKnow': '不认识',
+    'review.know': '认识',
+    'review.next': '下一个',
+    'review.wrong': '错误',
+    'review.right': '正确',
+    'exam.title': '词书测验',
+    'exam.subtitle': '随机抽测 50 个单词',
+    'exam.menu': '词书测验',
+    'exam.introTitle': '完成词书测验',
+    'exam.introText':
+      '从当前词书中随机抽取 50 个单词（不足 50 个则全部抽取），包括已经记住的单词。全部答对，词书才算真正完成。',
+    'exam.introNote':
+      '答错的单词记忆等级会降到 8，需要继续复习。测验结果也可以用来估算你已经认识多少单词。',
+    'exam.start': '开始测验',
+    'exam.startExam': '开始 50 词测验',
+    'exam.retake': '重新测验',
+    'exam.backToReview': '返回学习',
+    'exam.quitTitle': '退出测验',
+    'exam.quitMessage': '退出后本次测验结果不会保存，是否退出？',
+    'exam.quit': '退出',
+    'exam.progress': '{current} / {total}',
+    'exam.knownCount': '认识 {count} 个',
+    'exam.promptTitle': '这个单词认识吗？',
+    'exam.promptHint': '先回忆意思，再选择“认识”或“不认识”。',
+    'exam.dontKnow': '不认识',
+    'exam.know': '认识',
+    'exam.wrong': '错误',
+    'exam.right': '正确',
+    'exam.resultTitlePassed': '测验通过！',
+    'exam.resultTitleSamplePassed': '抽测通过',
+    'exam.resultTitleFailed': '测验未通过',
+    'exam.resultPassedText': '所有单词都通过了，这本词书已经完成。',
+    'exam.resultSamplePassedText':
+      '本次抽测全部通过，但词书中还有 {count} 个单词需要继续复习，全部达到最高等级后词书才算完成。',
+    'exam.resultFailedText':
+      '有 {count} 个单词没有通过，已把它们的记忆等级降到 8。继续学习后再来测验吧。',
+    'exam.failedWords': '需要继续复习的单词',
+    'exam.resultPassedBadge': '词书已完成',
+    'exam.resultSampleBadge': '抽测通过',
+    'exam.resultFailedBadge': '词书未完成',
+    'exam.resultScore': '通过 {passed} / {total}',
+    'exam.resultEstimate': '估计认识 {count} 个单词',
+    'exam.resultEstimateHint': '按随机抽测比例估算，本词书共 {count} 个单词',
+    'exam.lastResult': '上次测验：通过 {passed} / {total}',
+    'exam.estimate': '估计认识 {count} 个单词',
+    'exam.entryTitle': '词书测验',
+    'exam.entryText': '随机抽测 50 个单词，全部通过才算完成词书，也可以用来估算词汇量。',
+    'exam.finishedTitle': '这本词书已学完',
+    'exam.finishedText': '参加 50 词测验并全部答对，才算真正完成这本词书。',
+    'exam.noWords': '当前词书没有可测验的单词',
+    'score.title': '学习成绩',
+    'score.heroLabel': '当前成绩',
+    'score.bookMeta': '{name} · 共 {count} 词',
+    'score.today': '今日得分',
+    'score.current': '目前成绩',
+    'score.completion': '完成度',
+    'score.history': '历史成绩',
+    'score.date': '日期',
+    'score.score': '得分',
+    'score.empty': '暂无成绩记录',
+    'book.title': '选择词库',
+    'book.subtitle': '选择一本词书开始学习',
+    'book.selectTitle': '选择课本',
+    'book.selectMessage': '您选择了 {name}，是否进行学习？',
+    'book.start': '开始学习',
+    'book.loadFailed': '词库加载失败，请稍后重试',
+    'book.switchFailed': '切换词库失败，请稍后重试',
+    'book.current': '当前',
+    'book.meta': '共 {count} · 在学 {learning} · 已会 {learned}',
+    'book.switching': '正在切换词库...',
+    'voice.title': '单词发音',
+    'voice.subtitle': '浏览器语音 / 有道在线发音',
+    'voice.source': '发音来源',
+    'voice.sourceHint': '选择使用浏览器内置语音（WebTTS）或有道在线发音。',
+    'voice.webtts': '浏览器语音',
+    'voice.youdao': '有道在线发音',
+    'voice.webttsText':
+      '使用浏览器内置的 Web Speech 语音合成朗读单词，不需要网络；具体的英语音色取决于系统已安装的语音。',
+    'voice.webttsUnsupported': '当前浏览器不支持 Web Speech 语音合成',
+    'voice.webttsFailed': '浏览器语音播放失败',
+    'voice.webttsUnavailable': '当前系统没有可用的语音',
+    'voice.voice': '浏览器语音',
+    'voice.voiceHint': '选择 WebTTS 使用的系统语音；自动会根据语言匹配。',
+    'voice.autoVoice': '自动选择',
+    'voice.autoVoiceHint': '按语言自动匹配',
+    'voice.noVoices': '未检测到浏览器语音',
+    'voice.selectedVoice': '当前语音',
+    'voice.offlineTitle': '离线可用',
+    'voice.webttsNoteText':
+      '浏览器语音由系统朗读引擎生成，不经过有道接口，也不需要联网。若系统没有安装对应语言的语音，可能无法发声或音色不理想。',
+    'voice.japaneseTitle': '日语发音',
+    'voice.japaneseNote':
+      '日语单词和例句会自动使用浏览器日语音色（ja-JP）；有道发音仅用于英语，日语会直接改用浏览器语音。',
+    'voice.test': '试听 ability',
+    'voice.stop': '停止',
+    'voice.type': '发音类型',
+    'voice.us': '美音',
+    'voice.uk': '英音',
+    'voice.typeHint': '切换后，单词旁喇叭和自动发音都会使用对应口音。',
+    'voice.diag': '播放诊断',
+    'voice.engine': '播放引擎',
+    'voice.supported': 'HTMLAudio 支持',
+    'voice.unsupported': '不支持',
+    'voice.current': '当前发音',
+    'voice.usWeb': '美音（en-US）',
+    'voice.ukWeb': '英音（en-GB）',
+    'voice.playState': '播放状态',
+    'voice.loading': '正在加载',
+    'voice.playing': '正在播放',
+    'voice.playFailed': '播放失败',
+    'voice.ready': '就绪',
+    'voice.unsupportedWarning': '当前浏览器不支持 HTMLAudio，无法播放在线发音。',
+    'voice.networkTitle': '需要网络连接',
+    'voice.networkText':
+      '有道接口没有返回 CORS 头，浏览器只能直接播放，不能把 MP3 读入本地缓存。词库和学习记录仍可离线使用，但发音需要联网。',
+    'voice.noSoundTitle': '听不到声音？',
+    'voice.noSoundText':
+      '检查系统音量和静音开关；确认当前网络能访问 dict.youdao.com；如果是移动浏览器，首次播放需要点击喇叭。',
+    'voice.youdaoFailed': '有道发音加载失败',
+    'voice.networkFailed': '有道发音加载失败，请检查网络连接',
+    'voice.blocked': '浏览器阻止了播放，请再次点击喇叭',
+    'voice.formatFailed': '浏览器不支持该音频格式',
+    'settings.title': '设置',
+    'settings.learning': '学习',
+    'settings.autoPlay': '自动发音',
+    'settings.autoPlayDesc': '显示新单词时自动朗读',
+    'settings.order': '单词学习排序方式',
+    'settings.orderDesc': '切换后会重新生成学习队列',
+    'settings.sequential': '顺序学习',
+    'settings.random': '乱序学习',
+    'settings.display': '显示内容',
+    'settings.synonym': '同义词',
+    'settings.synonymDesc': '在释义下方显示同义词',
+    'settings.wordGroup': '词组',
+    'settings.wordGroupDesc': '显示该单词的常见词组',
+    'settings.sentence': '例句',
+    'settings.sentenceDesc': '显示第一条例句和翻译',
+    'settings.pronunciation': '发音',
+    'settings.pronunciationDesc': '选择系统语音、调整语速',
+    'settings.language': '界面语言',
+    'settings.languageDesc': '界面语言，默认跟随浏览器',
+    'settings.learnerLanguage': '学习者语言',
+    'settings.learnerLanguageDesc': '词义和解释使用的语言，目前仅支持简体中文',
+    'settings.appearance': '外观',
+    'settings.themeDesc': '选择浅色、深色或跟随系统',
+    'settings.theme.light': '浅色',
+    'settings.theme.dark': '深色',
+    'settings.theme.system': '跟随系统',
+    'settings.data': '数据',
+    'settings.profile': '个人资料与备份',
+    'settings.profileDesc': '导出或导入学习进度',
+    'settings.clear': '清除学习记录',
+    'settings.clearTitle': '提示',
+    'settings.clearMessage':
+      '清除学习记录将清除您所有的学习记录，导致当前的学习进度丢失，确认清除吗？',
+    'settings.clearConfirm': '清除',
+    'learnerLanguage.zh': '中文（简体）',
+    'profile.title': '个人资料',
+    'profile.subtitle': '导出或导入学习进度',
+    'profile.currentBook': '当前词书',
+    'profile.noBook': '尚未选择词书',
+    'profile.learning': '在学单词',
+    'profile.learned': '已学会',
+    'profile.scores': '成绩记录',
+    'profile.export': '导出学习进度',
+    'profile.exportHint':
+      '导出为 JSON 文件，包含单词记忆状态、成绩和当前队列，可在其他设备导入。',
+    'profile.import': '导入学习进度',
+    'profile.importHint': '选择之前导出的 JSON 文件。导入会覆盖当前设备上的学习进度。',
+    'profile.exported': '学习进度已导出',
+    'profile.imported': '学习进度已导入，正在刷新...',
+    'profile.invalid': '文件格式不正确，无法导入',
+    'profile.importTitle': '导入学习进度',
+    'profile.importMessage':
+      '将导入 {words} 条单词记录和 {scores} 条成绩记录，并覆盖当前进度，是否继续？',
+    'profile.importConfirm': '导入',
+    'profile.reading': '正在读取文件...',
+    'profile.failed': '导入失败：{message}',
+    'profile.exportFailed': '导出失败：{message}',
+    'profile.note': '备份文件仅包含学习进度，不包含词库数据。词库会随应用一起加载。',
+    'pwa.updateTitle': '新版本可用',
+    'pwa.updateText': '检测到新版本。立即更新会重新加载应用，学习进度保存在本机，不会丢失。',
+    'pwa.updateNow': '立即更新',
+    'pwa.later': '稍后',
+  },
+  en: {
+    'app.title': 'Speed Vocab',
+    'app.version': 'Web · v{version}',
+    'app.feedbackSubject': '{title} feedback',
+    'common.cancel': 'Cancel',
+    'common.confirm': 'OK',
+    'common.back': 'Back',
+    'common.menu': 'Menu',
+    'common.retry': 'Retry',
+    'common.installed': 'Installed',
+    'common.current': 'Current',
+    'common.wordCount': '{count} words',
+    'common.loading': 'Loading',
+    'common.failed': 'Failed to load',
+    'nav.achievement': 'Progress',
+    'nav.score': 'Scores',
+    'nav.books': 'Word books',
+    'nav.more': 'More',
+    'menu.title': 'More',
+    'menu.voice': 'Pronunciation',
+    'menu.settings': 'Settings',
+    'menu.profile': 'Profile',
+    'menu.feedback': 'Feedback',
+    'menu.rate': 'Rate this app',
+    'menu.about': 'About',
+    'menu.thanks': 'Thanks for your support!',
+    'empty.title': 'Nothing left to learn',
+    'empty.text': 'You have finished this word book. Check your scores for the results.',
+    'loading.starting': 'Starting',
+    'loading.books': 'Loading word books...',
+    'loading.records': 'Loading study records...',
+    'loading.book': 'Loading {name}...',
+    'loading.initFailed': 'Failed to initialize',
+    'loading.saveFailed': 'Failed to save',
+    'loading.clearSuccess': 'Study records cleared',
+    'loading.clearFailed': 'Failed to clear records',
+    'word.empty': 'This word is not in the dictionary.',
+    'word.phonetic': 'Phonetic',
+    'word.reading': 'Reading',
+    'word.meaning': 'Meaning',
+    'word.synonym': 'Synonyms',
+    'word.phrase': 'Phrases',
+    'word.related': 'Related',
+    'word.example': 'Example',
+    'word.readExample': 'Read example sentence',
+    'word.readSynonyms': 'Read synonyms',
+    'word.ttsUnsupported': 'Speech synthesis is not supported in this browser',
+    'about.title': 'About',
+    'about.lead': 'Learning English takes time. Without consistency, this app can only help a little.',
+    'about.text':
+      'This app is an unofficial rewrite of the 2013 Windows Phone app “极速背单词 免费版”. It keeps the original word books, forgetting curve, study queue and scoring system, adapted for modern mobile browsers and PWA.',
+    'about.books': 'word books',
+    'about.entries': 'entries',
+    'about.offline': 'Offline',
+    'about.pwa': 'PWA ready',
+    'about.feedback': 'Feedback',
+    'about.install': 'Install to home screen',
+    'about.github': 'GitHub repository',
+    'about.license': 'License: GPLv3',
+    'about.footnote':
+      'Original author: DerekXu · This is an unofficial personal rewrite for learning and exchange. Study records and settings stay in this browser and are never uploaded.',
+    'achievement.title': 'Progress',
+    'achievement.tabs': 'Progress categories',
+    'achievement.tab.review': 'Due for review',
+    'achievement.tab.learned': 'Learned',
+    'achievement.tab.learning': 'Learning',
+    'achievement.total': '{count} total',
+    'achievement.level': 'Level',
+    'achievement.empty': 'No words',
+    'achievement.limit': 'Showing first {shown} of {total}',
+    'review.noWords': 'No words to study right now',
+    'review.addKnown': 'Mark known',
+    'review.addKnownMessage': 'This word will be removed from your review and study plan. Continue?',
+    'review.markKnownHint': 'Remove it from your review and study plan',
+    'review.addKnownSuccess': 'Marked as known',
+    'review.status.mature': 'Known',
+    'review.status.learning': 'Learning',
+    'review.status.new': 'New',
+    'review.queue': '{count} to learn',
+    'review.play': 'Play pronunciation',
+    'review.promptTitle': 'Do you know this word?',
+    'review.promptHint': 'Recall the meaning first, then choose “Know” or “Don’t know”.',
+    'review.dontKnow': 'Don’t know',
+    'review.know': 'Know',
+    'review.next': 'Next',
+    'review.wrong': 'Wrong',
+    'review.right': 'Right',
+    'exam.title': 'Book exam',
+    'exam.subtitle': '50 random words',
+    'exam.menu': 'Book exam',
+    'exam.introTitle': 'Finish with an exam',
+    'exam.introText':
+      '50 words are drawn at random from the current book (or all words if the book is smaller), including words you have already learned. You must pass every word for the book to count as finished.',
+    'exam.introNote':
+      'Failed words drop to memory level 8 and need more review. The result also estimates how many words you know.',
+    'exam.start': 'Start exam',
+    'exam.startExam': 'Start 50-word exam',
+    'exam.retake': 'Retake exam',
+    'exam.backToReview': 'Back to study',
+    'exam.quitTitle': 'Quit exam',
+    'exam.quitMessage': 'Your answers will not be saved. Quit the exam?',
+    'exam.quit': 'Quit',
+    'exam.progress': '{current} / {total}',
+    'exam.knownCount': '{count} known',
+    'exam.promptTitle': 'Do you know this word?',
+    'exam.promptHint': 'Recall the meaning, then choose “Know” or “Don’t know”.',
+    'exam.dontKnow': 'Don’t know',
+    'exam.know': 'Know',
+    'exam.wrong': 'Wrong',
+    'exam.right': 'Right',
+    'exam.resultTitlePassed': 'Exam passed!',
+    'exam.resultTitleSamplePassed': 'Sample passed',
+    'exam.resultTitleFailed': 'Exam not passed',
+    'exam.resultPassedText': 'You passed every word. This word book is complete.',
+    'exam.resultSamplePassedText':
+      'You passed this sample, but {count} words in the book still need review before the book is finished.',
+    'exam.resultFailedText':
+      '{count} words failed and have been moved back to memory level 8. Keep learning and try again.',
+    'exam.failedWords': 'Words to keep reviewing',
+    'exam.resultPassedBadge': 'Book completed',
+    'exam.resultSampleBadge': 'Sample passed',
+    'exam.resultFailedBadge': 'Book not completed',
+    'exam.resultScore': 'Passed {passed} / {total}',
+    'exam.resultEstimate': 'Estimated vocabulary: {count} words',
+    'exam.resultEstimateHint': 'Estimated from the random sample; this book has {count} words.',
+    'exam.lastResult': 'Last exam: {passed} / {total} passed',
+    'exam.estimate': 'Estimated vocabulary: {count} words',
+    'exam.entryTitle': 'Book exam',
+    'exam.entryText':
+      'A 50-word random test. Pass every word to finish the book, and estimate your vocabulary.',
+    'exam.finishedTitle': 'You finished this book',
+    'exam.finishedText': 'Pass the 50-word exam to make it official.',
+    'exam.noWords': 'No words available for the exam',
+    'score.title': 'Scores',
+    'score.heroLabel': 'Current score',
+    'score.bookMeta': '{name} · {count} words',
+    'score.today': 'Today',
+    'score.current': 'Current score',
+    'score.completion': 'Completion',
+    'score.history': 'Score history',
+    'score.date': 'Date',
+    'score.score': 'Score',
+    'score.empty': 'No score records yet',
+    'book.title': 'Word books',
+    'book.subtitle': 'Choose a word book to start learning',
+    'book.selectTitle': 'Choose a word book',
+    'book.selectMessage': 'You selected {name}. Start learning?',
+    'book.start': 'Start learning',
+    'book.loadFailed': 'Failed to load word books. Please try again later.',
+    'book.switchFailed': 'Failed to switch word book. Please try again later.',
+    'book.current': 'Current',
+    'book.meta': '{count} total · {learning} learning · {learned} learned',
+    'book.switching': 'Switching word book...',
+    'voice.title': 'Pronunciation',
+    'voice.subtitle': 'Browser speech / Youdao online audio',
+    'voice.source': 'Pronunciation source',
+    'voice.sourceHint': 'Choose the browser’s built-in speech synthesis (WebTTS) or Youdao online audio.',
+    'voice.webtts': 'Browser speech',
+    'voice.youdao': 'Youdao online audio',
+    'voice.webttsText':
+      'Uses the browser’s built-in Web Speech synthesis to read words. No network is required; the actual voice depends on the voices installed on your system.',
+    'voice.webttsUnsupported': 'Browser speech synthesis is not supported in this browser',
+    'voice.webttsFailed': 'Browser speech playback failed',
+    'voice.webttsUnavailable': 'No voice is available on this system',
+    'voice.voice': 'Browser voice',
+    'voice.voiceHint': 'Choose the system voice used by WebTTS. Auto matches by language.',
+    'voice.autoVoice': 'Auto',
+    'voice.autoVoiceHint': 'Match by language',
+    'voice.noVoices': 'No browser voices detected',
+    'voice.selectedVoice': 'Selected voice',
+    'voice.offlineTitle': 'Works offline',
+    'voice.webttsNoteText':
+      'Browser speech is generated by the system speech engine, does not use Youdao, and works without a network connection. If no matching voice is installed, playback may fail or sound poor.',
+    'voice.japaneseTitle': 'Japanese speech',
+    'voice.japaneseNote':
+      'Japanese words and examples automatically use the browser’s Japanese voice (ja-JP). Youdao audio is English-only; Japanese falls back to browser speech.',
+    'voice.test': 'Test “ability”',
+    'voice.stop': 'Stop',
+    'voice.type': 'Accent',
+    'voice.us': 'US',
+    'voice.uk': 'UK',
+    'voice.typeHint':
+      'The original app uses US pronunciation by default. Changing this affects both the speaker button and auto-play.',
+    'voice.diag': 'Playback diagnostics',
+    'voice.engine': 'Playback engine',
+    'voice.supported': 'HTMLAudio supported',
+    'voice.unsupported': 'Unsupported',
+    'voice.current': 'Current accent',
+    'voice.usWeb': 'US (en-US)',
+    'voice.ukWeb': 'UK (en-GB)',
+    'voice.playState': 'Playback status',
+    'voice.loading': 'Loading',
+    'voice.playing': 'Playing',
+    'voice.playFailed': 'Playback failed',
+    'voice.ready': 'Ready',
+    'voice.unsupportedWarning':
+      'This browser does not support HTMLAudio, so online pronunciation cannot be played.',
+    'voice.networkTitle': 'Network required',
+    'voice.networkText':
+      'The Youdao endpoint does not send CORS headers, so the browser can only play audio directly; MP3 files cannot be read into the local cache. Word books and study records still work offline, but pronunciation needs a network connection.',
+    'voice.noSoundTitle': 'No sound?',
+    'voice.noSoundText':
+      'Check the system volume and mute switch; make sure dict.youdao.com is reachable; on mobile browsers the first playback needs a tap on the speaker.',
+    'voice.youdaoFailed': 'Failed to load Youdao audio',
+    'voice.networkFailed': 'Failed to load Youdao audio. Check your network connection.',
+    'voice.blocked': 'The browser blocked playback. Tap the speaker again.',
+    'voice.formatFailed': 'This audio format is not supported by the browser',
+    'settings.title': 'Settings',
+    'settings.learning': 'Learning',
+    'settings.autoPlay': 'Auto-play pronunciation',
+    'settings.autoPlayDesc': 'Read new words aloud automatically',
+    'settings.order': 'Study order',
+    'settings.orderDesc': 'Changing this rebuilds the study queue',
+    'settings.sequential': 'Sequential',
+    'settings.random': 'Random',
+    'settings.display': 'Displayed content',
+    'settings.synonym': 'Synonyms',
+    'settings.synonymDesc': 'Show synonyms below the meaning',
+    'settings.wordGroup': 'Phrases',
+    'settings.wordGroupDesc': 'Show common phrases for the word',
+    'settings.sentence': 'Example sentence',
+    'settings.sentenceDesc': 'Show the first example and its translation',
+    'settings.pronunciation': 'Pronunciation',
+    'settings.pronunciationDesc': 'Choose the accent and playback options',
+    'settings.language': 'Interface language',
+    'settings.languageDesc': 'Interface language, defaults to your browser',
+    'settings.learnerLanguage': 'Learner language',
+    'settings.learnerLanguageDesc': 'Language used for word meanings and explanations. Simplified Chinese only for now',
+    'settings.appearance': 'Appearance',
+    'settings.themeDesc': 'Light, dark, or follow the system',
+    'settings.theme.light': 'Light',
+    'settings.theme.dark': 'Dark',
+    'settings.theme.system': 'System',
+    'settings.data': 'Data',
+    'settings.profile': 'Profile & backup',
+    'settings.profileDesc': 'Export or import your study progress',
+    'settings.clear': 'Clear study records',
+    'settings.clearTitle': 'Notice',
+    'settings.clearMessage': 'Clearing study records will erase all learning progress. Are you sure?',
+    'settings.clearConfirm': 'Clear',
+    'learnerLanguage.zh': 'Chinese (Simplified)',
+    'profile.title': 'Profile',
+    'profile.subtitle': 'Export or import study progress',
+    'profile.currentBook': 'Current word book',
+    'profile.noBook': 'No word book selected',
+    'profile.learning': 'Learning',
+    'profile.learned': 'Learned',
+    'profile.scores': 'Score records',
+    'profile.export': 'Export progress',
+    'profile.exportHint':
+      'Exports a JSON file with word memory states, scores and the current queue. You can import it on another device.',
+    'profile.import': 'Import progress',
+    'profile.importHint':
+      'Choose a JSON file exported earlier. Importing replaces the progress on this device.',
+    'profile.exported': 'Progress exported',
+    'profile.imported': 'Progress imported. Reloading...',
+    'profile.invalid': 'Invalid file format. Nothing was imported.',
+    'profile.importTitle': 'Import progress',
+    'profile.importMessage':
+      'Import {words} word records and {scores} score records and replace the current progress?',
+    'profile.importConfirm': 'Import',
+    'profile.reading': 'Reading file...',
+    'profile.failed': 'Import failed: {message}',
+    'profile.exportFailed': 'Export failed: {message}',
+    'profile.note': 'Backup files contain study progress only; word books are bundled with the app.',
+    'pwa.updateTitle': 'Update available',
+    'pwa.updateText': 'A new version is available. Updating will reload the app; your progress stays on this device.',
+    'pwa.updateNow': 'Update now',
+    'pwa.later': 'Later',
+  },
+};
+
+const BOOK_NAMES = {
+  1: { zh: '中考词汇', en: 'Middle School Exam' },
+  2: { zh: '高考词汇', en: 'College Entrance Exam' },
+  4: { zh: '全国大学英语四级', en: 'CET-4' },
+  6: { zh: '全国大学英语六级', en: 'CET-6' },
+  7: { zh: '研究生入学考试', en: 'Postgraduate Entrance Exam' },
+  21: { zh: 'TOFEL', en: 'TOEFL' },
+  22: { zh: 'IELTS', en: 'IELTS' },
+  23: { zh: 'GRE', en: 'GRE' },
+  31: { zh: '多邻国 CEFR A1–C2', en: 'Duolingo CEFR A1–C2' },
+  11: { zh: '新概念英语1', en: 'New Concept English 1' },
+  12: { zh: '新概念英语2', en: 'New Concept English 2' },
+  13: { zh: '新概念英语3', en: 'New Concept English 3' },
+  14: { zh: '新概念英语4', en: 'New Concept English 4' },
+  41: { zh: '五十音', en: 'Kana' },
+  42: { zh: '新标日 全部词汇', en: 'New Standard Japanese' },
+  43: { zh: 'JLPT N5', en: 'JLPT N5' },
+  44: { zh: 'JLPT N4', en: 'JLPT N4' },
+  45: { zh: 'JLPT N3', en: 'JLPT N3' },
+  46: { zh: 'JLPT N2', en: 'JLPT N2' },
+  47: { zh: 'JLPT N1', en: 'JLPT N1' },
+};
+
+const t = (key, params) => {
+  const language = settings?.language === 'zh' ? 'zh' : 'en';
+  const template = STRINGS[language]?.[key] ?? STRINGS.zh[key] ?? key;
+  return params
+    ? template.replace(/\{(\w+)\}/g, (match, name) =>
+        params[name] === undefined ? match : String(params[name]),
+      )
+    : template;
+};
+
+const bookName = (book) =>
+  BOOK_NAMES[book?.id]?.[settings.language] ?? book?.name ?? '';
+
+const locale = () => (settings.language === 'zh' ? 'zh-CN' : 'en-US');
+const formatCount = (value) => Number(value || 0).toLocaleString(locale());
+
+/* ---------- IndexedDB ---------- */
+
+let dbPromise = null;
+const openDb = () => {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open('jsbdc', 1);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('userWords')) {
+        db.createObjectStore('userWords', { keyPath: 'english' });
+      }
+      if (!db.objectStoreNames.contains('scores')) {
+        db.createObjectStore('scores', { keyPath: 'id' });
+      }
+    };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+  return dbPromise;
+};
+
+const storeGetAll = async (store) => {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(store, 'readonly');
+    const request = transaction.objectStore(store).getAll();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+};
+
+const storeBulkGet = async (store, keys) => {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(store, 'readonly');
+    const objectStore = transaction.objectStore(store);
+    const requests = keys.map(
+      (key) =>
+        new Promise((done) => {
+          const request = objectStore.get(key);
+          request.onsuccess = () => done(request.result);
+          request.onerror = () => done(undefined);
+        }),
+    );
+    Promise.all(requests).then(resolve).catch(reject);
+  });
+};
+
+const storePut = async (store, value) => {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(store, 'readwrite');
+    transaction.objectStore(store).put(value);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+};
+
+const storeBulkPut = async (store, values) => {
+  if (!values.length) return;
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(store, 'readwrite');
+    const objectStore = transaction.objectStore(store);
+    for (const value of values) objectStore.put(value);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+};
+
+const storeClear = async (store) => {
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(store, 'readwrite');
+    transaction.objectStore(store).clear();
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+};
+
+/* ---------- 数据加载 ---------- */
+
+const jsonCache = new Map();
+const fetchJson = async (path) => {
+  const target = url(path);
+  if (jsonCache.has(target)) return jsonCache.get(target);
+  const promise = fetch(target).then((response) => {
+    if (!response.ok) {
+      throw new Error(`${t('common.failed')}: ${target} (${response.status})`);
+    }
+    return response.json();
+  });
+  jsonCache.set(target, promise);
+  try {
+    return await promise;
+  } catch (error) {
+    jsonCache.delete(target);
+    throw error;
+  }
+};
+
+const loadBooks = async () => fetchJson('data/books.json');
+const loadRelation = async (bookId) => {
+  const data = await fetchJson(`data/relations/${bookId}.json`);
+  return data.words;
+};
+
+const dictCache = new Map();
+const dictGroupForWord = (word, language = 'en') => {
+  const first = [...String(word || '')][0] || '';
+  const code = first.codePointAt(0) ?? 0;
+  if (language === 'ja') return `ja-${code % DICT_GROUP_COUNT}`;
+  const lower = first.toLowerCase();
+  return /^[a-z]$/.test(lower) ? lower : `ja-${code % DICT_GROUP_COUNT}`;
+};
+
+const loadDictGroup = async (group) => {
+  if (dictCache.has(group)) return dictCache.get(group);
+  const promise = fetchJson(`data/dictionary/${group}.json`).then((list) => {
+    const map = new Map();
+    for (const entry of list) map.set(entry.e, entry);
+    dictCache.set(group, map);
+    return map;
+  });
+  dictCache.set(group, promise);
+  try {
+    return await promise;
+  } catch (error) {
+    dictCache.delete(group);
+    throw error;
+  }
+};
+
+const getEntry = async (word, language = 'en') => {
+  if (!word) return null;
+  const map = await loadDictGroup(dictGroupForWord(word, language));
+  return map.get(word) ?? null;
+};
+
+const preloadGroups = async (words, language = 'en') => {
+  const groups = [...new Set(words.map((word) => dictGroupForWord(word, language)))];
+  const queue = [...groups];
+  const worker = async () => {
+    while (queue.length) {
+      const group = queue.shift();
+      if (!group) break;
+      try {
+        await loadDictGroup(group);
+      } catch {
+        // 预加载失败不阻塞主流程
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(3, queue.length) }, worker));
+};
+
+/* ---------- 发音 ---------- */
+
+let audioElement = null;
+
+const speechSupported = () =>
+  typeof window !== 'undefined' && 'speechSynthesis' in window;
+
+const audioSupported = () => typeof Audio !== 'undefined';
+
+const pickVoice = (lang, voiceUri) => {
+  if (!speechSupported()) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const prefix = lang.split('-')[0].toLowerCase();
+  if (voiceUri) {
+    const selected = voices.find((voice) => voice.voiceURI === voiceUri);
+    if (selected && selected.lang.toLowerCase().startsWith(prefix)) return selected;
+  }
+  return (
+    voices.find((voice) => voice.lang.toLowerCase() === lang.toLowerCase()) ??
+    voices.find((voice) => voice.lang.toLowerCase().startsWith(prefix)) ??
+    null
+  );
+};
+
+const speechLang = (language, type) => {
+  if (language === 'ja') return 'ja-JP';
+  return type === 'uk' ? 'en-GB' : 'en-US';
+};
+
+const speakWord = (word, language = 'en', options = {}) => {
+  const silent = options.silent === true;
+  const type = options.type ?? settings.pronunciationType;
+  const engine = language === 'ja' ? 'webtts' : (options.engine ?? settings.pronunciationEngine);
+  const value = String(word || '').trim();
+  if (!value) return false;
+
+  if (engine === 'webtts') {
+    if (!speechSupported()) {
+      if (!silent) showToast(t('voice.webttsUnsupported'), 'error');
+      return false;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(value);
+    utterance.lang = speechLang(language, type);
+    utterance.rate = language === 'ja' ? 0.9 : 0.95;
+    const voice = pickVoice(utterance.lang, settings.webttsVoiceUri);
+    if (voice) utterance.voice = voice;
+    utterance.onerror = (event) => {
+      if (event.error === 'canceled' || event.error === 'interrupted') return;
+      if (!silent) {
+        showToast(
+          event.error === 'language-unavailable' || event.error === 'voice-unavailable'
+            ? t('voice.webttsUnavailable')
+            : t('voice.webttsFailed'),
+          'error',
+        );
+      }
+    };
+    window.speechSynthesis.speak(utterance);
+    return true;
+  }
+
+  if (!audioSupported()) {
+    if (!silent) showToast(t('voice.unsupportedWarning'), 'error');
+    return false;
+  }
+  if (!audioElement) audioElement = new Audio();
+  audioElement.pause();
+  audioElement.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(value)}&type=${
+    type === 'uk' ? 1 : 2
+  }`;
+  audioElement.play().catch((error) => {
+    if (!silent) {
+      showToast(
+        error?.name === 'NotAllowedError' ? t('voice.blocked') : t('voice.networkFailed'),
+        'error',
+      );
+    }
+  });
+  return true;
+};
+
+const speakText = (text, language = 'en') => {
+  if (!speechSupported()) return false;
+  const value = String(text || '').trim();
+  if (!value) return false;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(value);
+  utterance.lang = language === 'ja' ? 'ja-JP' : 'en-US';
+  utterance.rate = language === 'ja' ? 0.9 : 0.95;
+  const voice = pickVoice(utterance.lang, settings.webttsVoiceUri);
+  if (voice) utterance.voice = voice;
+  window.speechSynthesis.speak(utterance);
+  return true;
+};
+
+const stopSpeak = () => {
+  if (speechSupported()) window.speechSynthesis.cancel();
+  if (audioElement) audioElement.pause();
+};
+
+/* ---------- 学习记录 / 队列 / 测验记录 ---------- */
+
+const queueKey = (bookId) => `jsbdc-queue:${bookId}`;
+
+const readQueue = (bookId) => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(queueKey(bookId)) || '[]');
+    return Array.isArray(parsed)
+      ? parsed.filter((item) => typeof item === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+};
+
+const persistQueue = (bookId, queue) => {
+  try {
+    localStorage.setItem(queueKey(bookId), JSON.stringify(queue));
+  } catch {
+    // ignore
+  }
+};
+
+const readQueues = () => {
+  const queues = {};
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith('jsbdc-queue:')) continue;
+      const id = key.slice('jsbdc-queue:'.length);
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        if (Array.isArray(parsed)) {
+          queues[id] = parsed.filter((item) => typeof item === 'string');
+        }
+      } catch {
+        // ignore
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return queues;
+};
+
+const clearQueues = () => {
+  const keys = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith('jsbdc-queue:')) keys.push(key);
+  }
+  for (const key of keys) localStorage.removeItem(key);
+};
+
+const readExamRecords = () => {
+  const records = {};
+  try {
+    for (let index = 0; index < localStorage.length; index += 1) {
+      const key = localStorage.key(index);
+      if (!key?.startsWith('jsbdc-exam:')) continue;
+      const record = JSON.parse(localStorage.getItem(key) || 'null');
+      if (record && typeof record.bookId === 'number') {
+        records[String(record.bookId)] = record;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return records;
+};
+
+const writeExamRecord = (record) => {
+  try {
+    localStorage.setItem(`jsbdc-exam:${record.bookId}`, JSON.stringify(record));
+  } catch {
+    // ignore
+  }
+};
+
+const clearExamRecords = () => {
+  const keys = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key?.startsWith('jsbdc-exam:')) keys.push(key);
+  }
+  for (const key of keys) localStorage.removeItem(key);
+};
+
+/* ---------- 学习引擎状态 ---------- */
+
+const state = {
+  view: 'select-book',
+  ready: false,
+  error: null,
+  loadMessage: t('loading.starting'),
+  books: [],
+  details: null,
+  detailsLoading: false,
+  currentBook: null,
+  words: {},
+  wordOrder: [],
+  queue: [],
+  currentWord: null,
+  scores: [],
+  todayScore: 0,
+  currentScore: 0,
+  completedRatio: 0,
+  busy: false,
+  reviewMode: 'ask',
+  markKnown: false,
+  entry: null,
+  entryWord: null,
+  entryLoading: false,
+  lastAutoPlayed: null,
+  autoPlayTimer: null,
+  exam: {
+    phase: 'idle',
+    bookId: null,
+    words: [],
+    index: 0,
+    revealed: false,
+    results: {},
+    busy: false,
+  },
+  examRecords: readExamRecords(),
+  promptShown: false,
+  menuOpen: false,
+  confirm: null,
+  toast: null,
+  voices: [],
+  installPrompt: null,
+  achievementTab: 0,
+};
+
+let confirmResolver = null;
+let navigationDepth = 0;
+let toastId = 0;
+let toastTimer = null;
+let updatePromptWorker = null;
+
+const currentLanguage = () => state.currentBook?.language ?? 'en';
+
+const createRecord = (english, now = Date.now()) => ({
+  english,
+  rememberLevel: 0,
+  rememberTimes: 0,
+  startRememberingAt: now,
+  lastRememberingAt: now,
+  isInTheWordBook: false,
+  rememberCounter: 0,
+  notRememberCounter: 0,
+});
+
+const computeCurrentScore = (words) => {
+  let levelSum = 0;
+  let inBook = 0;
+  for (const word of Object.values(words)) {
+    levelSum += word.rememberLevel;
+    if (word.isInTheWordBook) inBook += 1;
+  }
+  return (levelSum + inBook) * 0.1;
+};
+
+const computeTodayScore = (scores) =>
+  scores.length >= 2 ? scores[0].score - scores[1].score : (scores[0]?.score ?? 0);
+
+const advanceRememberLevel = (record) => {
+  const elapsed = Date.now() - record.startRememberingAt;
+  for (
+    let level = record.rememberLevel + 1;
+    level < FORGET_TIME_POINTS.length && elapsed > FORGET_TIME_POINTS[level];
+    level += 1
+  ) {
+    record.rememberLevel = level;
+  }
+};
+
+const addToWordBook = (record) => {
+  record.isInTheWordBook = true;
+  record.startRememberingAt = Date.now();
+  record.rememberLevel = 0;
+};
+
+const isBookFinished = () =>
+  state.wordOrder.length > 0 &&
+  state.wordOrder.every(
+    (word) => state.words[word]?.rememberLevel === ACHIEVEMENT_LEVEL,
+  );
+
+const examPassed = (bookId) =>
+  Boolean(state.examRecords[String(bookId)]?.passed);
+
+/* ---------- 分数 ---------- */
+
+const initScoresForBook = async (bookId, currentScore) => {
+  const today = dateKey();
+  const all = await storeGetAll('scores');
+  let records = all
+    .filter((record) => record.bookId === bookId)
+    .sort((left, right) => left.date.localeCompare(right.date));
+
+  if (records.length === 0) {
+    records.push({
+      id: scoreId(bookId, previousDateKey()),
+      bookId,
+      date: previousDateKey(),
+      score: 0,
+    });
+  }
+
+  const todayRecord = records.find((record) => record.date === today);
+  const toSave = [];
+
+  if (todayRecord) {
+    todayRecord.score = currentScore;
+    toSave.push(todayRecord);
+  } else {
+    const latest = records[records.length - 1];
+    latest.score = currentScore;
+    const newToday = {
+      id: scoreId(bookId, today),
+      bookId,
+      date: today,
+      score: currentScore,
+    };
+    records.push(newToday);
+    toSave.push(latest, newToday);
+  }
+
+  await storeBulkPut('scores', toSave);
+  const scores = [...records].sort((left, right) => right.date.localeCompare(left.date));
+  return { scores, todayScore: computeTodayScore(scores) };
+};
+
+const refreshScores = async () => {
+  const book = state.currentBook;
+  if (!book) return;
+  const currentScore = computeCurrentScore(state.words);
+  const { scores, todayScore } = await initScoresForBook(book.id, currentScore);
+  state.scores = scores;
+  state.todayScore = todayScore;
+  state.currentScore = currentScore;
+  state.completedRatio = book.count > 0 ? (currentScore / book.count) * 100 : 0;
+};
+
+const updateTodayScore = async () => {
+  const book = state.currentBook;
+  if (!book) return;
+  const currentScore = computeCurrentScore(state.words);
+  const today = dateKey();
+  const id = scoreId(book.id, today);
+  const all = await storeGetAll('scores');
+  const existing = all.find((record) => record.id === id);
+  if (!existing) {
+    await refreshScores();
+    return;
+  }
+  existing.score = currentScore;
+  await storePut('scores', existing);
+  const scores = all
+    .filter((record) => record.bookId === book.id)
+    .sort((left, right) => right.date.localeCompare(left.date));
+  state.scores = scores;
+  state.todayScore = computeTodayScore(scores);
+  state.currentScore = currentScore;
+  state.completedRatio = book.count > 0 ? (currentScore / book.count) * 100 : 0;
+};
+
+/* ---------- 队列 ---------- */
+
+const resetReviewState = () => {
+  state.currentWord = state.queue[0] ?? null;
+  state.reviewMode = 'ask';
+  state.markKnown = false;
+  state.entry = null;
+  state.entryWord = null;
+  state.entryLoading = false;
+  state.lastAutoPlayed = null;
+  maybeAutoPlay();
+};
+
+const ensureQueue = async () => {
+  if (!state.currentBook) return;
+  const queue = [...state.queue];
+  const queued = new Set(queue);
+  const now = Date.now();
+
+  if (queue.length < MIN_QUEUE_WORD_COUNT) {
+    const reviewWords = state.wordOrder
+      .map((word) => state.words[word])
+      .filter(
+        (word) =>
+          word &&
+          word.isInTheWordBook &&
+          word.rememberLevel <= ACHIEVEMENT_LEVEL &&
+          now - word.startRememberingAt > FORGET_TIME_POINTS[word.rememberLevel + 1] &&
+          !queued.has(word.english),
+      )
+      .sort((left, right) => left.rememberLevel - right.rememberLevel);
+
+    if (reviewWords.length > 0) {
+      for (const word of reviewWords.slice(0, INCREASE_QUEUE_WORD_COUNT)) {
+        queue.push(word.english);
+        queued.add(word.english);
+      }
+    } else {
+      const newWords = state.wordOrder
+        .map((word) => state.words[word])
+        .filter((word) => word && !word.isInTheWordBook && !queued.has(word.english));
+      if (settings.orderType === 1) {
+        newWords.sort(
+          (left, right) =>
+            stableOrderRandom(left.english) - stableOrderRandom(right.english),
+        );
+      }
+      for (const word of newWords.slice(0, INCREASE_QUEUE_WORD_COUNT)) {
+        queue.push(word.english);
+        queued.add(word.english);
+      }
+    }
+  }
+
+  state.queue = queue;
+  persistQueue(state.currentBook.id, queue);
+  resetReviewState();
+};
+
+const resetQueue = async () => {
+  if (!state.currentBook) return;
+  state.queue = [];
+  await ensureQueue();
+};
+
+/* ---------- 记单词操作 ---------- */
+
+const rememberWord = async () => {
+  if (state.busy) return;
+  const word = state.currentWord;
+  if (!word) return;
+  state.busy = true;
+  render();
+  try {
+    const record = { ...state.words[word] };
+    const rest = state.queue.slice(1);
+
+    if (record.isInTheWordBook) {
+      advanceRememberLevel(record);
+    } else {
+      record.rememberTimes += 1;
+      if (record.rememberTimes < NEW_WORD_REMEMBER_TIMES) {
+        insertAt(rest, record.rememberTimes + 2, record.english);
+      } else {
+        addToWordBook(record);
+      }
+    }
+
+    record.rememberCounter += 1;
+    record.lastRememberingAt = Date.now();
+    await storePut('userWords', record);
+
+    state.words = { ...state.words, [record.english]: record };
+    state.queue = rest;
+    state.details = null;
+    await ensureQueue();
+    await updateTodayScore();
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  } finally {
+    state.busy = false;
+    render();
+    setTimeout(maybePromptExam, 60);
+  }
+};
+
+const forgetWord = async () => {
+  if (state.busy) return;
+  const word = state.currentWord;
+  if (!word) return;
+  state.busy = true;
+  render();
+  try {
+    const record = { ...state.words[word] };
+    const rest = state.queue.slice(1);
+
+    record.rememberTimes = 0;
+    record.rememberLevel = 0;
+    record.isInTheWordBook = false;
+    record.notRememberCounter += 1;
+    record.lastRememberingAt = Date.now();
+    insertAt(rest, 2, record.english);
+
+    await storePut('userWords', record);
+
+    state.words = { ...state.words, [record.english]: record };
+    state.queue = rest;
+    state.details = null;
+    await ensureQueue();
+    await updateTodayScore();
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  } finally {
+    state.busy = false;
+    render();
+    setTimeout(maybePromptExam, 60);
+  }
+};
+
+const completeRememberWord = async () => {
+  if (state.busy) return;
+  const word = state.currentWord;
+  if (!word) return;
+  state.busy = true;
+  render();
+  try {
+    const record = { ...state.words[word] };
+    const rest = state.queue.slice(1);
+
+    if (!record.isInTheWordBook) {
+      record.isInTheWordBook = true;
+      record.startRememberingAt = Date.now();
+    }
+    record.rememberLevel = ACHIEVEMENT_LEVEL;
+    record.rememberCounter += 1;
+    record.lastRememberingAt = Date.now();
+
+    await storePut('userWords', record);
+
+    state.words = { ...state.words, [record.english]: record };
+    state.queue = rest;
+    state.details = null;
+    await ensureQueue();
+    await updateTodayScore();
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  } finally {
+    state.busy = false;
+    render();
+    setTimeout(maybePromptExam, 60);
+  }
+};
+
+const applyExamFailures = async (failedWords) => {
+  const now = Date.now();
+  const dueStart = now - FORGET_TIME_POINTS[ACHIEVEMENT_LEVEL] - 1000;
+  const nextWords = { ...state.words };
+  const updates = [];
+
+  for (const english of failedWords) {
+    const existing = state.words[english];
+    if (!existing || existing.rememberLevel <= EXAM_FAILED_LEVEL) continue;
+    const record = {
+      ...existing,
+      rememberLevel: EXAM_FAILED_LEVEL,
+      startRememberingAt: Math.min(existing.startRememberingAt, dueStart),
+      lastRememberingAt: now,
+      isInTheWordBook: true,
+      notRememberCounter: existing.notRememberCounter + 1,
+    };
+    updates.push(record);
+    nextWords[english] = record;
+  }
+
+  if (!updates.length) return;
+  await storeBulkPut('userWords', updates);
+  state.words = nextWords;
+  state.details = null;
+  if (!isBookFinished()) state.promptShown = false;
+  await ensureQueue();
+  await updateTodayScore();
+};
+
+const clearRecords = async () => {
+  if (state.busy) return;
+  state.busy = true;
+  render();
+  try {
+    const all = await storeGetAll('userWords');
+    const updated = all.map((record) => ({
+      ...record,
+      isInTheWordBook: false,
+      rememberLevel: 0,
+      rememberTimes: 0,
+    }));
+    await storeBulkPut('userWords', updated);
+    clearExamRecords();
+    state.examRecords = {};
+    state.details = null;
+    const book = state.currentBook;
+    if (book) {
+      localStorage.removeItem(queueKey(book.id));
+      state.queue = [];
+      await loadBook(book.id, { keepView: true });
+    } else {
+      state.queue = [];
+      state.currentWord = null;
+    }
+    showToast(t('loading.clearSuccess'), 'success');
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.clearFailed'), 'error');
+  } finally {
+    state.busy = false;
+    render();
+  }
+};
+
+/* ---------- 词书 ---------- */
+
+const loadBook = async (bookId, options = {}) => {
+  const book = state.books.find((item) => item.id === bookId);
+  if (!book) {
+    settings.userBookId = 0;
+    saveSettings();
+    state.currentBook = null;
+    if (!options.keepView) state.view = 'select-book';
+    state.ready = true;
+    render();
+    return;
+  }
+
+  state.busy = true;
+  state.ready = false;
+  state.loadMessage = t('loading.book', { name: bookName(book) });
+  render();
+
+  try {
+    const relation = await loadRelation(bookId);
+    const existing = await storeBulkGet('userWords', relation);
+    const now = Date.now();
+    const words = {};
+    relation.forEach((word, index) => {
+      words[word] = existing[index] ?? createRecord(word, now);
+    });
+
+    const currentScore = computeCurrentScore(words);
+    const { scores, todayScore } = await initScoresForBook(bookId, currentScore);
+    const queue = readQueue(bookId).filter((word) => Boolean(words[word]));
+
+    state.currentBook = book;
+    state.words = words;
+    state.wordOrder = relation;
+    state.queue = queue;
+    state.currentWord = queue[0] ?? null;
+    state.scores = scores;
+    state.todayScore = todayScore;
+    state.currentScore = currentScore;
+    state.completedRatio = book.count > 0 ? (currentScore / book.count) * 100 : 0;
+    state.reviewMode = 'ask';
+    state.markKnown = false;
+    state.entry = null;
+    state.entryWord = null;
+    state.entryLoading = false;
+    state.lastAutoPlayed = null;
+    state.promptShown = false;
+    state.busy = false;
+    state.ready = true;
+    await ensureQueue();
+    void preloadGroups(relation, book.language ?? 'en');
+    render();
+    maybeAutoPlay();
+    setTimeout(maybePromptExam, 120);
+  } catch (error) {
+    state.busy = false;
+    state.ready = true;
+    throw error;
+  }
+};
+
+const selectBook = async (bookId) => {
+  settings.userBookId = bookId;
+  saveSettings();
+  localStorage.removeItem(queueKey(bookId));
+  state.details = null;
+  state.exam = {
+    phase: 'idle',
+    bookId: null,
+    words: [],
+    index: 0,
+    revealed: false,
+    results: {},
+    busy: false,
+  };
+  await loadBook(bookId);
+  go('review');
+};
+
+const loadBookDetails = async () => {
+  if (state.detailsLoading) return;
+  state.detailsLoading = true;
+  render();
+  try {
+    const allRecords = await storeGetAll('userWords');
+    const recordMap = new Map(allRecords.map((record) => [record.english, record]));
+    const relations = await Promise.all(
+      state.books.map((book) => loadRelation(book.id)),
+    );
+    const currentId = Number(settings.userBookId) || 0;
+    state.details = state.books.map((book, index) => {
+      let learningCount = 0;
+      let learnedCount = 0;
+      for (const word of relations[index]) {
+        const record = recordMap.get(word);
+        if (!record) continue;
+        if (record.isInTheWordBook && record.rememberLevel !== ACHIEVEMENT_LEVEL) {
+          learningCount += 1;
+        }
+        if (record.rememberLevel === ACHIEVEMENT_LEVEL) learnedCount += 1;
+      }
+      return {
+        ...book,
+        learningCount,
+        learnedCount,
+        isCurrent: currentId === book.id,
+      };
+    });
+  } catch {
+    state.details = [];
+    showToast(t('book.loadFailed'), 'error');
+  } finally {
+    state.detailsLoading = false;
+    render();
+  }
+};
+
+/* ---------- 测验 ---------- */
+
+const startExam = (bookId) => {
+  if (!state.currentBook || state.currentBook.id !== bookId) return false;
+  if (!state.wordOrder.length) return false;
+  const words = shuffle(state.wordOrder).slice(
+    0,
+    Math.min(EXAM_WORD_COUNT, state.wordOrder.length),
+  );
+  if (!words.length) return false;
+  state.exam = {
+    phase: 'running',
+    bookId,
+    words,
+    index: 0,
+    revealed: false,
+    results: {},
+    busy: false,
+  };
+  state.entry = null;
+  state.entryWord = null;
+  state.entryLoading = false;
+  state.lastAutoPlayed = null;
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  maybeExamAutoPlay();
+  return true;
+};
+
+const openExam = (bookId) => {
+  if (!state.currentBook || state.currentBook.id !== bookId) return false;
+  if (!startExam(bookId)) {
+    showToast(t('exam.noWords'), 'error');
+    return false;
+  }
+  go('exam');
+  return true;
+};
+
+const examAnswer = async (passed) => {
+  const exam = state.exam;
+  if (exam.phase !== 'running' || exam.busy) return;
+  const word = exam.words[exam.index];
+  if (!word) return;
+  const results = { ...exam.results, [word]: passed };
+
+  if (exam.index + 1 < exam.words.length) {
+    state.exam = {
+      ...exam,
+      results,
+      index: exam.index + 1,
+      revealed: false,
+    };
+    state.entry = null;
+    state.entryWord = null;
+    state.entryLoading = false;
+    state.lastAutoPlayed = null;
+    render();
+    $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+    maybeExamAutoPlay();
+    return;
+  }
+
+  state.exam = { ...exam, results, phase: 'finished', busy: true };
+  render();
+
+  const failed = exam.words.filter((item) => results[item] === false);
+  try {
+    await applyExamFailures(failed);
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  }
+
+  const record = {
+    bookId: exam.bookId,
+    passed: failed.length === 0,
+    date: Date.now(),
+    total: exam.words.length,
+    passedCount: exam.words.length - failed.length,
+  };
+  state.examRecords = { ...state.examRecords, [String(exam.bookId)]: record };
+  writeExamRecord(record);
+  state.exam = { ...state.exam, busy: false };
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+};
+
+const retakeExam = () => {
+  const bookId = state.exam.bookId ?? state.currentBook?.id;
+  if (!bookId) return;
+  state.exam = {
+    phase: 'idle',
+    bookId: null,
+    words: [],
+    index: 0,
+    revealed: false,
+    results: {},
+    busy: false,
+  };
+  startExam(bookId);
+};
+
+const quitExam = async () => {
+  if (state.exam.phase === 'running') {
+    const confirmed = await confirmDialog({
+      title: t('exam.quitTitle'),
+      message: t('exam.quitMessage'),
+      confirmText: t('exam.quit'),
+      danger: true,
+    });
+    if (!confirmed) return;
+  }
+  state.exam = {
+    phase: 'idle',
+    bookId: null,
+    words: [],
+    index: 0,
+    revealed: false,
+    results: {},
+    busy: false,
+  };
+  state.entry = null;
+  state.entryWord = null;
+  state.entryLoading = false;
+  go('review');
+};
+
+const maybePromptExam = async () => {
+  const book = state.currentBook;
+  if (!book) return;
+  const finished = isBookFinished();
+  if (!finished) {
+    state.promptShown = false;
+    return;
+  }
+  if (examPassed(book.id) || state.promptShown) return;
+  if (state.view === 'exam' || state.exam.phase !== 'idle') return;
+  state.promptShown = true;
+  const confirmed = await confirmDialog({
+    title: t('exam.finishedTitle'),
+    message: t('exam.finishedText'),
+    confirmText: t('exam.start'),
+    cancelText: t('exam.backToReview'),
+  });
+  if (confirmed) openExam(book.id);
+};
+
+/* ---------- 自动发音 ---------- */
+
+const maybeAutoPlay = () => {
+  const word = state.currentWord;
+  if (!word || !settings.autoPlayVoice || state.lastAutoPlayed === word) return;
+  state.lastAutoPlayed = word;
+  clearTimeout(state.autoPlayTimer);
+  state.autoPlayTimer = setTimeout(() => {
+    speakWord(word, currentLanguage(), { silent: true });
+  }, 180);
+};
+
+const maybeExamAutoPlay = () => {
+  const exam = state.exam;
+  if (exam.phase !== 'running') return;
+  const word = exam.words[exam.index];
+  if (!word || !settings.autoPlayVoice || state.lastAutoPlayed === word) return;
+  state.lastAutoPlayed = word;
+  clearTimeout(state.autoPlayTimer);
+  state.autoPlayTimer = setTimeout(() => {
+    speakWord(word, currentLanguage(), { silent: true });
+  }, 180);
+};
+
+/* ---------- 词条加载 ---------- */
+
+const ensureEntry = async (word, language, force = false) => {
+  if (!word) {
+    state.entry = null;
+    state.entryWord = null;
+    state.entryLoading = false;
+    return;
+  }
+  if (!force && state.entryWord === word && (state.entry || state.entryLoading)) {
+    return;
+  }
+  state.entryWord = word;
+  state.entryLoading = true;
+  state.entry = null;
+  render();
+  try {
+    const entry = await getEntry(word, language);
+    if (state.entryWord === word) {
+      state.entry = entry;
+      state.entryLoading = false;
+      render();
+    }
+  } catch {
+    if (state.entryWord === word) {
+      state.entry = null;
+      state.entryLoading = false;
+      render();
+    }
+  }
+};
+
+/* ---------- 提示 / 对话框 / 菜单 ---------- */
+
+const showToast = (message, tone = 'default') => {
+  const id = ++toastId;
+  state.toast = { id, message, tone };
+  renderToast();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    if (state.toast?.id === id) {
+      state.toast = null;
+      renderToast();
+    }
+  }, 2600);
+};
+
+const confirmDialog = (options) => {
+  if (confirmResolver) {
+    const previous = confirmResolver;
+    confirmResolver = null;
+    previous(false);
+  }
+  state.confirm = { ...options };
+  return new Promise((resolve) => {
+    confirmResolver = resolve;
+    renderOverlays();
+  });
+};
+
+const closeConfirm = (value) => {
+  const resolver = confirmResolver;
+  confirmResolver = null;
+  state.confirm = null;
+  renderOverlays();
+  if (resolver) resolver(value);
+};
+
+const openMenu = () => {
+  state.menuOpen = true;
+  renderOverlays();
+};
+
+const closeMenu = () => {
+  state.menuOpen = false;
+  renderOverlays();
+};
+
+/* ---------- 视图辅助 ---------- */
+
+const pageHeader = (title, subtitle = '', back = true, backAction = 'back') => `
+  <header class="page-header">
+    ${
+      back
+        ? `<button type="button" class="icon-button page-header__back" data-action="${backAction}" aria-label="${esc(
+            t('common.back'),
+          )}"><span class="back-glyph">‹</span></button>`
+        : ''
+    }
+    <div class="page-header__text">
+      <h1 class="page-header__title">${esc(title)}</h1>
+      ${subtitle ? `<p class="page-header__subtitle">${esc(subtitle)}</p>` : ''}
+    </div>
+  </header>
+`;
+
+const renderBottomBar = () => `
+  <nav class="bottom-bar" aria-label="${esc(t('common.menu'))}">
+    <button type="button" class="bottom-bar__item" data-action="go" data-view="achievement">
+      <img src="${asset('assets/achievement.webp')}" alt="" class="bottom-bar__icon" />
+      <span>${esc(t('nav.achievement'))}</span>
+    </button>
+    <button type="button" class="bottom-bar__item" data-action="go" data-view="score">
+      <img src="${asset('assets/score.webp')}" alt="" class="bottom-bar__icon" />
+      <span>${esc(t('nav.score'))}</span>
+    </button>
+    <button type="button" class="bottom-bar__item" data-action="go" data-view="select-book">
+      <img src="${asset('assets/selectbook.webp')}" alt="" class="bottom-bar__icon" />
+      <span>${esc(t('nav.books'))}</span>
+    </button>
+    <button type="button" class="bottom-bar__item" data-action="menu">
+      <span class="bottom-bar__dots" aria-hidden="true">⋯</span>
+      <span>${esc(t('nav.more'))}</span>
+    </button>
+  </nav>
+`;
+
+const renderLoading = () => `
+  <div class="page">
+    <div class="inline-loading inline-loading--page" role="status">
+      <span class="loading-spinner loading-spinner--small"></span>
+      ${esc(state.loadMessage || t('loading.records'))}
+    </div>
+  </div>
+`;
+
+const renderError = () => `
+  <div class="page">
+    <div class="view-error">
+      <p>${esc(state.error)}</p>
+      <button type="button" class="button button--primary" data-action="retry">${esc(
+        t('common.retry'),
+      )}</button>
+    </div>
+  </div>
+`;
+
+const ttsButton = (text, language, label) => `
+  <button type="button" class="tts-button" data-action="speak" data-text="${esc(
+    text,
+  )}" data-lang="${esc(language)}" aria-label="${esc(label)}" title="${esc(
+    label,
+  )}" ${speechSupported() ? '' : 'disabled'}>🔊</button>
+`;
+
+const detailSection = (label, content) => `
+  <section class="detail-section">
+    <div class="detail-section__label"><span class="detail-section__bar"></span><span>${esc(
+      label,
+    )}</span></div>
+    <div class="detail-section__content">${content}</div>
+  </section>
+`;
+
+const pairList = (pairs, language, readable = false) => `
+  <div class="pair-list">
+    ${(pairs || [])
+      .map(
+        ([text, meaning]) => `
+      <div class="pair ${readable ? 'pair--readable' : ''}">
+        <div class="pair__body">
+          <p class="pair__english">${esc(text)}</p>
+          ${meaning ? `<p class="pair__chinese">${esc(meaning)}</p>` : ''}
+        </div>
+        ${readable ? ttsButton(text, language, t('word.readSynonyms')) : ''}
+      </div>`,
+      )
+      .join('')}
+  </div>
+`;
+
+const renderDetails = (entry, loading, language) => {
+  if (loading) {
+    return `
+      <div class="detail-skeleton" aria-hidden="true">
+        <span class="skeleton skeleton--short"></span>
+        <span class="skeleton"></span>
+        <span class="skeleton skeleton--medium"></span>
+      </div>`;
+  }
+  if (!entry) return `<p class="detail-empty">${esc(t('word.empty'))}</p>`;
+
+  const sections = [];
+  if (entry.sm) {
+    sections.push(
+      detailSection(
+        language === 'ja' ? t('word.reading') : t('word.phonetic'),
+        `<p class="detail-soundmark">${esc(entry.sm)}</p>`,
+      ),
+    );
+  }
+  if (entry.c) {
+    sections.push(
+      detailSection(t('word.meaning'), `<p class="detail-chinese">${esc(entry.c)}</p>`),
+    );
+  }
+  if (settings.showSynonym && entry.syns?.length) {
+    sections.push(
+      detailSection(t('word.synonym'), pairList(entry.syns, language, true)),
+    );
+  }
+  if (settings.showWordGroup && entry.wg?.length) {
+    sections.push(
+      detailSection(
+        language === 'ja' ? t('word.related') : t('word.phrase'),
+        pairList(entry.wg, language),
+      ),
+    );
+  }
+  const sentence = entry.sents?.[0];
+  if (settings.showSentence && sentence) {
+    sections.push(
+      detailSection(
+        t('word.example'),
+        `<div class="pair example-sentence">
+          <div class="pair__body">
+            <p class="pair__english">${esc(sentence[0])}</p>
+            ${sentence[1] ? `<p class="pair__chinese">${esc(sentence[1])}</p>` : ''}
+          </div>
+          ${ttsButton(sentence[0], language, t('word.readExample'))}
+        </div>`,
+      ),
+    );
+  }
+
+  return `<div class="word-details ${language === 'ja' ? 'word-details--ja' : ''}">${sections.join(
+    '',
+  )}</div>`;
+};
+
+/* ---------- 视图：复习 ---------- */
+
+const reviewStatus = (record) => {
+  if (!record) return '';
+  if (record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL) {
+    return t('review.status.mature');
+  }
+  return record.isInTheWordBook ? t('review.status.learning') : t('review.status.new');
+};
+
+const reviewLevel = (record) => {
+  if (!record) return '';
+  return record.isInTheWordBook
+    ? `${record.rememberLevel + 1} / ${ACHIEVEMENT_LEVEL + 1}`
+    : `${record.rememberTimes + 1} / ${NEW_WORD_REMEMBER_TIMES}`;
+};
+
+const renderExamEmpty = (passed) => `
+  <div class="review-scroll">
+    <div class="empty-state">
+      <img src="${asset('assets/achievement.webp')}" alt="" class="empty-state__image empty-state__image--small" />
+      <h2 class="empty-state__title">${
+        passed ? t('exam.resultPassedBadge') : t('exam.finishedTitle')
+      }</h2>
+      <p class="empty-state__text">${
+        passed ? t('exam.resultPassedText') : t('exam.finishedText')
+      }</p>
+      ${
+        passed
+          ? ''
+          : `<button type="button" class="button button--primary exam-empty__button" data-action="open-exam">${esc(
+              t('exam.startExam'),
+            )}</button>`
+      }
+    </div>
+  </div>
+`;
+
+const renderEmpty = () => `
+  <div class="review-scroll">
+    <div class="empty-state">
+      <img src="${asset('assets/congratulation.webp')}" alt="" class="empty-state__image" />
+      <h2 class="empty-state__title">${esc(t('empty.title'))}</h2>
+      <p class="empty-state__text">${esc(t('empty.text'))}</p>
+    </div>
+  </div>
+`;
+
+const renderReview = () => {
+  const book = state.currentBook;
+  if (!book) return renderSelectBook();
+  const record = state.currentWord ? state.words[state.currentWord] : null;
+  const language = book.language ?? 'en';
+  const finished = isBookFinished();
+  const passed = examPassed(book.id);
+  const banner = finished && !passed && state.queue.length > 0;
+
+  let body = '';
+  if (record) {
+    body = `
+      <div class="review-scroll">
+        <div class="review-scroll__inner">
+          <div class="word-row">
+            <h1 class="review-word ${language === 'ja' ? 'review-word--ja' : ''}">${esc(
+              record.english,
+            )}</h1>
+            <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+              t('review.play'),
+            )}" ${speechSupported() ? '' : 'disabled'}>
+              <img src="${asset(
+                speechSupported() ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
+              )}" alt="" />
+            </button>
+          </div>
+          ${
+            state.reviewMode === 'ask'
+              ? `<div class="review-prompt">
+                  <p class="review-prompt__title">${esc(t('review.promptTitle'))}</p>
+                  <p class="review-prompt__hint">${esc(t('review.promptHint'))}</p>
+                </div>`
+              : renderDetails(state.entry, state.entryLoading, language)
+          }
+        </div>
+      </div>
+      <div class="review-actions">
+        ${
+          state.reviewMode === 'ask'
+            ? `<button type="button" class="review-choice" data-action="dont-know" ${
+                state.busy ? 'disabled' : ''
+              }>
+                <img src="${asset('assets/nav-no.webp')}" alt="" />
+                <span>${esc(t('review.dontKnow'))}</span>
+              </button>
+              <button type="button" class="review-choice review-choice--accent" data-action="know" ${
+                state.busy ? 'disabled' : ''
+              }>
+                <img src="${asset('assets/nav-yes.webp')}" alt="" />
+                <span>${esc(t('review.know'))}</span>
+              </button>`
+            : state.reviewMode === 'next'
+              ? `<button type="button" class="review-choice review-choice--wide" data-action="next" ${
+                  state.busy ? 'disabled' : ''
+                }>
+                  <img src="${asset('assets/nav-next.webp')}" alt="" />
+                  <span>${esc(t('review.next'))}</span>
+                </button>`
+              : `<div class="review-known-row">
+                  <div>
+                    <span class="review-known-row__title">${esc(t('review.addKnown'))}</span>
+                    <span class="review-known-row__hint">${esc(t('review.markKnownHint'))}</span>
+                  </div>
+                  <button type="button" class="toggle ${
+                    state.markKnown ? 'is-on' : ''
+                  }" role="switch" aria-checked="${state.markKnown}" aria-label="${esc(
+                    t('review.addKnown'),
+                  )}" data-action="mark-known"><span class="toggle__thumb"></span></button>
+                </div>
+                <button type="button" class="review-choice" data-action="wrong" ${
+                  state.busy ? 'disabled' : ''
+                }>
+                  <img src="${asset('assets/nav-incorrect.webp')}" alt="" />
+                  <span>${esc(t('review.wrong'))}</span>
+                </button>
+                <button type="button" class="review-choice review-choice--accent" data-action="right" ${
+                  state.busy ? 'disabled' : ''
+                }>
+                  <img src="${asset('assets/nav-right.webp')}" alt="" />
+                  <span>${esc(t('review.right'))}</span>
+                </button>`
+        }
+      </div>
+    `;
+  } else if (finished) {
+    body = renderExamEmpty(passed);
+  } else {
+    body = renderEmpty();
+  }
+
+  return `
+    <div class="review-page">
+      <header class="review-header">
+        <div>
+          <p class="review-header__book">${esc(bookName(book))}</p>
+          ${
+            record
+              ? `<div class="review-header__meta">
+                  <span class="pill ${
+                    record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL
+                      ? 'pill--success'
+                      : ''
+                  }">${esc(reviewStatus(record))}</span>
+                  <span class="review-header__level">${esc(reviewLevel(record))}</span>
+                </div>`
+              : ''
+          }
+        </div>
+        <span class="review-header__queue">${esc(
+          t('review.queue', { count: state.queue.length }),
+        )}</span>
+      </header>
+      ${
+        banner
+          ? `<div class="exam-banner">
+              <div class="exam-banner__body">
+                <p class="exam-banner__title">${esc(t('exam.finishedTitle'))}</p>
+                <p class="exam-banner__text">${esc(t('exam.finishedText'))}</p>
+              </div>
+              <button type="button" class="button button--primary" data-action="open-exam">${esc(
+                t('exam.start'),
+              )}</button>
+            </div>`
+          : ''
+      }
+      ${body}
+    </div>
+  `;
+};
+
+/* ---------- 视图：选书 ---------- */
+
+const renderBookSkeleton = () => `
+  <div class="book-list">
+    ${Array.from(
+      { length: 6 },
+      () => `
+      <div class="book-card book-card--skeleton">
+        <span class="skeleton skeleton--avatar"></span>
+        <div class="book-card__body">
+          <span class="skeleton skeleton--medium"></span>
+          <span class="skeleton skeleton--short"></span>
+        </div>
+      </div>`,
+    ).join('')}
+  </div>
+`;
+
+const renderSelectBook = () => {
+  const details = state.details;
+  const showSkeleton = !details || (state.detailsLoading && !details.length);
+  return `
+    ${pageHeader(t('book.title'), t('book.subtitle'), Boolean(state.currentBook))}
+    <div class="page">
+      ${
+        showSkeleton
+          ? renderBookSkeleton()
+          : `<div class="book-list">
+              ${details
+                .map(
+                  (book) => `
+                <button type="button" class="book-card ${
+                  book.isCurrent ? 'is-current' : ''
+                }" data-action="select-book" data-id="${book.id}" ${
+                  book.isCurrent ? 'disabled' : ''
+                }>
+                  <img class="book-card__icon" src="${asset(
+                    book.isCurrent ? 'assets/voice-check.webp' : 'assets/book-library.webp',
+                  )}" alt="" />
+                  <span class="book-card__body">
+                    <span class="book-card__title-row">
+                      <span class="book-card__title">${esc(bookName(book))}</span>
+                      ${
+                        book.isCurrent
+                          ? `<span class="badge">${esc(t('book.current'))}</span>`
+                          : ''
+                      }
+                    </span>
+                    <span class="book-card__meta">${esc(
+                      t('book.meta', {
+                        count: formatCount(book.count),
+                        learning: formatCount(book.learningCount),
+                        learned: formatCount(book.learnedCount),
+                      }),
+                    )}</span>
+                  </span>
+                </button>`,
+                )
+                .join('')}
+            </div>`
+      }
+      ${
+        state.detailsLoading
+          ? `<div class="inline-loading" role="status"><span class="loading-spinner loading-spinner--small"></span>${esc(
+              t('common.loading'),
+            )}</div>`
+          : ''
+      }
+    </div>
+  `;
+};
+
+/* ---------- 视图：成绩 ---------- */
+
+const renderScore = () => {
+  const book = state.currentBook;
+  if (!book) return renderSelectBook();
+  const today = dateKey();
+  const record = state.examRecords[String(book.id)];
+  const estimate = record
+    ? Math.round((record.passedCount / record.total) * book.count)
+    : 0;
+
+  return `
+    ${pageHeader(t('score.title'), bookName(book))}
+    <div class="page">
+      <section class="score-hero">
+        <p class="score-hero__label">${esc(t('score.heroLabel'))}</p>
+        <p class="score-hero__value">${state.currentScore.toFixed(1)}</p>
+        <p class="score-hero__meta">${esc(
+          t('score.bookMeta', { name: bookName(book), count: formatCount(book.count) }),
+        )}</p>
+      </section>
+      <div class="score-grid">
+        <div class="score-card">
+          <span class="score-card__label">${esc(t('score.today'))}</span>
+          <span class="score-card__value">${state.todayScore.toFixed(1)}</span>
+        </div>
+        <div class="score-card">
+          <span class="score-card__label">${esc(t('score.current'))}</span>
+          <span class="score-card__value">${state.currentScore.toFixed(1)}</span>
+        </div>
+        <div class="score-card">
+          <span class="score-card__label">${esc(t('score.completion'))}</span>
+          <span class="score-card__value">${state.completedRatio.toFixed(1)}%</span>
+        </div>
+      </div>
+
+      <section class="exam-entry card">
+        <div class="exam-entry__body">
+          <div class="exam-entry__heading">
+            <span aria-hidden="true">✓</span>
+            <h2 class="card__title">${esc(t('exam.entryTitle'))}</h2>
+          </div>
+          <p class="card__text">${esc(t('exam.entryText'))}</p>
+          ${
+            record
+              ? `<div class="exam-entry__result">
+                  <span class="pill ${record.passed ? 'pill--success' : ''}">${esc(
+                    record.passed ? t('exam.resultPassedBadge') : t('exam.resultFailedBadge'),
+                  )}</span>
+                  <span>${esc(
+                    t('exam.lastResult', {
+                      passed: record.passedCount,
+                      total: record.total,
+                    }),
+                  )}</span>
+                  <span>${esc(
+                    t('exam.estimate', { count: formatCount(estimate) }),
+                  )}</span>
+                </div>`
+              : ''
+          }
+        </div>
+        <button type="button" class="button button--primary exam-entry__button" data-action="go" data-view="exam">${esc(
+          t('exam.start'),
+        )}</button>
+      </section>
+
+      <section class="score-history">
+        <h2 class="section-title">${esc(t('score.history'))}</h2>
+        <div class="score-history__head"><span>${esc(t('score.date'))}</span><span>${esc(
+          t('score.score'),
+        )}</span></div>
+        ${
+          state.scores.length === 0
+            ? `<p class="muted-text">${esc(t('score.empty'))}</p>`
+            : `<div class="score-history__list">
+                ${state.scores
+                  .map(
+                    (item) => `
+                  <div class="score-history__row ${
+                    item.date === today ? 'is-today' : ''
+                  }"><span>${esc(item.date)}</span><span>${item.score.toFixed(3)}</span></div>`,
+                  )
+                  .join('')}
+              </div>`
+        }
+      </section>
+    </div>
+  `;
+};
+
+/* ---------- 视图：学习成果 ---------- */
+
+const renderAchievement = () => {
+  const book = state.currentBook;
+  if (!book) return renderSelectBook();
+  const now = Date.now();
+  const all = Object.values(state.words);
+  const reviewWords = all
+    .filter(
+      (word) =>
+        word.isInTheWordBook &&
+        word.rememberLevel <= ACHIEVEMENT_LEVEL &&
+        now - word.startRememberingAt > FORGET_TIME_POINTS[word.rememberLevel + 1],
+    )
+    .sort((left, right) => left.rememberLevel - right.rememberLevel);
+  const learnedWords = all.filter(
+    (word) => word.rememberLevel === ACHIEVEMENT_LEVEL,
+  );
+  const learningWords = all
+    .filter(
+      (word) => word.isInTheWordBook && word.rememberLevel !== ACHIEVEMENT_LEVEL,
+    )
+    .sort((left, right) => right.rememberLevel - left.rememberLevel);
+  const tabs = [
+    { label: t('achievement.tab.review'), words: reviewWords },
+    { label: t('achievement.tab.learned'), words: learnedWords },
+    { label: t('achievement.tab.learning'), words: learningWords },
+  ];
+  const active = tabs[state.achievementTab] ?? tabs[0];
+  const shown = active.words.slice(0, 300);
+
+  return `
+    ${pageHeader(t('achievement.title'), bookName(book))}
+    <div class="page">
+      <div class="segmented" role="tablist" aria-label="${esc(t('achievement.tabs'))}" style="margin-bottom:16px">
+        ${tabs
+          .map(
+            (tab, index) => `
+          <button type="button" class="segmented__item ${
+            state.achievementTab === index ? 'is-active' : ''
+          }" role="tab" aria-selected="${state.achievementTab === index}" data-action="achievement-tab" data-tab="${index}">${esc(
+            tab.label,
+          )}</button>`,
+          )
+          .join('')}
+      </div>
+      <div class="word-list">
+        <div class="word-list__head"><span>${esc(
+          t('achievement.total', { count: formatCount(active.words.length) }),
+        )}</span><span>${esc(t('achievement.level'))}</span></div>
+        ${
+          shown.length === 0
+            ? `<p class="muted-text">${esc(t('achievement.empty'))}</p>`
+            : `<div class="word-list__rows">
+                ${shown
+                  .map(
+                    (word) => `
+                  <div class="word-list__row">
+                    <span class="word-list__english">${esc(word.english)}</span>
+                    <span class="word-list__level">${word.rememberLevel}</span>
+                  </div>`,
+                  )
+                  .join('')}
+              </div>`
+        }
+        ${
+          active.words.length > shown.length
+            ? `<p class="achievement-limit">${esc(
+                t('achievement.limit', {
+                  shown: formatCount(shown.length),
+                  total: formatCount(active.words.length),
+                }),
+              )}</p>`
+            : ''
+        }
+      </div>
+    </div>
+  `;
+};
+
+/* ---------- 视图：测验 ---------- */
+
+const renderExam = () => {
+  const book = state.currentBook;
+  if (!book) return renderSelectBook();
+  const exam = state.exam;
+
+  if (exam.phase === 'running') {
+    const word = exam.words[exam.index];
+    const language = book.language ?? 'en';
+    const passedCount = exam.words.reduce(
+      (count, item) => count + (exam.results[item] ? 1 : 0),
+      0,
+    );
+    return `
+      ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
+      <div class="page exam-page">
+        <div class="exam-progress">
+          <span>${esc(
+            t('exam.progress', { current: exam.index + 1, total: exam.words.length }),
+          )}</span>
+          <span>${esc(t('exam.knownCount', { count: passedCount }))}</span>
+        </div>
+        <div class="exam-progress__track"><span class="exam-progress__fill" style="width:${
+          (exam.index / exam.words.length) * 100
+        }%"></span></div>
+        <div class="exam-word-card">
+          <div class="word-row">
+            <h1 class="review-word exam-word ${
+              language === 'ja' ? 'review-word--ja' : ''
+            }">${esc(word)}</h1>
+            <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+              t('review.play'),
+            )}" ${speechSupported() ? '' : 'disabled'}>
+              <img src="${asset(
+                speechSupported() ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
+              )}" alt="" />
+            </button>
+          </div>
+          ${
+            exam.revealed
+              ? renderDetails(state.entry, state.entryLoading, language)
+              : `<div class="review-prompt">
+                  <p class="review-prompt__title">${esc(t('exam.promptTitle'))}</p>
+                  <p class="review-prompt__hint">${esc(t('exam.promptHint'))}</p>
+                </div>`
+          }
+        </div>
+        <div class="review-actions exam-actions">
+          ${
+            exam.revealed
+              ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
+                  t('exam.wrong'),
+                )}</span></button>
+                <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
+                  t('exam.right'),
+                )}</span></button>`
+              : `<button type="button" class="review-choice" data-action="exam-dont-know" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-no.webp')}" alt="" /><span>${esc(
+                  t('exam.dontKnow'),
+                )}</span></button>
+                <button type="button" class="review-choice review-choice--accent" data-action="exam-know" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
+                  t('exam.know'),
+                )}</span></button>`
+          }
+        </div>
+      </div>
+    `;
+  }
+
+  if (exam.phase === 'finished') {
+    const total = exam.words.length;
+    const failedWords = exam.words.filter((word) => exam.results[word] === false);
+    const passedCount = total - failedWords.length;
+    const passed = total > 0 && failedWords.length === 0;
+    const learnedCount = state.wordOrder.reduce(
+      (count, word) =>
+        count + (state.words[word]?.rememberLevel === ACHIEVEMENT_LEVEL ? 1 : 0),
+      0,
+    );
+    const bookLearned = state.wordOrder.length > 0 && learnedCount === state.wordOrder.length;
+    const bookComplete = passed && bookLearned;
+    const remaining = state.wordOrder.length - learnedCount;
+    const estimate = total > 0 ? Math.round((passedCount / total) * book.count) : 0;
+
+    return `
+      ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
+      <div class="page exam-page">
+        <div class="exam-result">
+          <span class="pill ${passed ? 'pill--success' : ''}">${esc(
+            passed
+              ? bookComplete
+                ? t('exam.resultPassedBadge')
+                : t('exam.resultSampleBadge')
+              : t('exam.resultFailedBadge'),
+          )}</span>
+          <h2 class="exam-result__title ${passed ? 'is-passed' : 'is-failed'}">${esc(
+            passed
+              ? bookComplete
+                ? t('exam.resultTitlePassed')
+                : t('exam.resultTitleSamplePassed')
+              : t('exam.resultTitleFailed'),
+          )}</h2>
+          <div class="exam-result__score">
+            <span class="exam-result__value">${passedCount}</span>
+            <span class="exam-result__divider">/</span>
+            <span class="exam-result__total">${total}</span>
+          </div>
+          <p class="exam-result__estimate">${esc(
+            t('exam.resultEstimate', { count: formatCount(estimate) }),
+          )}</p>
+          <p class="exam-result__hint">${esc(
+            t('exam.resultEstimateHint', { count: formatCount(book.count) }),
+          )}</p>
+          <p class="exam-result__text">${esc(
+            passed
+              ? bookComplete
+                ? t('exam.resultPassedText')
+                : t('exam.resultSamplePassedText', { count: remaining })
+              : t('exam.resultFailedText', { count: failedWords.length }),
+          )}</p>
+          ${
+            failedWords.length
+              ? `<div class="exam-failed">
+                  <p class="exam-failed__title">${esc(t('exam.failedWords'))}</p>
+                  <div class="exam-failed__list">${failedWords
+                    .map(
+                      (word) =>
+                        `<span class="exam-failed__word">${esc(word)}</span>`,
+                    )
+                    .join('')}</div>
+                </div>`
+              : ''
+          }
+          <div class="exam-result__actions">
+            <button type="button" class="button button--ghost" data-action="exam-back">${esc(
+              t('exam.backToReview'),
+            )}</button>
+            <button type="button" class="button button--primary" data-action="exam-retake">${esc(
+              t('exam.retake'),
+            )}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  const record = state.examRecords[String(book.id)];
+  return `
+    ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
+    <div class="page exam-page">
+      <div class="exam-intro">
+        <div class="exam-intro__icon" aria-hidden="true">✓</div>
+        <h2 class="exam-intro__title">${esc(t('exam.introTitle'))}</h2>
+        <p class="exam-intro__text">${esc(t('exam.introText'))}</p>
+        <p class="note exam-intro__note">${esc(t('exam.introNote'))}</p>
+        ${
+          record
+            ? `<div class="exam-last">
+                <span class="pill ${record.passed ? 'pill--success' : ''}">${esc(
+                  record.passed
+                    ? t('exam.resultPassedBadge')
+                    : t('exam.resultFailedBadge'),
+                )}</span>
+                <span class="exam-last__text">${esc(
+                  t('exam.lastResult', {
+                    passed: record.passedCount,
+                    total: record.total,
+                  }),
+                )}</span>
+                <span class="exam-last__text">${esc(
+                  t('exam.estimate', {
+                    count: formatCount(
+                      Math.round((record.passedCount / record.total) * book.count),
+                    ),
+                  }),
+                )}</span>
+              </div>`
+            : ''
+        }
+        <button type="button" class="button button--primary button--block exam-intro__start" data-action="exam-start">${esc(
+          t('exam.startExam'),
+        )}</button>
+      </div>
+    </div>
+  `;
+};
+
+/* ---------- 视图：设置 ---------- */
+
+const toggleRow = (title, desc, key) => `
+  <div class="setting-row">
+    <div>
+      <h3 class="setting-row__title">${esc(title)}</h3>
+      <p class="setting-row__desc">${esc(desc)}</p>
+    </div>
+    <button type="button" class="toggle ${settings[key] ? 'is-on' : ''}" role="switch" aria-checked="${
+      settings[key] ? 'true' : 'false'
+    }" aria-label="${esc(title)}" data-action="toggle" data-key="${esc(key)}"><span class="toggle__thumb"></span></button>
+  </div>
+`;
+
+const segmented = (key, value, options) => `
+  <div class="segmented">
+    ${options
+      .map(
+        (option) => `
+      <button type="button" class="segmented__item ${
+        String(option.value) === String(value) ? 'is-active' : ''
+      }" data-action="segment" data-key="${esc(key)}" data-value="${esc(option.value)}">${esc(
+        option.label,
+      )}</button>`,
+      )
+      .join('')}
+  </div>
+`;
+
+const linkRow = (title, desc, view) => `
+  <button type="button" class="setting-row setting-row--button" data-action="go" data-view="${esc(
+    view,
+  )}">
+    <div>
+      <h3 class="setting-row__title">${esc(title)}</h3>
+      <p class="setting-row__desc">${esc(desc)}</p>
+    </div>
+    <span class="muted-icon" style="font-size:22px">›</span>
+  </button>
+`;
+
+const renderOption = () => `
+  ${pageHeader(t('settings.title'))}
+  <div class="page">
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.learning'))}</h2>
+      ${toggleRow(t('settings.autoPlay'), t('settings.autoPlayDesc'), 'autoPlayVoice')}
+      <div class="setting-row setting-row--stack">
+        <div>
+          <h3 class="setting-row__title">${esc(t('settings.order'))}</h3>
+          <p class="setting-row__desc">${esc(t('settings.orderDesc'))}</p>
+        </div>
+        ${segmented('orderType', settings.orderType, [
+          { value: 1, label: t('settings.random') },
+          { value: 0, label: t('settings.sequential') },
+        ])}
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.display'))}</h2>
+      ${toggleRow(t('settings.synonym'), t('settings.synonymDesc'), 'showSynonym')}
+      ${toggleRow(t('settings.wordGroup'), t('settings.wordGroupDesc'), 'showWordGroup')}
+      ${toggleRow(t('settings.sentence'), t('settings.sentenceDesc'), 'showSentence')}
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.language'))}</h2>
+      <div class="setting-row setting-row--stack">
+        <p class="setting-row__desc">${esc(t('settings.languageDesc'))}</p>
+        ${segmented('language', settings.language, [
+          { value: 'zh', label: '中文' },
+          { value: 'en', label: 'English' },
+        ])}
+      </div>
+      <div class="setting-row">
+        <div>
+          <h3 class="setting-row__title">${esc(t('settings.learnerLanguage'))}</h3>
+          <p class="setting-row__desc">${esc(t('settings.learnerLanguageDesc'))}</p>
+        </div>
+        <span class="setting-row__value">${esc(t('learnerLanguage.zh'))}</span>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.appearance'))}</h2>
+      <div class="setting-row setting-row--stack">
+        <p class="setting-row__desc">${esc(t('settings.themeDesc'))}</p>
+        ${segmented('theme', settings.theme, [
+          { value: 'system', label: t('settings.theme.system') },
+          { value: 'light', label: t('settings.theme.light') },
+          { value: 'dark', label: t('settings.theme.dark') },
+        ])}
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.pronunciation'))}</h2>
+      ${linkRow(t('voice.title'), t('settings.pronunciationDesc'), 'voice')}
+    </section>
+
+    <section class="settings-section">
+      <h2 class="section-title">${esc(t('settings.data'))}</h2>
+      ${linkRow(t('settings.profile'), t('settings.profileDesc'), 'profile')}
+      <button type="button" class="button button--danger button--block" data-action="clear-records" ${
+        state.busy ? 'disabled' : ''
+      }>${esc(t('settings.clear'))}</button>
+    </section>
+
+    <p class="version-text">${esc(
+      t('app.version', { version: APP_VERSION }),
+    )}</p>
+  </div>
+`;
+
+/* ---------- 视图：发音 ---------- */
+
+const renderVoice = () => {
+  const voices = [...state.voices].sort((left, right) => {
+    const leftEnglish = left.lang.toLowerCase().startsWith('en') ? 0 : 1;
+    const rightEnglish = right.lang.toLowerCase().startsWith('en') ? 0 : 1;
+    if (leftEnglish !== rightEnglish) return leftEnglish - rightEnglish;
+    return left.lang.localeCompare(right.lang) || left.name.localeCompare(right.name);
+  });
+  const selectedVoice = voices.find(
+    (voice) => voice.voiceURI === settings.webttsVoiceUri,
+  );
+  const isYoudao = settings.pronunciationEngine === 'youdao';
+
+  return `
+    ${pageHeader(t('voice.title'), t('voice.subtitle'))}
+    <div class="page">
+      <section class="settings-section">
+        <h2 class="section-title">${esc(t('voice.source'))}</h2>
+        <div class="voice-presets">
+          <button type="button" class="chip ${!isYoudao ? 'is-active' : ''}" data-action="set-engine" data-value="webtts">${esc(
+            t('voice.webtts'),
+          )}</button>
+          <button type="button" class="chip ${isYoudao ? 'is-active' : ''}" data-action="set-engine" data-value="youdao">${esc(
+            t('voice.youdao'),
+          )}</button>
+        </div>
+        <p class="muted-text">${esc(t('voice.sourceHint'))}</p>
+        <div class="card" style="margin-top:10px">
+          <p class="card__title">${esc(
+            isYoudao ? t('voice.youdao') : t('voice.webtts'),
+          )}</p>
+          <p class="card__text">${esc(
+            isYoudao ? t('voice.networkText') : t('voice.webttsText'),
+          )}</p>
+          <div class="voice-test-actions">
+            <button type="button" class="button button--primary" data-action="test-voice">${esc(
+              t('voice.test'),
+            )}</button>
+            <button type="button" class="button button--ghost" data-action="stop-voice">${esc(
+              t('voice.stop'),
+            )}</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-section">
+        <h2 class="section-title">${esc(t('voice.type'))}</h2>
+        <div class="voice-presets">
+          <button type="button" class="chip ${
+            settings.pronunciationType === 'us' ? 'is-active' : ''
+          }" data-action="set-accent" data-value="us">${esc(t('voice.us'))}</button>
+          <button type="button" class="chip ${
+            settings.pronunciationType === 'uk' ? 'is-active' : ''
+          }" data-action="set-accent" data-value="uk">${esc(t('voice.uk'))}</button>
+        </div>
+        <p class="muted-text">${esc(t('voice.typeHint'))}</p>
+      </section>
+
+      ${
+        !isYoudao
+          ? `<section class="settings-section">
+              <h2 class="section-title">${esc(t('voice.voice'))}</h2>
+              <p class="muted-text">${esc(t('voice.voiceHint'))}</p>
+              <div class="voice-list">
+                <button type="button" class="voice-item ${
+                  settings.webttsVoiceUri ? '' : 'is-selected'
+                }" data-action="set-voice" data-value="">
+                  <span class="voice-item__body">
+                    <span class="voice-item__name">${esc(t('voice.autoVoice'))}</span>
+                    <span class="voice-item__lang">${esc(t('voice.autoVoiceHint'))}</span>
+                  </span>
+                  ${
+                    settings.webttsVoiceUri
+                      ? ''
+                      : '<span class="voice-item__check" aria-hidden="true">✓</span>'
+                  }
+                </button>
+                ${voices
+                  .map(
+                    (voice) => `
+                  <button type="button" class="voice-item ${
+                    settings.webttsVoiceUri === voice.voiceURI ? 'is-selected' : ''
+                  }" data-action="set-voice" data-value="${esc(voice.voiceURI)}">
+                    <span class="voice-item__body">
+                      <span class="voice-item__name">${esc(voice.name)}</span>
+                      <span class="voice-item__lang">${esc(voice.lang)}</span>
+                    </span>
+                    ${
+                      settings.webttsVoiceUri === voice.voiceURI
+                        ? '<span class="voice-item__check" aria-hidden="true">✓</span>'
+                        : ''
+                    }
+                  </button>`,
+                  )
+                  .join('')}
+              </div>
+              ${voices.length === 0 ? `<p class="muted-text">${esc(t('voice.noVoices'))}</p>` : ''}
+            </section>`
+          : ''
+      }
+
+      <section class="settings-section">
+        <h2 class="section-title">${esc(t('voice.diag'))}</h2>
+        <div class="diag-list">
+          <div class="diag-row"><span>${esc(t('voice.engine'))}</span><span>${
+            isYoudao ? t('voice.youdao') : t('voice.webtts')
+          }</span></div>
+          <div class="diag-row"><span>${esc(t('voice.supported'))}</span><span class="${
+            audioSupported() ? 'diag-ok' : 'diag-error'
+          }">${audioSupported() ? t('voice.supported') : t('voice.unsupported')}</span></div>
+          <div class="diag-row"><span>${esc(t('voice.current'))}</span><span>${
+            settings.pronunciationType === 'uk' ? t('voice.ukWeb') : t('voice.usWeb')
+          }</span></div>
+          <div class="diag-row"><span>${esc(t('voice.selectedVoice'))}</span><span>${esc(
+            selectedVoice
+              ? `${selectedVoice.name} (${selectedVoice.lang})`
+              : t('voice.autoVoice'),
+          )}</span></div>
+        </div>
+      </section>
+
+      <p class="note">
+        <strong>${esc(t('voice.japaneseTitle'))}</strong>${esc(t('voice.japaneseNote'))}
+      </p>
+      <p class="note">
+        <strong>${esc(t('voice.noSoundTitle'))}</strong>${esc(t('voice.noSoundText'))}
+      </p>
+      ${!isYoudao ? `<p class="note"><strong>${esc(t('voice.offlineTitle'))}</strong>${esc(t('voice.webttsNoteText'))}</p>` : ''}
+    </div>
+  `;
+};
+
+/* ---------- 视图：个人资料 ---------- */
+
+const renderProfile = () => {
+  const book = state.currentBook;
+  const all = Object.values(state.words);
+  const learning = all.filter(
+    (word) => word.isInTheWordBook && word.rememberLevel !== ACHIEVEMENT_LEVEL,
+  ).length;
+  const learned = all.filter(
+    (word) => word.rememberLevel === ACHIEVEMENT_LEVEL,
+  ).length;
+
+  return `
+    ${pageHeader(t('profile.title'), t('profile.subtitle'))}
+    <div class="page">
+      <section class="card">
+        <div class="card__row">
+          <div>
+            <p class="card__title">${esc(
+              book ? bookName(book) : t('profile.noBook'),
+            )}</p>
+            <p class="card__text">${esc(t('profile.currentBook'))}</p>
+          </div>
+          <span class="muted-icon" aria-hidden="true" style="font-size:26px">◉</span>
+        </div>
+      </section>
+
+      <div class="score-grid">
+        <div class="score-card"><span class="score-card__label">${esc(
+          t('profile.learning'),
+        )}</span><span class="score-card__value">${formatCount(learning)}</span></div>
+        <div class="score-card"><span class="score-card__label">${esc(
+          t('profile.learned'),
+        )}</span><span class="score-card__value">${formatCount(learned)}</span></div>
+        <div class="score-card"><span class="score-card__label">${esc(
+          t('profile.scores'),
+        )}</span><span class="score-card__value">${formatCount(state.scores.length)}</span></div>
+      </div>
+
+      <section class="settings-section">
+        <div class="setting-row setting-row--stack">
+          <div>
+            <h3 class="setting-row__title">${esc(t('profile.export'))}</h3>
+            <p class="setting-row__desc">${esc(t('profile.exportHint'))}</p>
+          </div>
+          <button type="button" class="button button--primary button--block" data-action="export">${esc(
+            t('profile.export'),
+          )}</button>
+        </div>
+        <div class="setting-row setting-row--stack">
+          <div>
+            <h3 class="setting-row__title">${esc(t('profile.import'))}</h3>
+            <p class="setting-row__desc">${esc(t('profile.importHint'))}</p>
+          </div>
+          <button type="button" class="button button--ghost button--block" data-action="import">${esc(
+            t('profile.import'),
+          )}</button>
+        </div>
+      </section>
+      <input id="importFile" type="file" accept="application/json,.json" style="display:none" data-role="import-file" />
+      <p class="note">${esc(t('profile.note'))}</p>
+    </div>
+  `;
+};
+
+/* ---------- 视图：关于 ---------- */
+
+const isInstalled = () =>
+  matchMedia('(display-mode: standalone)').matches ||
+  window.navigator.standalone === true;
+
+const renderAbout = () => `
+  ${pageHeader(t('about.title'))}
+  <div class="page">
+    <div class="about-hero">
+      <div class="about-logo"><img src="${asset('assets/Background.webp')}" alt="" /></div>
+      <h2 class="about-title">${esc(t('app.title'))}</h2>
+      <p class="about-version">${esc(t('app.version', { version: APP_VERSION }))}</p>
+    </div>
+    <p class="about-lead">${esc(t('about.lead'))}</p>
+    <p class="about-text">${esc(t('about.text'))}</p>
+    <div class="about-facts">
+      <div class="about-fact"><span class="about-fact__value">${
+        state.books.length || 20
+      }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
+      <div class="about-fact"><span class="about-fact__value">30,472</span><span class="about-fact__label">${esc(
+        t('about.entries'),
+      )}</span></div>
+      <div class="about-fact"><span class="about-fact__value">${esc(
+        t('about.offline'),
+      )}</span><span class="about-fact__label">${esc(t('about.pwa'))}</span></div>
+    </div>
+    <div class="about-actions">
+      <button type="button" class="button button--primary" data-action="feedback">✉ ${esc(
+        t('about.feedback'),
+      )}</button>
+      ${
+        state.installPrompt && !isInstalled()
+          ? `<button type="button" class="button button--ghost" data-action="install">＋ ${esc(
+              t('about.install'),
+            )}</button>`
+          : ''
+      }
+      ${
+        isInstalled()
+          ? `<span class="badge">${esc(t('common.installed'))}</span>`
+          : ''
+      }
+      <a class="button button--ghost" href="https://github.com/trcrsired/jsbdc" target="_blank" rel="noreferrer">↗ ${esc(
+        t('about.github'),
+      )}</a>
+    </div>
+    <p class="about-footnote">${esc(t('about.footnote'))}</p>
+    <p class="about-footnote about-license"><a href="https://github.com/trcrsired/jsbdc/blob/main/LICENSE" target="_blank" rel="noreferrer">${esc(
+      t('about.license'),
+    )}</a></p>
+  </div>
+`;
+
+/* ---------- 主渲染 ---------- */
+
+const renderView = () => {
+  switch (state.view) {
+    case 'review':
+      return renderReview();
+    case 'select-book':
+      return renderSelectBook();
+    case 'score':
+      return renderScore();
+    case 'achievement':
+      return renderAchievement();
+    case 'exam':
+      return renderExam();
+    case 'voice':
+      return renderVoice();
+    case 'option':
+      return renderOption();
+    case 'profile':
+      return renderProfile();
+    case 'about':
+      return renderAbout();
+    default:
+      return renderSelectBook();
+  }
+};
+
+const renderOverlays = () => {
+  const overlayRoot = $('#overlayRoot');
+  if (!overlayRoot) return;
+  let html = '';
+  if (state.menuOpen) {
+    html += `
+      <div class="overlay overlay--sheet" data-action="menu-overlay">
+        <div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(t('menu.title'))}">
+          <div class="sheet__handle"></div>
+          <div class="sheet__header">
+            <span class="sheet__title">${esc(t('menu.title'))}</span>
+            <button type="button" class="icon-button" data-action="close-menu" aria-label="${esc(
+              t('common.cancel'),
+            )}">×</button>
+          </div>
+          <div class="sheet__body">
+            <div class="menu-list">
+              <button type="button" class="menu-item" data-action="go" data-view="voice"><span class="menu-item__glyph">♪</span><span>${esc(
+                t('menu.voice'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="exam"><span class="menu-item__glyph">✓</span><span>${esc(
+                t('exam.menu'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="option"><span class="menu-item__glyph">⚙</span><span>${esc(
+                t('menu.settings'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="profile"><span class="menu-item__glyph">◉</span><span>${esc(
+                t('menu.profile'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="feedback"><span class="menu-item__glyph">✉</span><span>${esc(
+                t('menu.feedback'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="rate"><span class="menu-item__glyph">★</span><span>${esc(
+                t('menu.rate'),
+              )}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="about"><span class="menu-item__glyph">i</span><span>${esc(
+                t('menu.about'),
+              )}</span></button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  if (state.confirm) {
+    const confirm = state.confirm;
+    html += `
+      <div class="overlay" data-action="confirm-overlay">
+        <div class="dialog" role="dialog" aria-modal="true" aria-label="${esc(
+          confirm.title,
+        )}">
+          <h2 class="dialog__title">${esc(confirm.title)}</h2>
+          <p class="dialog__message">${esc(confirm.message)}</p>
+          <div class="dialog__actions">
+            <button type="button" class="button button--ghost" data-action="confirm-no">${esc(
+              confirm.cancelText ?? t('common.cancel'),
+            )}</button>
+            <button type="button" class="button ${
+              confirm.danger ? 'button--danger' : 'button--primary'
+            }" data-action="confirm-yes">${esc(
+              confirm.confirmText ?? t('common.confirm'),
+            )}</button>
+          </div>
+        </div>
+      </div>`;
+  }
+  overlayRoot.innerHTML = html;
+};
+
+const renderToast = () => {
+  const root = $('#toastRoot');
+  if (!root) return;
+  if (!state.toast) {
+    root.innerHTML = '';
+    return;
+  }
+  const tone = state.toast.tone === 'success' || state.toast.tone === 'error' ? ` toast--${state.toast.tone}` : '';
+  root.innerHTML = `<div class="toast${tone}" role="status">${esc(state.toast.message)}</div>`;
+};
+
+const render = () => {
+  const view = $('#view');
+  const bottomBar = $('#bottomBar');
+  if (!view || !bottomBar) return;
+
+  if (state.error) {
+    view.innerHTML = renderError();
+    bottomBar.style.display = 'none';
+    bottomBar.innerHTML = '';
+    renderOverlays();
+    return;
+  }
+  if (!state.ready) {
+    view.innerHTML = renderLoading();
+    bottomBar.style.display = 'none';
+    bottomBar.innerHTML = '';
+    renderOverlays();
+    return;
+  }
+
+  if (
+    !state.currentBook &&
+    ['review', 'score', 'achievement', 'exam'].includes(state.view)
+  ) {
+    state.view = 'select-book';
+  }
+
+  document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
+  view.innerHTML = renderView();
+  const showBar = state.view === 'review';
+  bottomBar.style.display = showBar ? 'block' : 'none';
+  bottomBar.innerHTML = showBar ? renderBottomBar() : '';
+  renderOverlays();
+};
+
+/* ---------- 导航 ---------- */
+
+const initialView = () => {
+  let path = location.pathname;
+  const base = APP_BASE.pathname;
+  if (path + '/' === base) path = '';
+  else if (path.startsWith(base)) path = path.slice(base.length);
+  path = path
+    .replace(/\/index\.html$/i, '')
+    .replace(/\.html$/i, '')
+    .replace(/^\/+|\/+$/g, '');
+  const first = path.split('/')[0];
+  if (VIEWS.has(first)) return first;
+  return settings.userBookId ? 'review' : 'select-book';
+};
+
+const afterViewEnter = (view) => {
+  if (view === 'select-book') {
+    if (!state.details) void loadBookDetails();
+  } else if (view === 'voice') {
+    refreshVoices();
+  } else if (view === 'score') {
+    void refreshScores().then(render);
+  } else if (view === 'exam' && state.exam.phase === 'idle' && state.currentBook) {
+    // 显示测验介绍
+  }
+};
+
+const go = (view) => {
+  let target = view;
+  if (!VIEWS.has(target)) target = 'select-book';
+  if (!state.currentBook && ['review', 'score', 'achievement', 'exam'].includes(target)) {
+    target = 'select-book';
+  }
+  state.view = target;
+  state.menuOpen = false;
+  navigationDepth += 1;
+  history.pushState({ view: target, depth: navigationDepth }, '', APP_BASE.pathname);
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  afterViewEnter(target);
+};
+
+const goBack = () => {
+  if (navigationDepth > 0) {
+    navigationDepth -= 1;
+    history.back();
+  } else {
+    go(state.currentBook ? 'review' : 'select-book');
+  }
+};
+
+window.addEventListener('popstate', (event) => {
+  const view = event.state?.view;
+  navigationDepth = Number(event.state?.depth) || 0;
+  state.view = VIEWS.has(view) ? view : state.currentBook ? 'review' : 'select-book';
+  state.menuOpen = false;
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  afterViewEnter(state.view);
+});
+
+/* ---------- 发音列表 ---------- */
+
+const refreshVoices = () => {
+  if (!speechSupported()) return;
+  state.voices = window.speechSynthesis.getVoices();
+  if (state.view === 'voice') render();
+};
+
+/* ---------- 导入 / 导出 ---------- */
+
+const exportProgress = async () => {
+  try {
+    const [userWords, scores] = await Promise.all([
+      storeGetAll('userWords'),
+      storeGetAll('scores'),
+    ]);
+    const payload = {
+      app: 'jsbdc',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      settings: { ...settings },
+      userWords,
+      scores,
+      queues: readQueues(),
+      exams: readExamRecords(),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json',
+    });
+    const href = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = `jsbdc-progress-${dateKey()}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+    showToast(t('profile.exported'), 'success');
+  } catch (error) {
+    showToast(
+      t('profile.exportFailed', {
+        message: error instanceof Error ? error.message : String(error),
+      }),
+      'error',
+    );
+  }
+};
+
+const handleImportFile = async (file) => {
+  if (!file) return;
+    try {
+      const raw = JSON.parse(await file.text());
+      if (raw?.app !== 'jsbdc' || !Array.isArray(raw.userWords) || !Array.isArray(raw.scores)) {
+        throw new Error(t('profile.invalid'));
+      }
+      const confirmed = await confirmDialog({
+        title: t('profile.importTitle'),
+        message: t('profile.importMessage', {
+          words: raw.userWords.length,
+          scores: raw.scores.length,
+        }),
+        confirmText: t('profile.importConfirm'),
+        danger: true,
+      });
+      if (!confirmed) return;
+
+      await storeClear('userWords');
+      await storeClear('scores');
+      await storeBulkPut('userWords', raw.userWords);
+      await storeBulkPut('scores', raw.scores);
+
+      clearQueues();
+      for (const [bookId, queue] of Object.entries(raw.queues ?? {})) {
+        if (!Array.isArray(queue)) continue;
+        localStorage.setItem(
+          queueKey(bookId),
+          JSON.stringify(queue.filter((item) => typeof item === 'string')),
+        );
+      }
+
+      clearExamRecords();
+      for (const record of Object.values(raw.exams ?? {})) {
+        if (record && typeof record.bookId === 'number') writeExamRecord(record);
+      }
+      state.examRecords = readExamRecords();
+
+      if (raw.settings) {
+        const patch = raw.settings;
+        if (typeof patch.userBookId === 'number') settings.userBookId = patch.userBookId;
+        if (patch.orderType === 0 || patch.orderType === 1) settings.orderType = patch.orderType;
+        if (typeof patch.autoPlayVoice === 'boolean') settings.autoPlayVoice = patch.autoPlayVoice;
+        if (patch.pronunciationType === 'us' || patch.pronunciationType === 'uk') {
+          settings.pronunciationType = patch.pronunciationType;
+        }
+        if (patch.pronunciationEngine === 'webtts' || patch.pronunciationEngine === 'youdao') {
+          settings.pronunciationEngine = patch.pronunciationEngine;
+        }
+        if (typeof patch.webttsVoiceUri === 'string') settings.webttsVoiceUri = patch.webttsVoiceUri;
+        if (typeof patch.showWordGroup === 'boolean') settings.showWordGroup = patch.showWordGroup;
+        if (typeof patch.showSynonym === 'boolean') settings.showSynonym = patch.showSynonym;
+        if (typeof patch.showSentence === 'boolean') settings.showSentence = patch.showSentence;
+        if (patch.language === 'zh' || patch.language === 'en') settings.language = patch.language;
+        if (patch.theme === 'light' || patch.theme === 'dark' || patch.theme === 'system') {
+          settings.theme = patch.theme;
+        }
+        saveSettings();
+      }
+
+      showToast(t('profile.imported'), 'success');
+      setTimeout(() => location.reload(), 700);
+    } catch (error) {
+      showToast(
+        t('profile.failed', {
+          message: error instanceof Error ? error.message : String(error),
+        }),
+        'error',
+      );
+    }
+  const input = document.getElementById('importFile');
+  if (input) input.value = '';
+};
+
+const importProgress = () => {
+  const input = document.getElementById('importFile');
+  if (input) input.click();
+};
+
+/* ---------- 安装 / 更新 ---------- */
+
+const installApp = async () => {
+  if (!state.installPrompt) return;
+  state.installPrompt.prompt();
+  try {
+    await state.installPrompt.userChoice;
+  } catch {
+    // ignore
+  }
+  state.installPrompt = null;
+  render();
+};
+
+const registerServiceWorker = async () => {
+  if (!('serviceWorker' in navigator)) return;
+  try {
+    const registration = await navigator.serviceWorker.register(url('sw.js'), {
+      scope: APP_BASE.pathname,
+    });
+    const promptUpdate = (worker) => {
+      if (!worker || updatePromptWorker === worker) return;
+      updatePromptWorker = worker;
+      void confirmDialog({
+        title: t('pwa.updateTitle'),
+        message: t('pwa.updateText'),
+        confirmText: t('pwa.updateNow'),
+        cancelText: t('pwa.later'),
+      }).then((confirmed) => {
+        if (confirmed) worker.postMessage('SKIP_WAITING');
+        else updatePromptWorker = null;
+      });
+    };
+    if (registration.waiting && navigator.serviceWorker.controller) {
+      promptUpdate(registration.waiting);
+    }
+    registration.addEventListener('updatefound', () => {
+      const worker = registration.installing;
+      if (!worker) return;
+      worker.addEventListener('statechange', () => {
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+          promptUpdate(worker);
+        }
+      });
+    });
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (refreshing || !updatePromptWorker) return;
+      refreshing = true;
+      location.reload();
+    });
+  } catch (error) {
+    console.warn('Service worker registration failed', error);
+  }
+};
+
+/* ---------- 动作处理 ---------- */
+
+const chooseBook = async (bookId) => {
+  const book = state.books.find((item) => item.id === bookId);
+  if (!book || state.currentBook?.id === bookId) return;
+  const confirmed = await confirmDialog({
+    title: t('book.selectTitle'),
+    message: t('book.selectMessage', { name: bookName(book) }),
+    confirmText: t('book.start'),
+  });
+  if (!confirmed) return;
+  try {
+    await selectBook(bookId);
+  } catch (error) {
+    showToast(
+      error instanceof Error ? error.message : t('book.switchFailed'),
+      'error',
+    );
+  }
+};
+
+const handleMarkKnown = async () => {
+  if (!state.currentWord || state.busy) return;
+  const confirmed = await confirmDialog({
+    title: t('review.addKnown'),
+    message: t('review.addKnownMessage'),
+    confirmText: t('review.addKnown'),
+  });
+  if (!confirmed) {
+    state.markKnown = false;
+    render();
+    return;
+  }
+  state.markKnown = true;
+  render();
+  await completeRememberWord();
+  state.markKnown = false;
+  showToast(t('review.addKnownSuccess'), 'success');
+};
+
+const handleAction = (action, element, event) => {
+  switch (action) {
+    case 'back':
+      goBack();
+      break;
+    case 'go':
+      go(element.dataset.view);
+      break;
+    case 'menu':
+      openMenu();
+      break;
+    case 'close-menu':
+      closeMenu();
+      break;
+    case 'menu-overlay':
+      if (event.target === element) closeMenu();
+      break;
+    case 'confirm-overlay':
+      if (event.target === element) closeConfirm(false);
+      break;
+    case 'confirm-yes':
+      closeConfirm(true);
+      break;
+    case 'confirm-no':
+      closeConfirm(false);
+      break;
+    case 'retry':
+      void init();
+      break;
+    case 'select-book':
+      void chooseBook(Number(element.dataset.id));
+      break;
+    case 'know':
+      state.reviewMode = 'judge';
+      void ensureEntry(state.currentWord, currentLanguage());
+      render();
+      break;
+    case 'dont-know':
+      state.reviewMode = 'next';
+      render();
+      break;
+    case 'next':
+    case 'wrong':
+      void forgetWord();
+      break;
+    case 'right':
+      void rememberWord();
+      break;
+    case 'mark-known':
+      void handleMarkKnown();
+      break;
+    case 'play-word':
+      speakWord(state.currentWord, currentLanguage());
+      break;
+    case 'speak':
+      speakText(element.dataset.text, element.dataset.lang || 'en');
+      break;
+    case 'open-exam':
+      if (state.currentBook) openExam(state.currentBook.id);
+      break;
+    case 'exam-start':
+      if (state.currentBook) {
+        if (!startExam(state.currentBook.id)) showToast(t('exam.noWords'), 'error');
+      }
+      break;
+    case 'exam-know':
+      state.exam = { ...state.exam, revealed: true };
+      void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
+      render();
+      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      break;
+    case 'exam-dont-know':
+      void examAnswer(false);
+      break;
+    case 'exam-right':
+      void examAnswer(true);
+      break;
+    case 'exam-wrong':
+      void examAnswer(false);
+      break;
+    case 'exam-retake':
+      retakeExam();
+      break;
+    case 'exam-back':
+      void quitExam();
+      break;
+    case 'achievement-tab':
+      state.achievementTab = Number(element.dataset.tab) || 0;
+      render();
+      break;
+    case 'toggle': {
+      const key = element.dataset.key;
+      if (!key) break;
+      settings[key] = !settings[key];
+      saveSettings();
+      render();
+      break;
+    }
+    case 'segment': {
+      const key = element.dataset.key;
+      const value = element.dataset.value;
+      if (!key) break;
+      if (key === 'orderType') {
+        settings.orderType = Number(value) === 0 ? 0 : 1;
+        saveSettings();
+        void resetQueue().then(render);
+        break;
+      }
+      settings[key] = value;
+      saveSettings();
+      if (key === 'theme') applyTheme();
+      if (key === 'language') {
+        document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
+      }
+      render();
+      break;
+    }
+    case 'set-engine':
+      settings.pronunciationEngine = element.dataset.value === 'youdao' ? 'youdao' : 'webtts';
+      saveSettings();
+      render();
+      break;
+    case 'set-accent':
+      settings.pronunciationType = element.dataset.value === 'uk' ? 'uk' : 'us';
+      saveSettings();
+      render();
+      break;
+    case 'set-voice':
+      settings.webttsVoiceUri = element.dataset.value || '';
+      saveSettings();
+      render();
+      break;
+    case 'test-voice':
+      speakWord('ability', 'en', { engine: settings.pronunciationEngine });
+      break;
+    case 'stop-voice':
+      stopSpeak();
+      break;
+    case 'clear-records':
+      void (async () => {
+        const confirmed = await confirmDialog({
+          title: t('settings.clearTitle'),
+          message: t('settings.clearMessage'),
+          confirmText: t('settings.clearConfirm'),
+          danger: true,
+        });
+        if (confirmed) await clearRecords();
+      })();
+      break;
+    case 'export':
+      void exportProgress();
+      break;
+    case 'import':
+      importProgress();
+      break;
+    case 'install':
+      void installApp();
+      break;
+    case 'feedback': {
+      const subject = encodeURIComponent(
+        t('app.feedbackSubject', { title: t('app.title'), version: APP_VERSION }),
+      );
+      location.href = `mailto:${FEEDBACK_EMAIL}?subject=${subject}`;
+      break;
+    }
+    case 'rate':
+      showToast(t('menu.thanks'), 'success');
+      break;
+    default:
+      break;
+  }
+};
+
+document.addEventListener('click', (event) => {
+  const element = event.target.closest('[data-action]');
+  if (!element) return;
+  if (element.disabled) return;
+  handleAction(element.dataset.action, element, event);
+});
+
+document.addEventListener('change', (event) => {
+  const target = event.target;
+  if (target instanceof HTMLInputElement && target.dataset.role === 'import-file') {
+    const file = target.files?.[0];
+    if (file) void handleImportFile(file);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+  if (state.confirm) {
+    closeConfirm(false);
+  } else if (state.menuOpen) {
+    closeMenu();
+  }
+});
+
+/* ---------- 初始化 ---------- */
+
+const init = async () => {
+  state.ready = false;
+  state.error = null;
+  state.loadMessage = t('loading.books');
+  state.view = initialView();
+  applyTheme();
+  saveSettings();
+  render();
+
+  try {
+    state.books = await loadBooks();
+    if (settings.userBookId) {
+      const book = state.books.find((item) => item.id === Number(settings.userBookId));
+      if (book) {
+        await loadBook(book.id);
+      } else {
+        settings.userBookId = 0;
+        saveSettings();
+      }
+    }
+    if (!state.currentBook) {
+      state.ready = true;
+      if (['review', 'score', 'achievement', 'exam'].includes(state.view)) {
+        state.view = 'select-book';
+      }
+      render();
+    }
+    render();
+    if (state.view === 'select-book') void loadBookDetails();
+    history.replaceState({ view: state.view, depth: 0 }, '', APP_BASE.pathname);
+    navigationDepth = 0;
+    refreshVoices();
+    if (speechSupported()) {
+      window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    }
+    void registerServiceWorker();
+    setTimeout(maybePromptExam, 200);
+  } catch (error) {
+    state.error = error instanceof Error ? error.message : t('loading.initFailed');
+    state.ready = true;
+    render();
+  }
+};
+
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+  if (settings.theme === 'system') applyTheme();
+});
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  state.installPrompt = event;
+  if (state.view === 'about') render();
+});
+
+window.addEventListener('pagehide', () => {
+  if (state.currentBook) persistQueue(state.currentBook.id, state.queue);
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  void init();
+});

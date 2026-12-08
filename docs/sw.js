@@ -1,1 +1,99 @@
-if(!self.define){let a,e={};const i=(i,n)=>(i=new URL(i+".js",n).href,e[i]||new Promise(e=>{if("document"in self){const a=document.createElement("script");a.src=i,a.onload=e,document.head.appendChild(a)}else a=i,importScripts(i),e()}).then(()=>{let a=e[i];if(!a)throw new Error(`Module ${i} didn’t register its module`);return a}));self.define=(n,d)=>{const r=a||("document"in self?document.currentScript.src:"")||location.href;if(e[r])return;let s={};const o=a=>i(a,r),c={module:{uri:r},exports:s,require:o};e[r]=Promise.all(n.map(a=>c[a]||o(a))).then(a=>(d(...a),s))}}define(["./workbox-9c191d2f"],function(a){"use strict";self.addEventListener("message",a=>{a.data&&"SKIP_WAITING"===a.data.type&&self.skipWaiting()}),a.clientsClaim(),a.precacheAndRoute([{url:"manifest.webmanifest",revision:"e9c3858648279ab63dadedc14d2626f5"},{url:"index.html",revision:"a713ac14d02a9d1e9f649e391346b88c"},{url:"favicon.ico",revision:"29c12da424a907dc0526758175f6067a"},{url:"icons/maskable-512.webp",revision:"9582f746bad056d082e47d862241ce9e"},{url:"icons/icon-512.webp",revision:"274d6b9e864a3e72c2d64bc836a7de53"},{url:"icons/icon-192.webp",revision:"56b1e6dd0faf036825e2c4ced4bf6e8a"},{url:"icons/favicon-48.webp",revision:"e27d477f4b41cbf0de27335d03e3c06d"},{url:"icons/favicon-32.webp",revision:"a8bbad3b7afd8cb4a0ece6373ae0a28f"},{url:"data/books.json",revision:"7dd4d267d07dc3b9f4e2f13ad10a3f46"},{url:"data/relations/7.json",revision:"0f23c1109b709a901d0d8e3a287f688a"},{url:"data/relations/6.json",revision:"edf9c2796d048323a1aa4c4faef1c43a"},{url:"data/relations/47.json",revision:"c1f849fe6d556f87b20e77bfa79f2b83"},{url:"data/relations/46.json",revision:"1fc70f2feee90a6efac0c28aacf72680"},{url:"data/relations/45.json",revision:"a49f46ba73b286ebcd897114ddac928e"},{url:"data/relations/44.json",revision:"c00b556b3ff6e479fbeeef1a248cd4c9"},{url:"data/relations/43.json",revision:"e64e6c74ebe217b53c9f2588a29e8761"},{url:"data/relations/42.json",revision:"42d7fa60679f4f608cb137bf7c6eca4d"},{url:"data/relations/41.json",revision:"9ece6dc59c67969b4eaf3caa8beeb75a"},{url:"data/relations/4.json",revision:"5a598bf5ec3fe0490909f49e71754ad1"},{url:"data/relations/31.json",revision:"892a898daf3b0ab54a0ab983a32f8000"},{url:"data/relations/23.json",revision:"725a1413b79e4c1ce6d52ba07f170aec"},{url:"data/relations/22.json",revision:"c06badc399f8ae2e3efa06ea6d5dc892"},{url:"data/relations/21.json",revision:"91764efae707572b2a029debede12802"},{url:"data/relations/2.json",revision:"238f3f9ddcf119fb2ff01d6ec0e9893a"},{url:"data/relations/14.json",revision:"9bacc657d9e2c7f2a3473b29324cc9a6"},{url:"data/relations/13.json",revision:"00057761555f0a3d02144049a5f847da"},{url:"data/relations/12.json",revision:"a6858e202caf44c2a8ee9c88e45f34c6"},{url:"data/relations/11.json",revision:"8ca583452acf6bb13a3b579d434eb03d"},{url:"data/relations/1.json",revision:"2d9dc723fe09486af05c93d5a6ef0329"},{url:"data/dictionary/z.json",revision:"42934888c30ac3b370924c0990bb5570"},{url:"data/dictionary/y.json",revision:"c2d3ba41caa377a998296125d5a599d6"},{url:"data/dictionary/x.json",revision:"d88965d954c3223b61fe7520872fe081"},{url:"data/dictionary/w.json",revision:"de4ad1e5c727907f8600282c01c458dc"},{url:"data/dictionary/v.json",revision:"8319e9ddb1ff9ec50ae48017868c385e"},{url:"data/dictionary/u.json",revision:"834aa364aa8a80e627f23192e8684c20"},{url:"data/dictionary/t.json",revision:"7682abb6ade859a7983c80cba29d4535"},{url:"data/dictionary/s.json",revision:"4360016e947a76c92d3ed9d5f7aeef12"},{url:"data/dictionary/r.json",revision:"c9719d5eb680a762cb58ac4ed146a649"},{url:"data/dictionary/q.json",revision:"b3f36fa9b70d0eeba17f236f14f7be50"},{url:"data/dictionary/p.json",revision:"cfa0eca10bca2632d188c442da0366e3"},{url:"data/dictionary/o.json",revision:"5d6d879b157564bfe3c6bd1dd24914c0"},{url:"data/dictionary/n.json",revision:"3df81fe2344c87716206f13c92bdeba3"},{url:"data/dictionary/m.json",revision:"61914c679361fe7fb31536284a4b80c2"},{url:"data/dictionary/l.json",revision:"7a02c5f3a42c66432c6d30aaf27e3341"},{url:"data/dictionary/k.json",revision:"630820b073b49697f06ac1db59f3b45f"},{url:"data/dictionary/ja-9.json",revision:"57313c1cffdd893a13dfd7747045ea7d"},{url:"data/dictionary/ja-8.json",revision:"857ecc780ee7c24adf9fece91b4b3b18"},{url:"data/dictionary/ja-7.json",revision:"b63e21ce1bfca0575be45ed80f182ef7"},{url:"data/dictionary/ja-6.json",revision:"ba0bd858edcdf3c908b7744378878867"},{url:"data/dictionary/ja-5.json",revision:"9b740c2b7328a108be214d2ebd9a72bb"},{url:"data/dictionary/ja-4.json",revision:"570d7809724d66fba9b753a3ede61ae1"},{url:"data/dictionary/ja-3.json",revision:"f4783d9ca9c563d946b9879e5274a1f7"},{url:"data/dictionary/ja-2.json",revision:"7766103882880ab7fbfa3d1eed1f8ff2"},{url:"data/dictionary/ja-1.json",revision:"075b5f7071281d499bff17b27bef61c4"},{url:"data/dictionary/ja-0.json",revision:"f2d9f2655459e7d3d38ac0cb4a96d157"},{url:"data/dictionary/j.json",revision:"abd816c22dc7dc673fec886f2fa86b26"},{url:"data/dictionary/index.json",revision:"be04d0a7a6a8d6b5e2360488cd2e1016"},{url:"data/dictionary/i.json",revision:"05ff73bfd241dac3e506d095c4aa0801"},{url:"data/dictionary/h.json",revision:"f852e2c395223ccc70c9bdb9e131c2b7"},{url:"data/dictionary/g.json",revision:"b0d19d47faf403b35a8c872315ed4443"},{url:"data/dictionary/f.json",revision:"ff33559f00703daa7dc9bd698f2ea8b1"},{url:"data/dictionary/e.json",revision:"d0e104159d62b81c09c6438dc77249d2"},{url:"data/dictionary/d.json",revision:"40e06cd6dc66208ac4fbdeb71e22773d"},{url:"data/dictionary/c.json",revision:"5406bd9891a2a0cdc2d1bf1431219ab1"},{url:"data/dictionary/b.json",revision:"16d15a69aa63ab64f3fb70b2a5bdba86"},{url:"data/dictionary/a.json",revision:"58c6726bb333ac63c47cc6ed3a60528e"},{url:"assets/workbox-window.prod.es5-Bd17z0YL.js",revision:null},{url:"assets/voice-yes.webp",revision:null},{url:"assets/voice-no.webp",revision:null},{url:"assets/voice-check.webp",revision:null},{url:"assets/selectbook.webp",revision:null},{url:"assets/score.webp",revision:null},{url:"assets/nav-yes.webp",revision:null},{url:"assets/nav-right.webp",revision:null},{url:"assets/nav-no.webp",revision:null},{url:"assets/nav-next.webp",revision:null},{url:"assets/nav-incorrect.webp",revision:null},{url:"assets/index-OaiKKZCV.css",revision:null},{url:"assets/index-DBe_ra89.js",revision:null},{url:"assets/congratulation.webp",revision:null},{url:"assets/book-library.webp",revision:null},{url:"assets/achievement.webp",revision:null},{url:"assets/Background.webp",revision:null},{url:"icons/icon-192.webp",revision:"56b1e6dd0faf036825e2c4ced4bf6e8a"},{url:"icons/icon-512.webp",revision:"274d6b9e864a3e72c2d64bc836a7de53"},{url:"icons/maskable-512.webp",revision:"9582f746bad056d082e47d862241ce9e"},{url:"manifest.webmanifest",revision:"e9c3858648279ab63dadedc14d2626f5"}],{}),a.cleanupOutdatedCaches(),a.registerRoute(new a.NavigationRoute(a.createHandlerBoundToURL("index.html")))});
+const VERSION = '2026-12-08-4';
+const CACHE_NAME = `jsbdc-static-${VERSION}`;
+
+const CORE = [
+  './',
+  './index.html',
+  './app.js',
+  './app.css',
+  './manifest.webmanifest',
+  './favicon.ico',
+  './icons/favicon-32.webp',
+  './icons/favicon-48.webp',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.webp',
+  './icons/icon-512.webp',
+  './icons/maskable-512.webp',
+  './assets/achievement.webp',
+  './assets/Background.webp',
+  './assets/book-library.webp',
+  './assets/congratulation.webp',
+  './assets/nav-incorrect.webp',
+  './assets/nav-next.webp',
+  './assets/nav-no.webp',
+  './assets/nav-right.webp',
+  './assets/nav-yes.webp',
+  './assets/score.webp',
+  './assets/selectbook.webp',
+  './assets/voice-check.webp',
+  './assets/voice-no.webp',
+  './assets/voice-yes.webp',
+];
+
+const dataUrls = async () => {
+  const [books, index] = await Promise.all([
+    fetch('./data/books.json').then((response) => response.json()),
+    fetch('./data/dictionary/index.json').then((response) => response.json()),
+  ]);
+  return [
+    './data/books.json',
+    './data/dictionary/index.json',
+    ...books.map((book) => `./data/relations/${book.id}.json`),
+    ...index.letters.map((item) => `./data/dictionary/${item.letter}.json`),
+  ];
+};
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const urls = [...new Set([...CORE, ...(await dataUrls())])];
+      await cache.addAll(urls);
+    })(),
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+      );
+      await self.clients.claim();
+    })(),
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      (async () => {
+        const cached = await caches.match('./index.html');
+        return cached || fetch(request);
+      })(),
+    );
+    return;
+  }
+
+  event.respondWith(
+    (async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+      try {
+        return await fetch(request);
+      } catch {
+        return new Response('Offline', { status: 503, statusText: 'Offline' });
+      }
+    })(),
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data === 'SKIP_WAITING') self.skipWaiting();
+});

@@ -4,7 +4,7 @@
 
 **在线使用：<https://jsbdc.pages.dev/>**
 
-保留原版的词库、艾宾浩斯记忆曲线、学习队列和成绩体系，界面按现代手机重新设计，并适配离线 PWA。学习记录只保存在本机浏览器，不会上传。
+保留原版的词库、艾宾浩斯记忆曲线、学习队列和成绩体系，界面保留 Windows Phone 风格并适配现代手机浏览器，支持离线 PWA。学习记录只保存在本机浏览器，不会上传。
 
 ## 功能
 
@@ -36,47 +36,30 @@
 
 ## 技术栈
 
-- React 19 + TypeScript + Vite
-- React Router
-- Zustand（设置、UI、学习引擎、测验）
-- Dexie / IndexedDB（学习记录、成绩）
-- SCSS 手写样式，无 UI 组件库
-- vite-plugin-pwa / Workbox
-- Playwright（页面、流程、离线验证脚本）
+- **纯静态 HTML / CSS / JavaScript**，无 React、无 TypeScript、无 npm 构建步骤
+- 单页应用：只加载 `index.html` 一次，所有页面（复习、词库、成绩、测验、设置等）都是应用内视图
+- **URL 始终是应用根路径**（`/` 或 `/jsbdc/`），不会出现 `/review.html`、`/review` 之类的独立页面
+- IndexedDB 保存学习记录与成绩，localStorage 保存设置、队列和测验结果
+- 原生 Service Worker 预缓存应用和全部词库，离线可用
+- 浏览器 Web Speech API 负责 WebTTS；英语可选有道在线发音
 
-## 本地开发
+## 部署
 
-源代码位于本仓库同级的 `jsbdc-decomp/app` 目录。
+`docs/` 目录就是完整应用，不需要安装依赖或构建。
 
-```bash
-cd jsbdc-decomp/app
-npm install
-npm run dev
-```
-
-生产构建：
+- **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`；`_redirects` 已配置 `/* /index.html 200` 的 SPA 回退。
+- **GitHub Pages**：发布 `main` 分支的 `/docs` 目录；`404.html` 与 `.nojekyll` 用于直接访问和 PWA 路由。
+- 本地预览：
 
 ```bash
-cd jsbdc-decomp/app
-npm run build
+python3 -m http.server 8080 -d docs
 ```
 
-构建默认使用相对基路径，同一份产物既能部署在域名根路径（如 Cloudflare Pages），也能部署在 `/jsbdc/` 子路径（GitHub Pages）。然后把 `app/dist` 的内容复制到本仓库的 `docs/` 目录。
-
-- GitHub Pages：使用 `main` 分支的 `/docs` 目录发布，`404.html` 与 `.nojekyll` 用于 SPA 路由。
-- Cloudflare Pages：输出目录可设为 `docs`，`_redirects` 已配置 `/* /index.html 200` 的 SPA 回退。
+直接访问 `/` 即可。`/review`、`/score` 等即使被输入，也会被回退到同一个 `index.html`，由前端切换视图，并把地址栏归一化回应用根路径。
 
 ## 词库数据
 
-词库和素材来自逆向工程结果，生成脚本位于 `jsbdc-decomp/app/tools/convert-data.mjs`。
-
-```bash
-npm run data
-```
-
-日语词书由 `jsbdc-decomp/app/tools/build-japanese-data.mjs` 生成，原始数据放在 `tools/vendor/ja/`。
-
-注意：`convert-data.mjs` 只生成原始英语词书；多邻国 CEFR 词书、日语词书和补充词条是在此基础上单独合并的，直接重跑脚本会覆盖这些新增内容。
+所有词库、词典和关系文件已生成在 `docs/data/`，应用直接读取，不需要运行 npm 或数据生成脚本。
 
 ## 第三方数据
 
