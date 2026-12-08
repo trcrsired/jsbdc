@@ -3545,39 +3545,8 @@ const installApp = async () => {
 const registerServiceWorker = async () => {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const registration = await navigator.serviceWorker.register(url('sw.js'), {
+    await navigator.serviceWorker.register(url('sw.js'), {
       scope: APP_BASE.pathname,
-    });
-    const promptUpdate = (worker) => {
-      if (!worker || updatePromptWorker === worker) return;
-      updatePromptWorker = worker;
-      void confirmDialog({
-        title: t('pwa.updateTitle'),
-        message: t('pwa.updateText'),
-        confirmText: t('pwa.updateNow'),
-        cancelText: t('pwa.later'),
-      }).then((confirmed) => {
-        if (confirmed) worker.postMessage('SKIP_WAITING');
-        else updatePromptWorker = null;
-      });
-    };
-    if (registration.waiting && navigator.serviceWorker.controller) {
-      promptUpdate(registration.waiting);
-    }
-    registration.addEventListener('updatefound', () => {
-      const worker = registration.installing;
-      if (!worker) return;
-      worker.addEventListener('statechange', () => {
-        if (worker.state === 'installed' && navigator.serviceWorker.controller) {
-          promptUpdate(worker);
-        }
-      });
-    });
-    let refreshing = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (refreshing || !updatePromptWorker) return;
-      refreshing = true;
-      location.reload();
     });
   } catch (error) {
     console.warn('Service worker registration failed', error);

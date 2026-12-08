@@ -1,5 +1,6 @@
-const VERSION = '2026-12-08-13';
+const VERSION = '2026-12-08-14';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
+let isUpdate = false;
 
 const CORE = [
   './',
@@ -41,7 +42,7 @@ const fetchJson = async (url, attempts = 4) => {
     } catch (error) {
       lastError = error;
     }
-    await sleep(250 * (attempt + 1));
+    await sleep(150 * (attempt + 1));
   }
   throw lastError;
 };
@@ -55,7 +56,7 @@ const addWithRetry = async (cache, url, attempts = 4) => {
     } catch (error) {
       lastError = error;
     }
-    await sleep(300 * (attempt + 1));
+    await sleep(150 * (attempt + 1));
   }
   throw lastError;
 };
@@ -74,6 +75,8 @@ const dataUrls = async () => {
 };
 
 self.addEventListener('install', (event) => {
+  isUpdate = Boolean(self.registration.active);
+  self.skipWaiting();
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -116,6 +119,15 @@ self.addEventListener('activate', (event) => {
         keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
       );
       await self.clients.claim();
+      if (isUpdate) {
+        const clients = await self.clients.matchAll({
+          type: 'window',
+          includeUncontrolled: true,
+        });
+        for (const client of clients) {
+          client.navigate(self.registration.scope).catch(() => {});
+        }
+      }
     })(),
   );
 });
