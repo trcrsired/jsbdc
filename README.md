@@ -54,14 +54,17 @@ npm install
 npm run dev
 ```
 
-生产构建（部署到 GitHub Pages 的 `/jsbdc/` 子路径）：
+生产构建：
 
 ```bash
 cd jsbdc-decomp/app
-VITE_BASE=/jsbdc/ npm run build
+npm run build
 ```
 
-然后把 `app/dist` 的内容复制到本仓库的 `docs/` 目录。GitHub Pages 使用 `main` 分支的 `/docs` 目录发布，`404.html` 与 `.nojekyll` 用于 SPA 路由。
+构建默认使用相对基路径，同一份产物既能部署在域名根路径（如 Cloudflare Pages），也能部署在 `/jsbdc/` 子路径（GitHub Pages）。然后把 `app/dist` 的内容复制到本仓库的 `docs/` 目录。
+
+- GitHub Pages：使用 `main` 分支的 `/docs` 目录发布，`404.html` 与 `.nojekyll` 用于 SPA 路由。
+- Cloudflare Pages：输出目录可设为 `docs`，`_redirects` 已配置 `/* /index.html 200` 的 SPA 回退。
 
 ## 词库数据
 
