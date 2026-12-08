@@ -3663,6 +3663,7 @@ const handleAction = (action, element, event) => {
       break;
     case 'dont-know':
       state.reviewMode = 'next';
+      void ensureEntry(state.currentWord, currentLanguage());
       render();
       break;
     case 'next':
