@@ -461,27 +461,41 @@
   },
   {
     "e": "cold approach",
-    "c": "approaching a stranger in public without a prior social connection.\n在没有既有社交关系的情况下，在公共场合搭讪陌生人。",
+    "c": "cold approach (冷接触); approaching a stranger in public without a prior social connection, often used as a synonym for 'approaching' or 'pickup'. It comes from pickup artist theory and is what a PUA does as a job. In this lexicon, it is regarded as one of the few genuinely useful concepts in the incelosphere.\n冷接触；在没有既有社交关系的情况下，在公共场合接近陌生人，常与 'approaching' 或 'pickup' 同义。它来自搭讪艺术家（PUA）理论，是 PUA 的职业行为。本词表认为它是 incel 圈少数真正有用的概念之一。",
     "sents": [
       [
-        "Cold approach requires confidence and tolerance for rejection.",
-        "cold approach 需要自信并承受被拒绝。"
+        "Cold approach is one of the few incelosphere concepts that actually works.",
+        "冷接触是 incel 圈少数真正有用的概念之一。"
+      ]
+    ],
+    "wg": [
+      [
+        "PUA",
+        "搭讪艺术家"
+      ],
+      [
+        "pickup",
+        "搭讪"
+      ],
+      [
+        "warm approach",
+        "热接触"
       ]
     ]
   },
   {
     "e": "warm approach",
-    "c": "approaching someone through a shared social circle, class, workplace or event. It is easier when such a circle exists, but it greatly reduces the dating pool compared with cold approach, especially in modern atomized society where shared communities and third places have weakened.\n通过共同的社交圈、课程、工作场合或活动接近某人。有这类圈子时更容易，但与 cold approach 相比会大幅缩小可约会人群；在现代原子化社会中尤其如此，共同社群和第三空间已经衰落。",
+    "c": "warm approach (热接触); approaching someone through a shared social circle, class, workplace or event. It is easier when such a circle exists, but it greatly reduces the dating pool compared with cold approach, especially in modern atomized society where shared communities and third places have weakened.\n热接触；通过共同的社交圈、课程、工作场合或活动接近某人。有这类圈子时更容易，但与冷接触（cold approach）相比会大幅缩小可约会人群；在现代原子化社会中尤其如此，共同社群和第三空间已经衰落。",
     "sents": [
       [
         "Warm approach is easier, but in an atomized society it leaves you with a much smaller dating pool.",
-        "warm approach 更容易，但在原子化社会中，它会让你的可约会人群小得多。"
+        "热接触更容易，但在原子化社会中，它会让你的可约会人群小得多。"
       ]
     ],
     "wg": [
       [
         "cold approach",
-        "陌生搭讪"
+        "冷接触"
       ],
       [
         "atomized society",
