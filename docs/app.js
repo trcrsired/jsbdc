@@ -28,7 +28,14 @@ const ACHIEVEMENT_LEVEL = FORGET_TIME_POINTS.length - 2;
 const NEW_WORD_REMEMBER_TIMES = 3;
 const MIN_QUEUE_WORD_COUNT = 7;
 const INCREASE_QUEUE_WORD_COUNT = 7;
-const EXAM_WORD_COUNT = 50;
+const EXAM_WORD_BLOCK = 2000;
+const EXAM_WORD_PER_BLOCK = 50;
+const examWordCount = (total) => {
+  const words = Number(total) || 0;
+  if (words <= 0) return EXAM_WORD_PER_BLOCK;
+  const blocks = Math.floor(words / EXAM_WORD_BLOCK) + (words % EXAM_WORD_BLOCK ? 1 : 0);
+  return blocks * EXAM_WORD_PER_BLOCK;
+};
 const EXAM_FAILED_LEVEL = ACHIEVEMENT_LEVEL - 1;
 const DICT_GROUP_COUNT = 10;
 const KANA_ROMAJI = {"あ":"a","ア":"a","い":"i","イ":"i","う":"u","ウ":"u","え":"e","エ":"e","お":"o","オ":"o","か":"ka","カ":"ka","き":"ki","キ":"ki","く":"ku","ク":"ku","け":"ke","ケ":"ke","こ":"ko","コ":"ko","さ":"sa","サ":"sa","し":"shi","シ":"shi","す":"su","ス":"su","せ":"se","セ":"se","そ":"so","ソ":"so","た":"ta","タ":"ta","ち":"chi","チ":"chi","つ":"tsu","ツ":"tsu","て":"te","テ":"te","と":"to","ト":"to","な":"na","ナ":"na","に":"ni","ニ":"ni","ぬ":"nu","ヌ":"nu","ね":"ne","ネ":"ne","の":"no","ノ":"no","は":"ha","ハ":"ha","ひ":"hi","ヒ":"hi","ふ":"fu","フ":"fu","へ":"he","ヘ":"he","ほ":"ho","ホ":"ho","ま":"ma","マ":"ma","み":"mi","ミ":"mi","む":"mu","ム":"mu","め":"me","メ":"me","も":"mo","モ":"mo","や":"ya","ヤ":"ya","ゆ":"yu","ユ":"yu","よ":"yo","ヨ":"yo","ら":"ra","ラ":"ra","り":"ri","リ":"ri","る":"ru","ル":"ru","れ":"re","レ":"re","ろ":"ro","ロ":"ro","わ":"wa","ワ":"wa","を":"wo","ヲ":"wo","ん":"n","ン":"n","が":"ga","ガ":"ga","ぎ":"gi","ギ":"gi","ぐ":"gu","グ":"gu","げ":"ge","ゲ":"ge","ご":"go","ゴ":"go","ざ":"za","ザ":"za","じ":"ji","ジ":"ji","ず":"zu","ズ":"zu","ぜ":"ze","ゼ":"ze","ぞ":"zo","ゾ":"zo","だ":"da","ダ":"da","ぢ":"ji","ヂ":"ji","づ":"zu","ヅ":"zu","で":"de","デ":"de","ど":"do","ド":"do","ば":"ba","バ":"ba","び":"bi","ビ":"bi","ぶ":"bu","ブ":"bu","べ":"be","ベ":"be","ぼ":"bo","ボ":"bo","ぱ":"pa","パ":"pa","ぴ":"pi","ピ":"pi","ぷ":"pu","プ":"pu","ぺ":"pe","ペ":"pe","ぽ":"po","ポ":"po","きゃ":"kya","キャ":"kya","きゅ":"kyu","キュ":"kyu","きょ":"kyo","キョ":"kyo","しゃ":"sha","シャ":"sha","しゅ":"shu","シュ":"shu","しょ":"sho","ショ":"sho","ちゃ":"cha","チャ":"cha","ちゅ":"chu","チュ":"chu","ちょ":"cho","チョ":"cho","にゃ":"nya","ニャ":"nya","にゅ":"nyu","ニュ":"nyu","にょ":"nyo","ニョ":"nyo","ひゃ":"hya","ヒャ":"hya","ひゅ":"hyu","ヒュ":"hyu","ひょ":"hyo","ヒョ":"hyo","みゃ":"mya","ミャ":"mya","みゅ":"myu","ミュ":"myu","みょ":"myo","ミョ":"myo","りゃ":"rya","リャ":"rya","りゅ":"ryu","リュ":"ryu","りょ":"ryo","リョ":"ryo","ぎゃ":"gya","ギャ":"gya","ぎゅ":"gyu","ギュ":"gyu","ぎょ":"gyo","ギョ":"gyo","じゃ":"ja","ジャ":"ja","じゅ":"ju","ジュ":"ju","じょ":"jo","ジョ":"jo","びゃ":"bya","ビャ":"bya","びゅ":"byu","ビュ":"byu","びょ":"byo","ビョ":"byo","ぴゃ":"pya","ピャ":"pya","ぴゅ":"pyu","ピュ":"pyu","ぴょ":"pyo","ピョ":"pyo"};
@@ -355,9 +362,9 @@ const STRINGS = {
     'exam.lastResult': '上次测验：通过 {passed} / {total}',
     'exam.estimate': '估计认识 {count} 个单词',
     'exam.entryTitle': '词书测验',
-    'exam.entryText': '随机抽测 50 个单词，全部通过才算完成词书，也可以用来估算词汇量。',
+    'exam.entryText': '随机抽测 {count} 个单词，全部通过才算完成词书，也可以用来估算词汇量。',
     'exam.finishedTitle': '这本词书已学完',
-    'exam.finishedText': '参加 50 词测验并全部答对，才算真正完成这本词书。',
+    'exam.finishedText': '参加 {count} 词测验并全部答对，才算真正完成这本词书。',
     'exam.noWords': '当前词书没有可测验的单词',
     'score.title': '学习成绩',
     'score.heroLabel': '当前成绩',
@@ -698,9 +705,9 @@ const STRINGS = {
     'exam.estimate': 'Estimated vocabulary: {count} words',
     'exam.entryTitle': 'Book exam',
     'exam.entryText':
-      'A 50-word random test. Pass every word to finish the book, and estimate your vocabulary.',
+      'A {count}-word random test. Pass every word to finish the book, and estimate your vocabulary.',
     'exam.finishedTitle': 'You finished this book',
-    'exam.finishedText': 'Pass the 50-word exam to make it official.',
+    'exam.finishedText': 'Pass the {count}-word exam to make it official.',
     'exam.noWords': 'No words available for the exam',
     'score.title': 'Scores',
     'score.heroLabel': 'Current score',
@@ -2565,7 +2572,7 @@ const startExam = (bookId) => {
   if (!state.wordOrder.length) return false;
   const words = shuffle(state.wordOrder).slice(
     0,
-    Math.min(EXAM_WORD_COUNT, state.wordOrder.length),
+    Math.min(examWordCount(state.wordOrder.length), state.wordOrder.length),
   );
   if (!words.length) return false;
   state.exam = {
@@ -3445,7 +3452,9 @@ const renderScore = () => {
             <span aria-hidden="true">✓</span>
             <h2 class="card__title">${esc(t('exam.entryTitle'))}</h2>
           </div>
-          <p class="card__text">${esc(t('exam.entryText'))}</p>
+          <p class="card__text">${esc(
+            t('exam.entryText', { count: formatCount(examWordCount(book.count)) }),
+          )}</p>
           ${
             record
               ? `<div class="exam-entry__result">
