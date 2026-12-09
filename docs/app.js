@@ -246,6 +246,8 @@ const STRINGS = {
     'achievement.search': '搜索全部单词',
     'achievement.searchEmpty': '没有匹配的单词',
     'achievement.clearSearch': '清除搜索',
+    'achievement.scrollTop': '回到顶部',
+    'achievement.scrollBottom': '跳到底部',
     'achievement.level': '记忆级别',
     'achievement.empty': '暂无单词',
     'achievement.limit': '显示前 {shown} 个，共 {total} 个',
@@ -574,6 +576,8 @@ const STRINGS = {
     'achievement.search': 'Search all words',
     'achievement.searchEmpty': 'No matching words',
     'achievement.clearSearch': 'Clear search',
+    'achievement.scrollTop': 'Back to top',
+    'achievement.scrollBottom': 'Go to bottom',
     'achievement.level': 'Level',
     'achievement.empty': 'No words',
     'achievement.limit': 'Showing first {shown} of {total}',
@@ -1485,6 +1489,7 @@ const state = {
   installPrompt: null,
   achievementTab: 0,
   achievementQuery: '',
+  previewReturnScroll: null,
   previewWord: null,
   importing: false,
   audioPack: {
@@ -3386,6 +3391,18 @@ const renderAchievement = () => {
             : ''
         }
       </div>
+      ${
+        shown.length > 12
+          ? `<div class="scroll-jump">
+              <button type="button" class="scroll-jump__button" data-action="scroll-top" aria-label="${esc(
+                t('achievement.scrollTop'),
+              )}" title="${esc(t('achievement.scrollTop'))}">↑</button>
+              <button type="button" class="scroll-jump__button" data-action="scroll-bottom" aria-label="${esc(
+                t('achievement.scrollBottom'),
+              )}" title="${esc(t('achievement.scrollBottom'))}">↓</button>
+            </div>`
+          : ''
+      }
     </div>
   `;
 };
@@ -4269,6 +4286,7 @@ const go = (view) => {
   }
   state.view = target;
   state.menuOpen = false;
+  if (target !== 'preview') state.previewReturnScroll = null;
   navigationDepth += 1;
   history.pushState({ view: target, depth: navigationDepth }, '', APP_BASE.pathname);
   render();
@@ -4290,8 +4308,21 @@ window.addEventListener('popstate', (event) => {
   navigationDepth = Number(event.state?.depth) || 0;
   state.view = VIEWS.has(view) ? view : state.currentBook ? 'review' : 'select-book';
   state.menuOpen = false;
+  const restoreScroll =
+    state.view === 'achievement' ? state.previewReturnScroll : null;
+  state.previewReturnScroll = null;
   render();
-  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  const scrollView = $('#view');
+  if (scrollView) {
+    scrollView.scrollTo({ top: 0, behavior: 'auto' });
+    if (restoreScroll !== null) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          scrollView.scrollTo({ top: restoreScroll, behavior: 'auto' });
+        });
+      });
+    }
+  }
   afterViewEnter(state.view);
 });
 
@@ -4766,6 +4797,7 @@ const handleAction = (action, element, event) => {
     case 'preview-word': {
       const word = element.dataset.word;
       if (word && state.words[word]) {
+        state.previewReturnScroll = $('#view')?.scrollTop ?? 0;
         state.previewWord = word;
         go('preview');
       }
@@ -4839,6 +4871,26 @@ const handleAction = (action, element, event) => {
       render();
       document.querySelector('[data-role="progress-search"]')?.focus();
       break;
+    case 'scroll-top':
+      $('#view')?.scrollTo({
+        top: 0,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? 'auto'
+          : 'smooth',
+      });
+      break;
+    case 'scroll-bottom': {
+      const view = $('#view');
+      if (view) {
+        view.scrollTo({
+          top: view.scrollHeight,
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+            ? 'auto'
+            : 'smooth',
+        });
+      }
+      break;
+    }
     case 'toggle': {
       const key = element.dataset.key;
       if (!key) break;

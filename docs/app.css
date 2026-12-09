@@ -105,6 +105,9 @@
 .progress-search__input::-webkit-search-cancel-button,.progress-search__input::-webkit-search-decoration{display:none}
 .progress-search__clear{position:absolute;right:6px;width:34px;height:34px;border-radius:50%;color:var(--muted);font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center}
 .progress-search__clear:active{background:var(--hover-strong)}
+.scroll-jump{position:fixed;right:max(16px, var(--layout-pad, 16px));bottom:calc(20px + var(--safe-bottom));z-index:30;display:flex;flex-direction:column;gap:8px}
+.scroll-jump__button{width:44px;height:44px;border:1px solid var(--border);background:var(--bar-bg);color:var(--fg-soft);border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #0000002e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.scroll-jump__button:active{background:var(--hover-strong)}
 .preview-actions{grid-template-columns:1fr}
 @media (min-width:900px){
   .preview-actions{grid-template-columns:minmax(0,320px);justify-content:flex-end}
