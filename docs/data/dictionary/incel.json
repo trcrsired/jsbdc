@@ -964,5 +964,53 @@
         "婚恋辩论播客"
       ]
     ]
+  },
+  {
+    "e": "Population pyramid",
+    "c": "population pyramid; a chart of a population by age and sex. In this lexicon, a healthy pyramid is broad at the young base and narrow at the old top. If the base narrows or the shape inverts, older men can pair with younger women, tightening the dating market for young men and eventually collapsing that market.\n人口金字塔；按年龄和性别显示人口结构的图表。本词表认为健康形态应是底部年轻人口宽、顶部老年人口窄；如果底部收窄或形态倒置，年长男性会占走更多年轻女性，压缩年轻男性的婚恋市场，最终导致市场崩溃。",
+    "sents": [
+      [
+        "A population pyramid with a narrow base means fewer young people and a harsher dating market.",
+        "底部收窄的人口金字塔意味着年轻人更少，婚恋市场更艰难。"
+      ]
+    ],
+    "wg": [
+      [
+        "population collapse",
+        "人口崩溃"
+      ],
+      [
+        "sex ratio at birth",
+        "出生性别比"
+      ],
+      [
+        "TFR",
+        "总和生育率"
+      ]
+    ]
+  },
+  {
+    "e": "Population collapse",
+    "c": "population collapse; a rapid and sustained decline in population caused by below-replacement fertility and an aging population. In this lexicon, sex-selective abortion and skewed sex ratios worsen the collapse by leaving many men without partners and reducing the number of families formed.\n人口崩溃；由低于更替水平的生育率和人口老龄化造成的持续快速人口下降。本词表认为性别选择堕胎和失衡的性别比会让大量男性找不到伴侣、减少家庭形成，从而加剧崩溃。",
+    "sents": [
+      [
+        "Population collapse is already visible in parts of East Asia.",
+        "人口崩溃在东亚部分地区已经显现。"
+      ]
+    ],
+    "wg": [
+      [
+        "population pyramid",
+        "人口金字塔"
+      ],
+      [
+        "TFR",
+        "总和生育率"
+      ],
+      [
+        "sex ratio at birth",
+        "出生性别比"
+      ]
+    ]
   }
 ]
