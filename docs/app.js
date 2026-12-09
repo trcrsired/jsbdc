@@ -161,7 +161,7 @@ const DEFAULT_SETTINGS = {
   showSynonym: true,
   showSentence: true,
   confirmMarkKnown: true,
-  addExamFailsToBook: true,
+  failedWordsMode: 'exam',
   language: detectLanguage(),
   learnerLanguage: 'zh',
   theme: 'system',
@@ -176,7 +176,14 @@ const loadSettings = () => {
       ...saved,
       orderType: saved.orderType === 0 ? 0 : 1,
       autoPlayVoice: saved.autoPlayVoice !== false,
-      addExamFailsToBook: saved.addExamFailsToBook !== false,
+      failedWordsMode:
+        saved.failedWordsMode === 'off' ||
+        saved.failedWordsMode === 'exam' ||
+        saved.failedWordsMode === 'all'
+          ? saved.failedWordsMode
+          : saved.addExamFailsToBook === false
+            ? 'off'
+            : 'exam',
       pronunciationEngine: saved.pronunciationEngine === 'youdao' ? 'youdao' : 'webtts',
       pronunciationType: saved.pronunciationType === 'uk' ? 'uk' : 'us',
       language: saved.language === 'zh' || saved.language === 'en' ? saved.language : detectLanguage(),
@@ -508,8 +515,11 @@ const STRINGS = {
     'settings.autoPlayDesc': '显示新单词时自动朗读',
     'settings.markKnownConfirm': '加为熟词前确认',
     'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
-    'settings.addExamFails': '考试错词加入错题本',
-    'settings.addExamFailsDesc': '只把测验中答错的单词加入错题本',
+    'settings.failedWordsMode': '错题本收录',
+    'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
+    'settings.failedWordsModeOff': '关闭',
+    'settings.failedWordsModeExam': '仅测验',
+    'settings.failedWordsModeAll': '全部',
     'settings.order': '单词学习排序方式',
     'settings.orderDesc': '切换后会重新生成学习队列',
     'settings.sequential': '顺序学习',
@@ -863,8 +873,11 @@ const STRINGS = {
     'settings.autoPlayDesc': 'Read new words aloud automatically',
     'settings.markKnownConfirm': 'Confirm before marking known',
     'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
-    'settings.addExamFails': 'Add exam failed words to Failed Words',
-    'settings.addExamFailsDesc': 'Only words marked wrong in exams go to the Failed Words book',
+    'settings.failedWordsMode': 'Failed Words collection',
+    'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
+    'settings.failedWordsModeOff': 'Off',
+    'settings.failedWordsModeExam': 'Exams only',
+    'settings.failedWordsModeAll': 'All failures',
     'settings.order': 'Study order',
     'settings.orderDesc': 'Changing this rebuilds the study queue',
     'settings.sequential': 'Sequential',
@@ -2051,6 +2064,12 @@ const removeKnownBackup = (word) => {
 
 const FAILED_WORDS_KEY = 'jsbdc-failed-words';
 
+const failedWordsModeAllows = (source = 'exam') => {
+  if (settings.failedWordsMode === 'off') return false;
+  if (settings.failedWordsMode === 'all') return true;
+  return source === 'exam';
+};
+
 const readFailedWords = () => {
   try {
     const parsed = JSON.parse(localStorage.getItem(FAILED_WORDS_KEY) || '{}');
@@ -2325,6 +2344,17 @@ const forgetWord = async () => {
     record.notRememberCounter += 1;
     record.lastRememberingAt = Date.now();
     insertAt(rest, 2, record.english);
+
+    if (failedWordsModeAllows('practice')) {
+      void persistFailedWord(record.english, {
+        source: 'practice',
+        bookId: state.currentBook?.id ?? null,
+        language: currentLanguage(record.english),
+        entry:
+          state.bookEntries?.get(record.english) ??
+          (state.entryWord === record.english ? state.entry : null),
+      });
+    }
 
     await storePut('userWords', record);
 
@@ -2706,7 +2736,7 @@ const failedEntryFor = async (word, language) => {
 };
 
 const addFailedWordToBook = async (word, context) => {
-  if (!settings.addExamFailsToBook) return;
+  if (!failedWordsModeAllows(context.source)) return;
   const { bookId, language, entry: snapshot } = context;
   const entry = snapshot ?? (await failedEntryFor(word, language));
   const stored = readFailedWords();
@@ -2743,6 +2773,7 @@ const markExamWordFailed = (word) => {
   if (exam.failedAdded.includes(word)) return;
   exam.failedAdded.push(word);
   void persistFailedWord(word, {
+    source: 'exam',
     bookId: state.currentBook?.id ?? null,
     language: currentLanguage(word),
     entry:
@@ -4138,7 +4169,30 @@ const renderOption = () => `
       <h2 class="section-title">${esc(t('settings.learning'))}</h2>
       ${toggleRow(t('settings.autoPlay'), t('settings.autoPlayDesc'), 'autoPlayVoice')}
       ${toggleRow(t('settings.markKnownConfirm'), t('settings.markKnownConfirmDesc'), 'confirmMarkKnown')}
-      ${toggleRow(t('settings.addExamFails'), t('settings.addExamFailsDesc'), 'addExamFailsToBook')}
+      <div class="setting-row setting-row--stack">
+        <div>
+          <h3 class="setting-row__title">${esc(t('settings.failedWordsMode'))}</h3>
+          <p class="setting-row__desc">${esc(t('settings.failedWordsModeDesc'))}</p>
+        </div>
+        <div class="segmented segmented--failed-words" role="radiogroup" aria-label="${esc(
+          t('settings.failedWordsMode'),
+        )}">
+          ${[
+            ['off', t('settings.failedWordsModeOff')],
+            ['exam', t('settings.failedWordsModeExam')],
+            ['all', t('settings.failedWordsModeAll')],
+          ]
+            .map(
+              ([mode, label]) => `
+            <button type="button" class="segmented__item ${
+              settings.failedWordsMode === mode ? 'is-active' : ''
+            }" role="radio" aria-checked="${
+              settings.failedWordsMode === mode
+            }" data-action="failed-words-mode" data-mode="${mode}">${esc(label)}</button>`,
+            )
+            .join('')}
+        </div>
+      </div>
       <div class="setting-row setting-row--stack">
         <div>
           <h3 class="setting-row__title">${esc(t('settings.order'))}</h3>
@@ -5441,6 +5495,15 @@ const handleAction = (action, element, event) => {
     case 'achievement-tab':
       state.achievementTab = Number(element.dataset.tab) || 0;
       state.achievementQuery = '';
+      render();
+      break;
+    case 'failed-words-mode':
+      settings.failedWordsMode = ['off', 'exam', 'all'].includes(
+        element.dataset.mode,
+      )
+        ? element.dataset.mode
+        : 'exam';
+      saveSettings();
       render();
       break;
     case 'clear-progress-search':

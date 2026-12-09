@@ -135,3 +135,4 @@
 .sheet__handle,.sheet__header{flex:none}
 .sheet__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
 .sheet__body::-webkit-scrollbar{display:none}
+.segmented--failed-words{margin-top:10px}
