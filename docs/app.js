@@ -253,6 +253,9 @@ const STRINGS = {
     'review.status.learning': '学习中',
     'review.status.new': '生词',
     'review.queue': '{count} 个待学',
+    'review.progressLearning': '在学 {count}',
+    'review.progressLearned': '已会 {count}',
+    'review.progressTotal': '共 {count}',
     'review.play': '播放发音',
     'review.promptTitle': '这个单词认识吗？',
     'review.promptHint': '先回忆意思，再选择“认识”或“不认识”。',
@@ -570,6 +573,9 @@ const STRINGS = {
     'review.status.learning': 'Learning',
     'review.status.new': 'New',
     'review.queue': '{count} to learn',
+    'review.progressLearning': 'Learning {count}',
+    'review.progressLearned': 'Learned {count}',
+    'review.progressTotal': '{count} total',
     'review.play': 'Play pronunciation',
     'review.promptTitle': 'Do you know this word?',
     'review.promptHint': 'Recall the meaning first, then choose “Know” or “Don’t know”.',
@@ -2821,6 +2827,22 @@ const renderEmpty = () => `
   </div>
 `;
 
+const currentBookProgress = () => {
+  let learning = 0;
+  let learned = 0;
+  for (const word of state.wordOrder) {
+    const record = state.words[word];
+    if (!record) continue;
+    if (record.rememberLevel === ACHIEVEMENT_LEVEL) {
+      learned += 1;
+    } else if (record.isInTheWordBook) {
+      learning += 1;
+    }
+  }
+  const total = state.wordOrder.length || state.currentBook?.count || 0;
+  return { learning, learned, total, done: learning + learned };
+};
+
 const renderReview = () => {
   const book = state.currentBook;
   if (!book) return renderSelectBook();
@@ -2829,6 +2851,9 @@ const renderReview = () => {
   const finished = isBookFinished();
   const passed = examPassed(book.id);
   const banner = finished && !passed && state.queue.length > 0;
+  const progress = currentBookProgress();
+  const progressPercent =
+    progress.total > 0 ? Math.min(100, (progress.done / progress.total) * 100) : 0;
 
   let body = '';
   if (record) {
@@ -2842,9 +2867,9 @@ const renderReview = () => {
             <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
               t('review.play'),
             )}" ${canPronounce(language) ? '' : 'disabled'}>
-              <img src="${asset(
-                canPronounce(language) ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
-              )}" alt="" />
+              <span class="speaker-button__glyph" aria-hidden="true">${
+                canPronounce(language) ? '🔊' : '🔇'
+              }</span>
             </button>
           </div>
           ${
@@ -2914,24 +2939,44 @@ const renderReview = () => {
   return `
     <div class="review-page">
       <header class="review-header">
-        <div>
-          <p class="review-header__book">${esc(bookName(book))}</p>
-          ${
-            record
-              ? `<div class="review-header__meta">
-                  <span class="pill ${
-                    record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL
-                      ? 'pill--success'
-                      : ''
-                  }">${esc(reviewStatus(record))}</span>
-                  <span class="review-header__level">${esc(reviewLevel(record))}</span>
-                </div>`
-              : ''
-          }
+        <div class="review-header__main">
+          <div>
+            <p class="review-header__book">${esc(bookName(book))}</p>
+            ${
+              record
+                ? `<div class="review-header__meta">
+                    <span class="pill ${
+                      record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL
+                        ? 'pill--success'
+                        : ''
+                    }">${esc(reviewStatus(record))}</span>
+                    <span class="review-header__level">${esc(reviewLevel(record))}</span>
+                  </div>`
+                : ''
+            }
+          </div>
+          <span class="review-header__queue">${esc(
+            t('review.queue', { count: state.queue.length }),
+          )}</span>
         </div>
-        <span class="review-header__queue">${esc(
-          t('review.queue', { count: state.queue.length }),
-        )}</span>
+        <div class="review-progress">
+          <div class="review-progress__stats">
+            <span class="review-progress__stat">
+              <span class="review-progress__dot review-progress__dot--learning"></span>
+              ${esc(t('review.progressLearning', { count: formatCount(progress.learning) }))}
+            </span>
+            <span class="review-progress__stat">
+              <span class="review-progress__dot review-progress__dot--learned"></span>
+              ${esc(t('review.progressLearned', { count: formatCount(progress.learned) }))}
+            </span>
+            <span class="review-progress__total">${esc(
+              t('review.progressTotal', { count: formatCount(progress.total) }),
+            )}</span>
+          </div>
+          <div class="review-progress__track" role="progressbar" aria-valuemin="0" aria-valuemax="${progress.total}" aria-valuenow="${progress.done}">
+            <span class="review-progress__fill" style="width:${progressPercent.toFixed(2)}%"></span>
+          </div>
+        </div>
       </header>
       ${
         banner
@@ -3228,9 +3273,9 @@ const renderExam = () => {
             <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
               t('review.play'),
             )}" ${canPronounce(language) ? '' : 'disabled'}>
-              <img src="${asset(
-                canPronounce(language) ? 'assets/voice-yes.webp' : 'assets/voice-no.webp',
-              )}" alt="" />
+              <span class="speaker-button__glyph" aria-hidden="true">${
+                canPronounce(language) ? '🔊' : '🔇'
+              }</span>
             </button>
           </div>
           ${

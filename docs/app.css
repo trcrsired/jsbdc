@@ -20,3 +20,47 @@
 .word-details--ar .pair__english,.word-details--ar .detail-soundmark{font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif}
 .word-details--ar .pair__english{text-align:right;line-height:1.9}
 .word-details--ru .pair__english{line-height:1.65}
+
+/* ---------- Review progress and selectable text ---------- */
+.review-header{flex-direction:column;align-items:stretch;gap:0}
+.review-header__main{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
+.review-progress{margin-top:10px}
+.review-progress__stats{color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:11px;display:flex}
+.review-progress__stat{align-items:center;gap:6px;display:inline-flex}
+.review-progress__dot{background:var(--accent);border-radius:50%;flex:none;width:7px;height:7px}
+.review-progress__dot--learned{background:var(--success)}
+.review-progress__total{color:var(--subtle);margin-left:auto;white-space:nowrap}
+.review-progress__track{background:var(--track);border-radius:999px;height:4px;margin-top:7px;overflow:hidden}
+.review-progress__fill{background:linear-gradient(90deg,var(--accent),var(--success));border-radius:inherit;height:100%;transition:width .25s;display:block}
+.speaker-button__glyph{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:26px;line-height:1}
+.speaker-button:disabled .speaker-button__glyph{opacity:.6}
+.review-word,.exam-word,.detail-chinese,.detail-soundmark,.pair__english,.pair__chinese,.detail-section__content{-webkit-user-select:text;user-select:text}
+.review-word,.exam-word{cursor:text}
+
+/* ---------- Desktop / wide-screen layout ---------- */
+@media (min-width:900px){
+  :root{--layout-pad:clamp(24px,4vw,64px)}
+  .page,.page-header,.review-page{max-width:none}
+  .page{padding:24px var(--layout-pad) 64px}
+  .page-header{padding:14px var(--layout-pad) 18px}
+  .review-header{padding:16px var(--layout-pad) 14px}
+  .review-scroll__inner{padding:34px var(--layout-pad) 28px}
+  .review-actions{gap:16px;padding:16px var(--layout-pad) 24px}
+  .review-choice{min-height:82px}
+  .review-word{font-size:clamp(56px,7vw,92px)}
+  .exam-word{font-size:clamp(48px,6vw,80px)}
+  .bottom-bar{padding:8px var(--layout-pad) calc(8px + var(--safe-bottom));gap:8px}
+  .bottom-bar__item{flex-direction:row;justify-content:center;gap:8px;padding:10px 6px;font-size:13px}
+  .bottom-bar__icon,.bottom-bar__svg{width:24px;height:24px}
+  .bottom-bar__dots{width:24px;height:24px;font-size:24px}
+  .book-list{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:stretch;gap:12px;display:grid}
+  .book-card{height:100%}
+  .settings-section{margin-top:30px}
+  .detail-chinese{max-width:90ch}
+  .pair__english,.pair__chinese{max-width:110ch}
+}
+
+@media (min-width:900px){
+  .book-card__title{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  .exam-banner{margin:16px var(--layout-pad) 0}
+}
