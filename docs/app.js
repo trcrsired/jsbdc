@@ -216,6 +216,7 @@ const STRINGS = {
     'word.phrase': '词组',
     'word.related': '相关词',
     'word.example': '例句',
+    'word.readMeaning': '朗读释义',
     'word.readExample': '朗读例句',
     'word.readSynonyms': '朗读同义词',
     'word.readRelated': '朗读相关词',
@@ -539,6 +540,7 @@ const STRINGS = {
     'word.phrase': 'Phrases',
     'word.related': 'Related',
     'word.example': 'Example',
+    'word.readMeaning': 'Read meaning',
     'word.readExample': 'Read example sentence',
     'word.readSynonyms': 'Read synonyms',
     'word.readRelated': 'Read related word',
@@ -1089,6 +1091,7 @@ const speechLang = (language, type) => {
   if (language === 'ja') return 'ja-JP';
   if (language === 'ru') return 'ru-RU';
   if (language === 'ar') return 'ar-SA';
+  if (language === 'zh') return 'zh-CN';
   return type === 'uk' ? 'en-GB' : 'en-US';
 };
 
@@ -2707,6 +2710,27 @@ const languageWordClass = (language) => {
 
 const textDirection = (language) => (language === 'ar' ? 'rtl' : 'ltr');
 
+const cjkCharCount = (value) =>
+  (String(value).match(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff66-\uff9f]/gu) || [])
+    .length;
+
+const meaningSpeech = (text, language) => {
+  const raw = String(text || '').trim();
+  if (!raw) return null;
+  if (language !== 'en') return { text: raw, language: 'zh' };
+  const lines = raw
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const english = lines.filter((line) => {
+    const compact = line.replace(/\s+/g, '');
+    return compact && /[A-Za-z]{2}/.test(line) && cjkCharCount(line) / compact.length < 0.05;
+  });
+  return english.length
+    ? { text: english.join(' '), language: 'en' }
+    : { text: raw, language: 'zh' };
+};
+
 const renderDetails = (entry, loading, language) => {
   if (loading) {
     return `
@@ -2728,8 +2752,19 @@ const renderDetails = (entry, loading, language) => {
     );
   }
   if (entry.c) {
+    const speech = meaningSpeech(entry.c, language);
     sections.push(
-      detailSection(t('word.meaning'), `<p class="detail-chinese">${esc(entry.c)}</p>`),
+      detailSection(
+        t('word.meaning'),
+        `<div class="detail-meaning">
+          <p class="detail-chinese">${esc(entry.c)}</p>
+          ${
+            speech
+              ? ttsButton(speech.text, speech.language, t('word.readMeaning'))
+              : ''
+          }
+        </div>`,
+      ),
     );
   }
   if (settings.showSynonym && entry.syns?.length) {

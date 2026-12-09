@@ -34,6 +34,9 @@
 .review-progress__fill{background:linear-gradient(90deg,var(--accent),var(--success));border-radius:inherit;height:100%;transition:width .25s;display:block}
 .speaker-button__glyph{font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif;font-size:26px;line-height:1}
 .speaker-button:disabled .speaker-button__glyph{opacity:.6}
+.detail-meaning{align-items:flex-start;gap:12px;display:flex}
+.detail-meaning .detail-chinese{flex:1;min-width:0}
+.detail-meaning .tts-button{margin-top:1px}
 .review-word,.exam-word,.detail-chinese,.detail-soundmark,.pair__english,.pair__chinese,.detail-section__content{-webkit-user-select:text;user-select:text}
 .review-word,.exam-word{cursor:text}
 
