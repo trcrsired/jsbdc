@@ -311,21 +311,49 @@
   },
   {
     "e": "abortion",
-    "c": "abortion; in this lexicon, discussed from an anti-abortion position that treats the fertilized egg as the beginning of life.\n堕胎；本词表从反堕胎立场讨论，把受精卵视为生命的起点。",
+    "c": "abortion; in this lexicon, defined from an anti-abortion position: because biology defines the fertilized egg as the beginning of life, abortion is treated as killing a human being. The source entry cites a video argument (youtu.be/u714kvYIluU) and claims that over 99% of abortions are caused by female promiscuity or rape/incest. It compares China's roughly 30,000 police-reported rapes per year with about 15 million abortions, says the rape-pregnancy rate is 5%, and claims 86% of rape pregnancies are carried to term, mostly involving acquaintances; even accepting a 5% rape-reporting rate, it argues that rape-caused abortions are very few. It concludes that abortion should be banned even in cases of rape or incest unless the mother's life is at risk, and attributes the prevalence of abortion to female behavior and to abortion clinics profiting from the procedure. The source also uses extreme hostile rhetoric toward abortion providers.\n堕胎；本词表从反堕胎立场定义：生物学把受精卵视为生命的开始，因此堕胎被视为杀人。原始词条引用一个视频论证（youtu.be/u714kvYIluU），并声称 99% 以上的堕胎由女性滥交或强奸/乱伦导致。它把中国每年约 3 万件公安报告的强奸案与约 1500 万例堕胎作比较，称强奸怀孕率为 5%，并称 86% 的强奸怀孕会生下来，且多为熟人作案；即使按强奸报案率仅 5% 计算，它也认为强奸导致的堕胎极少。词条主张即使强奸或乱伦也应全面禁止堕胎，除非威胁母亲生命，并把堕胎泛滥归因于女性行为以及堕胎医院为了赚钱而鼓吹堕胎。原始文本还对堕胎医生使用了极端敌对的措辞。",
     "sents": [
       [
-        "The entry connects abortion to the lexicon's views on sex and responsibility.",
-        "该词条把堕胎与词表中的性与责任观点联系起来。"
+        "The source entry argues that abortion should be banned even in cases of rape or incest unless the mother's life is at risk.",
+        "原始词条主张即使强奸或乱伦也应禁止堕胎，除非威胁母亲生命。"
+      ]
+    ],
+    "wg": [
+      [
+        "sex-selective abortion",
+        "性别选择堕胎"
+      ],
+      [
+        "TFR",
+        "总和生育率"
+      ],
+      [
+        "feminism",
+        "女权主义"
       ]
     ]
   },
   {
     "e": "sex-selective abortion",
-    "c": "abortion based on the fetus's sex; in this lexicon, used to explain male-biased sex ratios and their social effects.\n基于胎儿性别的堕胎；本词表用它解释男性偏多的出生性别比及其社会后果。",
+    "c": "abortion based on the fetus's sex. The source entry rejects the feminist claim that men are to blame: if 'women's bodies, women's choice' is accepted, then as adults women are responsible for sex-selective abortion, and it has nothing to do with men or society. In this lexicon, it is also used to explain male-biased sex ratios and their social effects.\n基于胎儿性别的堕胎。原始词条拒绝女权主义把责任归于男性的说法：如果承认“女人的身体女人作主”，那么作为成年人，性别选择堕胎就是女性自己的责任，与男性或社会无关。本词表也用它解释男性偏多的出生性别比及其社会后果。",
     "sents": [
       [
-        "Sex-selective abortion is cited as a cause of skewed sex ratios.",
-        "性别选择堕胎被认为是出生性别比失衡的原因之一。"
+        "The entry rejects blaming men or society for sex-selective abortion.",
+        "该词条拒绝把性别选择堕胎归咎于男性或社会。"
+      ]
+    ],
+    "wg": [
+      [
+        "abortion",
+        "堕胎"
+      ],
+      [
+        "sex ratio at birth",
+        "出生性别比"
+      ],
+      [
+        "TFR",
+        "总和生育率"
       ]
     ]
   },
