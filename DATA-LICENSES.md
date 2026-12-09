@@ -59,3 +59,16 @@
 - 释义按 incel / manosphere 圈内用法编写，部分词条保留用户提供的政治、社会观点；这些内容不代表项目维护者的立场。
 - 该词库使用按词书覆盖机制，不修改其他词书中的同名通用词条。
 - 用户提供的例句和释义不附带单独的开源许可证；如涉及第三方文本，请以原权利人的许可为准。
+
+## 英语专业八级 / SAT / 托业词表
+
+- 英语专业八级（TEM-8）词序与部分音标、释义来自 **mahavivo/english-wordlists** 的《英语专业星标八级词汇》：
+  <https://github.com/mahavivo/english-wordlists>
+  上游未标注明确许可证；如使用受限，请以原权利人的许可为准。
+- SAT 词序与部分中文释义来自 **wamich/english-vocabulary** 的 `7 SAT-乱序.txt`：
+  <https://github.com/wamich/english-vocabulary>
+  上游未标注明确许可证；如使用受限，请以原权利人的许可为准。
+- 托业（TOEIC）词序、音标与中文释义来自 **lilinji/English** 的《TOEIC 990分核心词汇.xlsx》：
+  <https://github.com/lilinji/English>
+  上游未标注明确许可证；如使用受限，请以原权利人的许可为准。
+- 这些词表只用于生成词书顺序；缺失的词条已补充进共享英语词典，因此三本词书与其他英语词书使用同一套释义。

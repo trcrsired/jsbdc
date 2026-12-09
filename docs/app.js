@@ -847,6 +847,9 @@ const BOOK_NAMES = {
   22: { zh: 'IELTS', en: 'IELTS' },
   23: { zh: 'GRE', en: 'GRE' },
   31: { zh: '多邻国 CEFR A1–C2', en: 'Duolingo CEFR A1–C2' },
+  57: { zh: '英语专业八级', en: 'TEM-8' },
+  58: { zh: 'SAT', en: 'SAT' },
+  59: { zh: '托业', en: 'TOEIC' },
   11: { zh: '新概念英语1', en: 'New Concept English 1' },
   12: { zh: '新概念英语2', en: 'New Concept English 2' },
   13: { zh: '新概念英语3', en: 'New Concept English 3' },
@@ -1008,7 +1011,10 @@ const dictGroupForWord = (word, language = 'en') => {
   if (language === 'ja') return `ja-${code % DICT_GROUP_COUNT}`;
   if (language === 'ru') return `ru-${code % DICT_GROUP_COUNT}`;
   if (language === 'ar') return `ar-${code % DICT_GROUP_COUNT}`;
-  const lower = first.toLowerCase();
+  const lower = first
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
   return /^[a-z]$/.test(lower) ? lower : `ja-${code % DICT_GROUP_COUNT}`;
 };
 
@@ -4065,7 +4071,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">39,214</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">41,502</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
