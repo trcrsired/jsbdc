@@ -61,11 +61,29 @@
   },
   {
     "e": "Manosphere",
-    "c": "the loose online network of men's communities including incels, MGTOW, PUAs and MRAs.\n由 incel、MGTOW、PUA、MRA 等男性网络社群组成的松散圈子。",
+    "c": "the loose online network of men's communities including incels, MGTOW, PUAs and MRAs.\n男性空间；由 incel、MGTOW、PUA、MRA 等男性网络社群组成的松散网络。",
     "sents": [
       [
         "The manosphere has its own vocabulary.",
-        "manosphere 有自己的词汇体系。"
+        "男性空间有自己的词汇体系。"
+      ]
+    ],
+    "wg": [
+      [
+        "incel",
+        "非自愿独居者"
+      ],
+      [
+        "MGTOW",
+        "Men Going Their Own Way"
+      ],
+      [
+        "PUA",
+        "搭讪艺术家"
+      ],
+      [
+        "MRA",
+        "男性权利活动者"
       ]
     ]
   },
@@ -131,7 +149,7 @@
   },
   {
     "e": "bluepill",
-    "c": "accepting mainstream or feminist views about gender and dating; the opposite of redpill in manosphere usage.\n接受主流或女权主义性别观、婚恋观；在 manosphere 语境中与 redpill 相对。",
+    "c": "accepting mainstream or feminist views about gender and dating; the opposite of redpill in manosphere usage.\n接受主流或女权主义性别观、婚恋观；在男性空间语境中与 redpill 相对。",
     "sents": [
       [
         "He called his friend bluepilled for believing in gender equality.",
@@ -235,7 +253,7 @@
     "sents": [
       [
         "Currywhore is a racialized slur used in some manosphere posts.",
-        "currywhore 是部分 manosphere 帖子中使用的种族化贬称。"
+        "currywhore 是部分男性空间帖子中使用的种族化贬称。"
       ]
     ]
   },
@@ -275,7 +293,7 @@
     "sents": [
       [
         "Cuck is used as a general insult in the manosphere.",
-        "cuck 在 manosphere 中被用作泛用侮辱。"
+        "cuck 在男性空间中被用作泛用侮辱。"
       ]
     ]
   },
@@ -363,7 +381,7 @@
     "sents": [
       [
         "Slavicwhore is a slur used in some race-focused manosphere discussions.",
-        "slavicwhore 是部分以种族为主题的 manosphere 讨论中的贬称。"
+        "slavicwhore 是部分以种族为主题的男性空间讨论中的贬称。"
       ]
     ]
   },
@@ -379,7 +397,7 @@
   },
   {
     "e": "Oxford Study",
-    "c": "a study often cited in manosphere discussions of East Asian women's dating preferences; used as shorthand for the claimed pattern of out-marriage to white men.\n常被 manosphere 引用的研究，用来概括东亚女性外嫁白人男性的模式；牛津研究。",
+    "c": "a study often cited in manosphere discussions of East Asian women's dating preferences; used as shorthand for the claimed pattern of out-marriage to white men.\n常被男性空间引用的研究，用来概括东亚女性外嫁白人男性的模式；牛津研究。",
     "sents": [
       [
         "The Oxford Study is invoked in debates about interracial dating.",
@@ -393,13 +411,13 @@
     "sents": [
       [
         "Hypergamy is a central concept in the manosphere.",
-        "hypergamy 是 manosphere 的核心概念之一。"
+        "hypergamy 是男性空间的核心概念之一。"
       ]
     ]
   },
   {
     "e": "chad",
-    "c": "the archetypal attractive, sexually successful alpha male in incel and manosphere discourse.\nincel 与 manosphere 话语中典型的有吸引力、性成功的 alpha 男性。",
+    "c": "the archetypal attractive, sexually successful alpha male in incel and manosphere discourse.\nincel 与男性空间话语中典型的有吸引力、性成功的 alpha 男性。",
     "sents": [
       [
         "Chad is depicted as the man who gets the girl.",
@@ -463,7 +481,7 @@
     "sents": [
       [
         "The slogan 'No hymen no diamond' appears in purity-focused manosphere posts.",
-        "'No hymen no diamond' 出现在强调贞洁的 manosphere 帖子中。"
+        "'No hymen no diamond' 出现在强调贞洁的男性空间帖子中。"
       ]
     ]
   },
@@ -489,7 +507,7 @@
   },
   {
     "e": "lindsey clancy",
-    "c": "the Lindsay Clancy case, cited in manosphere discourse about feminism, motherhood and infanticide.\nLindsay Clancy 案；在 manosphere 关于女权、母职与杀婴的讨论中被引用。",
+    "c": "the Lindsay Clancy case, cited in manosphere discourse about feminism, motherhood and infanticide.\nLindsay Clancy 案；在男性空间关于女权、母职与杀婴的讨论中被引用。",
     "sents": [
       [
         "The case is referenced in arguments about family and responsibility.",
@@ -543,7 +561,7 @@
   },
   {
     "e": "incel wiki",
-    "c": "incels.wiki, an online encyclopedia of incel and manosphere terminology.\nincels.wiki；收录 incel 与 manosphere 术语的在线百科。",
+    "c": "incels.wiki, an online encyclopedia of incel and manosphere terminology.\nincels.wiki；收录 incel 与男性空间术语的在线百科。",
     "sents": [
       [
         "The incel wiki defines many of these terms.",
@@ -553,7 +571,7 @@
   },
   {
     "e": "Great Replacement Theory",
-    "c": "the theory that immigration and differential birth rates are replacing native populations; in manosphere discussion, used to explain demographic and sexual-market trends.\n认为移民和生育率差异正在取代原住人口的理论；在 manosphere 讨论中用来解释人口与婚恋趋势。",
+    "c": "the theory that immigration and differential birth rates are replacing native populations; in manosphere discussion, used to explain demographic and sexual-market trends.\n认为移民和生育率差异正在取代原住人口的理论；在男性空间讨论中用来解释人口与婚恋趋势。",
     "sents": [
       [
         "Great Replacement Theory is invoked in some demographic arguments.",
@@ -573,7 +591,7 @@
   },
   {
     "e": "dark triad",
-    "c": "the personality traits narcissism, Machiavellianism and psychopathy; in manosphere discourse, often claimed to be attractive to women.\n自恋、马基雅维利主义和精神病态三种人格特质的组合；manosphere 话语中常称其对女性有吸引力。",
+    "c": "the personality traits narcissism, Machiavellianism and psychopathy; in manosphere discourse, often claimed to be attractive to women.\n自恋、马基雅维利主义和精神病态三种人格特质的组合；男性空间话语中常称其对女性有吸引力。",
     "sents": [
       [
         "The dark triad is discussed as a supposedly attractive male trait.",
@@ -593,7 +611,7 @@
   },
   {
     "e": "IQ",
-    "c": "intelligence quotient; in manosphere discourse, often used to rank individuals or groups and to support claims about sexual selection.\n智商；在 manosphere 话语中常被用来给人或群体排名，并支持性选择相关论点。",
+    "c": "intelligence quotient; in manosphere discourse, often used to rank individuals or groups and to support claims about sexual selection.\n智商；在男性空间话语中常被用来给人或群体排名，并支持性选择相关论点。",
     "sents": [
       [
         "IQ is frequently cited in forum debates.",
@@ -603,7 +621,7 @@
   },
   {
     "e": "redpill",
-    "c": "the belief that one has awakened to the hidden realities of gender, dating and society; the core metaphor of the manosphere.\n认为自己看清了性别、婚恋和社会隐藏真相的信念；manosphere 的核心隐喻。",
+    "c": "the belief that one has awakened to the hidden realities of gender, dating and society; the core metaphor of the manosphere.\n认为自己看清了性别、婚恋和社会隐藏真相的信念；男性空间的核心隐喻。",
     "sents": [
       [
         "He says he took the redpill after reading the forum.",
@@ -633,11 +651,11 @@
   },
   {
     "e": "OF Girls",
-    "c": "OnlyFans Girls; women who sell photos or videos on OnlyFans; in manosphere usage, often discussed as monetized attention and sexuality.\nOnlyFans 女孩；在 OnlyFans 上出售照片或视频的女性；manosphere 语境中常被视为注意力与性资源的货币化。",
+    "c": "OnlyFans Girls; women who sell photos or videos on OnlyFans; in manosphere usage, often discussed as monetized attention and sexuality.\nOnlyFans 女孩；在 OnlyFans 上出售照片或视频的女性；男性空间语境中常被视为注意力与性资源的货币化。",
     "sents": [
       [
         "OF Girls are often discussed in manosphere debates about the sexual marketplace.",
-        "OF Girls 常出现在 manosphere 关于性市场的讨论中。"
+        "OF Girls 常出现在男性空间关于性市场的讨论中。"
       ]
     ]
   },
@@ -829,7 +847,7 @@
   },
   {
     "e": "Alpha",
-    "c": "the dominant, most sexually successful male archetype in manosphere discourse.\nmanosphere 话语中占主导、性成功最高的男性原型。",
+    "c": "the dominant, most sexually successful male archetype in manosphere discourse.\n男性空间话语中占主导、性成功最高的男性原型。",
     "sents": [
       [
         "Alpha males are presented as the top of the hierarchy.",
@@ -863,7 +881,7 @@
     "sents": [
       [
         "Gynocentrism is a common theme in manosphere critiques.",
-        "gynocentrism 是 manosphere 批评中的常见主题。"
+        "gynocentrism 是男性空间批评中的常见主题。"
       ]
     ]
   },
@@ -929,11 +947,11 @@
   },
   {
     "e": "Andrew Tate",
-    "c": "online influencer associated with the manosphere; in this lexicon, criticized as a sexual predator who uses young men's grievances for social-media traffic and money rather than helping them.\n与 manosphere 相关的网络网红；本词表批评他是利用年轻男性不满获取流量和金钱的性掠夺者，而不是真正帮助他们。",
+    "c": "online influencer associated with the manosphere; in this lexicon, criticized as a sexual predator who uses young men's grievances for social-media traffic and money rather than helping them.\n与男性空间相关的网络网红；本词表批评他是利用年轻男性不满获取流量和金钱的性掠夺者，而不是真正帮助他们。",
     "sents": [
       [
         "Andrew Tate is discussed as an example of a manosphere guru.",
-        "Andrew Tate 被当作 manosphere 导师的例子讨论。"
+        "Andrew Tate 被当作男性空间导师的例子讨论。"
       ]
     ]
   },
@@ -973,13 +991,13 @@
     "sents": [
       [
         "The manosphere guru sells certainty to young men and profits from the clicks.",
-        "manosphere guru 向年轻男性兜售确定性，并从点击量中获利。"
+        "男性空间guru 向年轻男性兜售确定性，并从点击量中获利。"
       ]
     ],
     "wg": [
       [
         "Andrew Tate",
-        "manosphere 知名网红"
+        "男性空间知名网红"
       ],
       [
         "Whatever Podcast",
@@ -1009,11 +1027,11 @@
   },
   {
     "e": "Losermaxxing",
-    "c": "a YouTuber associated with the manosphere; in this lexicon, viewed as another guru monetizing young men's insecurities and traffic rather than helping them.\n与 manosphere 相关的 YouTuber；本词表认为他也是把年轻男性的焦虑和流量变现，而非真正帮助他们。",
+    "c": "a YouTuber associated with the manosphere; in this lexicon, viewed as another guru monetizing young men's insecurities and traffic rather than helping them.\n与男性空间相关的 YouTuber；本词表认为他也是把年轻男性的焦虑和流量变现，而非真正帮助他们。",
     "sents": [
       [
         "Losermaxxing is treated as another manosphere traffic business.",
-        "Losermaxxing 被视为另一个靠 manosphere 流量赚钱的生意。"
+        "Losermaxxing 被视为另一个靠男性空间流量赚钱的生意。"
       ]
     ],
     "wg": [
@@ -1025,7 +1043,7 @@
   },
   {
     "e": "Guru",
-    "c": "a manosphere influencer or coach who sells dating, fitness, wealth or masculinity advice to young men. In this lexicon, examples include Andrew Tate, Losermaxxing and the Whatever Podcast; they are seen as monetizing young men's grievances and social-media traffic rather than helping them.\n导师；本词表中的 manosphere guru 包括 Andrew Tate、Losermaxxing、Whatever Podcast 等，被认为是在把年轻男性的不满和流量变现，而不是真正帮助他们。",
+    "c": "a manosphere influencer or coach who sells dating, fitness, wealth or masculinity advice to young men. In this lexicon, examples include Andrew Tate, Losermaxxing and the Whatever Podcast; they are seen as monetizing young men's grievances and social-media traffic rather than helping them.\n导师；本词表中的男性空间 guru 包括 Andrew Tate、Losermaxxing、Whatever Podcast 等，被认为是在把年轻男性的不满和流量变现，而不是真正帮助他们。",
     "sents": [
       [
         "The guru sells certainty and clips, not real help.",
@@ -1035,11 +1053,11 @@
     "wg": [
       [
         "Andrew Tate",
-        "manosphere 知名网红"
+        "男性空间知名网红"
       ],
       [
         "Losermaxxing",
-        "manosphere YouTuber"
+        "男性空间YouTuber"
       ],
       [
         "Whatever Podcast",
@@ -1097,7 +1115,7 @@
   },
   {
     "e": "incelosphere",
-    "c": "the incelosphere; the online ecosystem of incel forums, wikis, terminology and subculture. In this lexicon, treated as a distinct part of the broader manosphere.\nincel 圈；由 incel 论坛、wiki、术语和亚文化组成的网络生态。本词表将其视为更广泛的男性空间（manosphere）的一部分。",
+    "c": "the incelosphere; the online ecosystem of incel forums, wikis, terminology and subculture. In this lexicon, treated as a distinct part of the broader manosphere.\nincel 圈；由 incel 论坛、wiki、术语和亚文化组成的网络生态。本词表将其视为更广泛的男性空间的一部分。",
     "sents": [
       [
         "The incelosphere has its own vocabulary and websites.",
@@ -1169,7 +1187,7 @@
   },
   {
     "e": "Wang Shuiniu",
-    "c": "Wang Shuiniu (王水牛), real name Jackson; an American short-video blogger who became popular in China for his fluent Chinese and a fabricated 'Fudan graduate student' persona. In August 2026 he was accused online of dating multiple women at once, letting them pay for dates, refusing protection, urging women who became pregnant to get abortions and then blocking them. Fudan University clarified that he was only a short-term language trainee, not a degree student. In manosphere discussion he is cited as an example of JBW and foreign male advantage in the Chinese dating market. The entry also notes the claim that some Chinese women—referred to here as noodlewhores—who had sexual relations with him defended him on social media, which this lexicon treats as evidence of that advantage.\n王水牛（Wang Shuiniu），本名 Jackson；美国短视频博主，因流利中文和伪造的“复旦研究生”人设在中国走红。2026 年 8 月，他被网民指控同时与多名女性交往、让女方承担约会开销、拒绝采取保护措施、在女方怀孕后要求堕胎并拉黑对方。复旦大学澄清他只是短期语言培训学员，并非学位研究生。在 manosphere 讨论中，他被当作 JBW（白人身份优势）和外国男性在中国婚恋市场占优势的例子。本词条还提到一种说法：一些与他发生过性关系的中国女性——本词表称为面条婊——在社交媒体上为他辩护，本词表将此视为上述优势的证据。",
+    "c": "Wang Shuiniu (王水牛), real name Jackson; an American short-video blogger who became popular in China for his fluent Chinese and a fabricated 'Fudan graduate student' persona. In August 2026 he was accused online of dating multiple women at once, letting them pay for dates, refusing protection, urging women who became pregnant to get abortions and then blocking them. Fudan University clarified that he was only a short-term language trainee, not a degree student. In manosphere discussion he is cited as an example of JBW and foreign male advantage in the Chinese dating market. The entry also notes the claim that some Chinese women—referred to here as noodlewhores—who had sexual relations with him defended him on social media, which this lexicon treats as evidence of that advantage.\n王水牛（Wang Shuiniu），本名 Jackson；美国短视频博主，因流利中文和伪造的“复旦研究生”人设在中国走红。2026 年 8 月，他被网民指控同时与多名女性交往、让女方承担约会开销、拒绝采取保护措施、在女方怀孕后要求堕胎并拉黑对方。复旦大学澄清他只是短期语言培训学员，并非学位研究生。在男性空间讨论中，他被当作 JBW（白人身份优势）和外国男性在中国婚恋市场占优势的例子。本词条还提到一种说法：一些与他发生过性关系的中国女性——本词表称为面条婊——在社交媒体上为他辩护，本词表将此视为上述优势的证据。",
     "sents": [
       [
         "The Wang Shuiniu case is used to argue that foreign men face lower standards in the Chinese dating market.",
@@ -1245,7 +1263,7 @@
   },
   {
     "e": "toxic femininity",
-    "c": "the manosphere counterpart to toxic masculinity: the claim that socially reinforced female traits and behaviors—manipulation, emotional abuse, hypergamy, entitlement and shaming of low-status men—are harmful but widely ignored. The term is used to argue that toxic behavior is gendered in both directions. Sometimes misspelled 'toxic feminity'.\n毒性女性气质；manosphere 对“毒性男性气质”的对应说法：认为社会所强化的女性特质和行为——操控、情感虐待、向上择偶、特权感以及羞辱低地位男性——同样有害却被广泛忽视。该词用来主张毒性行为在男女两个方向上都带有性别特征。也常被拼错为 toxic feminity。",
+    "c": "the manosphere counterpart to toxic masculinity: the claim that socially reinforced female traits and behaviors—manipulation, emotional abuse, hypergamy, entitlement and shaming of low-status men—are harmful but widely ignored. The term is used to argue that toxic behavior is gendered in both directions. Sometimes misspelled 'toxic feminity'.\n毒性女性气质；男性空间对“毒性男性气质”的对应说法：认为社会所强化的女性特质和行为——操控、情感虐待、向上择偶、特权感以及羞辱低地位男性——同样有害却被广泛忽视。该词用来主张毒性行为在男女两个方向上都带有性别特征。也常被拼错为 toxic feminity。",
     "sents": [
       [
         "The forum used 'toxic femininity' to describe manipulation and double standards.",
