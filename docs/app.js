@@ -351,6 +351,7 @@ const STRINGS = {
     'exam.resultScore': '通过 {passed} / {total}',
     'exam.resultEstimate': '估计认识 {count} 个单词',
     'exam.resultEstimateHint': '按随机抽测比例估算，本词书共 {count} 个单词',
+    'exam.timeSpent': '用时 {time}',
     'exam.lastResult': '上次测验：通过 {passed} / {total}',
     'exam.estimate': '估计认识 {count} 个单词',
     'exam.entryTitle': '词书测验',
@@ -692,6 +693,7 @@ const STRINGS = {
     'exam.resultScore': 'Passed {passed} / {total}',
     'exam.resultEstimate': 'Estimated vocabulary: {count} words',
     'exam.resultEstimateHint': 'Estimated from the random sample; this book has {count} words.',
+    'exam.timeSpent': 'Time: {time}',
     'exam.lastResult': 'Last exam: {passed} / {total} passed',
     'exam.estimate': 'Estimated vocabulary: {count} words',
     'exam.entryTitle': 'Book exam',
@@ -1570,6 +1572,7 @@ let confirmResolver = null;
 let navigationDepth = 0;
 let toastId = 0;
 let toastTimer = null;
+let examTimer = null;
 let updatePromptWorker = null;
 
 const currentLanguage = () => state.currentBook?.language ?? 'en';
@@ -2527,6 +2530,36 @@ const loadBookDetails = async () => {
 
 /* ---------- 测验 ---------- */
 
+const formatExamTime = (durationMs) => {
+  const totalSeconds = Math.max(0, Math.floor(durationMs / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+};
+
+const updateExamTimer = () => {
+  if (state.exam.phase !== 'running') {
+    stopExamTimer();
+    return;
+  }
+  const element = document.querySelector('[data-role="exam-timer"]');
+  if (!element) return;
+  const startedAt = state.exam.startedAt || Date.now();
+  element.textContent = formatExamTime(Date.now() - startedAt);
+};
+
+const stopExamTimer = () => {
+  if (!examTimer) return;
+  clearInterval(examTimer);
+  examTimer = null;
+};
+
+const startExamTimer = () => {
+  stopExamTimer();
+  updateExamTimer();
+  examTimer = setInterval(updateExamTimer, 1000);
+};
+
 const startExam = (bookId) => {
   if (!state.currentBook || state.currentBook.id !== bookId) return false;
   if (!state.wordOrder.length) return false;
@@ -2543,12 +2576,15 @@ const startExam = (bookId) => {
     revealed: false,
     results: {},
     busy: false,
+    startedAt: Date.now(),
+    durationMs: 0,
   };
   state.entry = null;
   state.entryWord = null;
   state.entryLoading = false;
   state.lastAutoPlayed = null;
   render();
+  startExamTimer();
   $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
   maybeExamAutoPlay();
   return true;
@@ -2588,7 +2624,14 @@ const examAnswer = async (passed) => {
     return;
   }
 
-  state.exam = { ...exam, results, phase: 'finished', busy: true };
+  stopExamTimer();
+  state.exam = {
+    ...exam,
+    results,
+    phase: 'finished',
+    busy: true,
+    durationMs: Date.now() - (exam.startedAt || Date.now()),
+  };
   render();
 
   const failed = exam.words.filter((item) => results[item] === false);
@@ -2637,6 +2680,7 @@ const quitExam = async () => {
     });
     if (!confirmed) return;
   }
+  stopExamTimer();
   state.exam = {
     phase: 'idle',
     bookId: null,
@@ -2645,6 +2689,8 @@ const quitExam = async () => {
     revealed: false,
     results: {},
     busy: false,
+    startedAt: 0,
+    durationMs: 0,
   };
   state.entry = null;
   state.entryWord = null;
@@ -3608,6 +3654,7 @@ const renderExam = () => {
       (count, item) => count + (exam.results[item] ? 1 : 0),
       0,
     );
+    const elapsedMs = exam.startedAt ? Date.now() - exam.startedAt : exam.durationMs || 0;
     return `
       <div class="review-page exam-running">
         ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
@@ -3617,7 +3664,9 @@ const renderExam = () => {
               <span>${esc(
                 t('exam.progress', { current: exam.index + 1, total: exam.words.length }),
               )}</span>
-              <span>${esc(t('exam.knownCount', { count: passedCount }))}</span>
+              <span><span class="exam-timer" data-role="exam-timer">${esc(
+                formatExamTime(elapsedMs),
+              )}</span> · ${esc(t('exam.knownCount', { count: passedCount }))}</span>
             </div>
             <div class="exam-progress__track"><span class="exam-progress__fill" style="width:${
               (exam.index / exam.words.length) * 100
@@ -3718,6 +3767,9 @@ const renderExam = () => {
           )}</p>
           <p class="exam-result__hint">${esc(
             t('exam.resultEstimateHint', { count: formatCount(book.count) }),
+          )}</p>
+          <p class="exam-result__hint">${esc(
+            t('exam.timeSpent', { time: formatExamTime(exam.durationMs || 0) }),
           )}</p>
           <p class="exam-result__text">${esc(
             passed
@@ -4463,6 +4515,7 @@ const render = () => {
   view.innerHTML = renderView();
   renderOverlays();
   focusKanaInput();
+  updateExamTimer();
 };
 
 /* ---------- 导航 ---------- */

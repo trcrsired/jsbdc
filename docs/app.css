@@ -126,3 +126,4 @@
 
 /* ---------- Exam running layout matches review ---------- */
 .exam-running .exam-actions{position:static;margin-top:0}
+.exam-timer{font-variant-numeric:tabular-nums;color:var(--accent-text)}
