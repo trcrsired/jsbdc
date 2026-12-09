@@ -857,7 +857,7 @@ const BOOK_NAMES = {
   65: { zh: '阿拉伯语 CEFR C1', en: 'Arabic CEFR C1' },
   66: { zh: '阿拉伯语 CEFR C2', en: 'Arabic CEFR C2' },
   67: { zh: '阿拉伯语 综合词汇', en: 'Arabic Vocabulary' },
-  71: { zh: 'Incel / Manosphere 词汇', en: 'Incel / Manosphere Vocabulary' },
+  71: { zh: '男性空间', en: 'Manosphere' },
 };
 
 const t = (key, params) => {
@@ -3955,7 +3955,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">39,203</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">39,204</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
