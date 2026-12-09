@@ -37,7 +37,9 @@
 .detail-meaning{align-items:flex-start;gap:12px;display:flex}
 .detail-meaning .detail-chinese{flex:1;min-width:0}
 .detail-meaning .tts-button{margin-top:1px}
-.review-word,.exam-word,.detail-chinese,.detail-soundmark,.pair__english,.pair__chinese,.detail-section__content{-webkit-user-select:text;user-select:text}
+.example-title{color:var(--fg);font-size:14px;font-weight:600;line-height:1.5;margin-bottom:4px}
+.example-title--zh{color:var(--muted);font-weight:500;margin-top:0;margin-bottom:8px}
+.review-word,.exam-word,.detail-chinese,.detail-soundmark,.pair__english,.pair__chinese,.example-title,.detail-section__content{-webkit-user-select:text;user-select:text}
 .review-word,.exam-word{cursor:text}
 
 /* ---------- Desktop / wide-screen layout ---------- */

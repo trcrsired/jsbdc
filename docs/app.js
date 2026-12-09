@@ -2806,12 +2806,23 @@ const renderDetails = (entry, loading, language) => {
     );
   }
   const sentence = entry.sents?.[0];
+  const sentenceTitle = entry.st;
   if (settings.showSentence && sentence) {
     sections.push(
       detailSection(
         t('word.example'),
         `<div class="pair example-sentence">
           <div class="pair__body">
+            ${
+              sentenceTitle?.[0]
+                ? `<p class="example-title" dir="auto">${esc(sentenceTitle[0])}</p>`
+                : ''
+            }
+            ${
+              sentenceTitle?.[1]
+                ? `<p class="example-title example-title--zh">${esc(sentenceTitle[1])}</p>`
+                : ''
+            }
             <p class="pair__english" dir="auto">${esc(sentence[0])}</p>
             ${sentence[1] ? `<p class="pair__chinese">${esc(sentence[1])}</p>` : ''}
           </div>
