@@ -611,11 +611,21 @@
   },
   {
     "e": "TFR",
-    "c": "total fertility rate; the average number of children a woman would have over her lifetime.\n总和生育率；女性一生平均生育子女数。",
+    "c": "total fertility rate; the average number of children a woman would have over her lifetime. The standard replacement level is 2.1, but many population analysts cited in this lexicon argue the real threshold is higher. Even at 2.1, countries such as China and India would need about 2.3 because of sex-selective abortion. The entry also argues that Asian nations overreport population: China never had 1.4 billion people, with a peak of at most 1.27 billion according to Yi Fuxian. India's official 2025 TFR is 1.9, but many analysts think it is only 1.6, which would put India at Japan-level fertility despite being poor.\n总和生育率；女性一生平均生育子女数。标准更替水平为 2.1，但本词表引用的许多人口分析者认为实际更替水平更高。即使按 2.1 计算，中国和印度等国因性别选择堕胎也需要约 2.3。该词条还认为亚洲国家存在人口数高报：中国从未有 14 亿人，按易富贤的说法峰值最多 12.7 亿。印度 2025 年官方 TFR 为 1.9，但许多分析者认为只有 1.6，这意味着印度尽管贫穷，生育率已降到日本水平。",
     "sents": [
       [
-        "TFR is falling in many East Asian countries.",
-        "许多东亚国家的 TFR 正在下降。"
+        "India's official TFR is 1.9, but analysts cited here put it at 1.6.",
+        "印度官方 TFR 为 1.9，但本词条引用的分析者认为只有 1.6。"
+      ]
+    ],
+    "wg": [
+      [
+        "Yi Fuxian",
+        "易富贤，人口学者"
+      ],
+      [
+        "replacement level",
+        "更替水平"
       ]
     ]
   },

@@ -1,4 +1,4 @@
-const VERSION = '2026-12-09-07';
+const VERSION = '2026-12-09-08';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 let isUpdate = false;
 
