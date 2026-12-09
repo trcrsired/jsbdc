@@ -2614,6 +2614,7 @@ const startExam = (bookId) => {
     timeLimitMs: examTimeLimitMs(words.length),
     timeoutHandled: false,
     timedOut: false,
+    dontKnow: false,
   };
   state.entry = null;
   state.entryWord = null;
@@ -2692,6 +2693,7 @@ const examAnswer = async (passed) => {
       results,
       index: exam.index + 1,
       revealed: false,
+      dontKnow: false,
     };
     state.entry = null;
     state.entryWord = null;
@@ -3783,18 +3785,8 @@ const renderExam = () => {
           ${
             kanaExam
               ? ''
-              : exam.revealed
-                ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
-                    exam.busy ? 'disabled' : ''
-                  }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
-                    t('exam.wrong'),
-                  )}</span></button>
-                  <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
-                    exam.busy ? 'disabled' : ''
-                  }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
-                    t('exam.right'),
-                  )}</span></button>`
-                : `<button type="button" class="review-choice" data-action="exam-dont-know" ${
+              : !exam.revealed
+                ? `<button type="button" class="review-choice" data-action="exam-dont-know" ${
                     exam.busy ? 'disabled' : ''
                   }><img src="${asset('assets/nav-no.webp')}" alt="" /><span>${esc(
                     t('exam.dontKnow'),
@@ -3804,6 +3796,23 @@ const renderExam = () => {
                   }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
                     t('exam.know'),
                   )}</span></button>`
+                : exam.dontKnow
+                  ? `<button type="button" class="review-choice review-choice--wide" data-action="exam-next" ${
+                      exam.busy ? 'disabled' : ''
+                    }>
+                      <img src="${asset('assets/nav-next.webp')}" alt="" />
+                      <span>${esc(t('review.next'))}</span>
+                    </button>`
+                  : `<button type="button" class="review-choice" data-action="exam-wrong" ${
+                      exam.busy ? 'disabled' : ''
+                    }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
+                      t('exam.wrong'),
+                    )}</span></button>
+                    <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
+                      exam.busy ? 'disabled' : ''
+                    }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
+                      t('exam.right'),
+                    )}</span></button>`
           }
         </div>
       </div>
@@ -5271,25 +5280,25 @@ const handleAction = (action, element, event) => {
       }
       break;
     case 'exam-know':
-      state.exam = { ...state.exam, revealed: true };
+      state.exam = { ...state.exam, revealed: true, dontKnow: false };
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-      if (settings.autoPlayVoice) {
-        speakWord(state.exam.words[state.exam.index], currentLanguage());
-      }
+      speakWord(state.exam.words[state.exam.index], currentLanguage());
       break;
     case 'exam-dont-know':
-      if (settings.autoPlayVoice) {
-        speakWord(state.exam.words[state.exam.index], currentLanguage());
-      }
+      state.exam = { ...state.exam, revealed: true, dontKnow: true };
+      void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
+      render();
+      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      speakWord(state.exam.words[state.exam.index], currentLanguage());
+      break;
+    case 'exam-next':
+    case 'exam-wrong':
       void examAnswer(false);
       break;
     case 'exam-right':
       void examAnswer(true);
-      break;
-    case 'exam-wrong':
-      void examAnswer(false);
       break;
     case 'exam-retake':
       retakeExam();
