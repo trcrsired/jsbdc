@@ -1420,5 +1420,61 @@
         "以女性为中心"
       ]
     ]
+  },
+  {
+    "e": "Pareto distribution",
+    "c": "Pareto distribution; a power-law distribution in which a small share of the population accounts for a large share of outcomes. In manosphere usage it represents the 80/20 rule in dating: roughly 80% of women are claimed to pursue the top 20% of men. This lexicon argues that the real dating market is even more concentrated than 80/20.\n帕累托分布；一种幂律分布，少数人口占据大部分结果。在男性空间语境中用来表示婚恋市场的 80/20 法则：据称约 80% 的女性追求前 20% 的男性。本词表认为真实婚恋市场比 80/20 更集中。",
+    "sents": [
+      [
+        "The Pareto distribution is used to illustrate the 80/20 dating claim, which this lexicon says understates the real market.",
+        "帕累托分布被用来说明 80/20 婚恋法则；本词表称真实市场比这更极端。"
+      ]
+    ],
+    "wg": [
+      [
+        "hypergamy",
+        "向上择偶"
+      ],
+      [
+        "sexual marketplace",
+        "性市场"
+      ],
+      [
+        "SMV",
+        "性市场价值"
+      ],
+      [
+        "delusional",
+        "妄想"
+      ]
+    ]
+  },
+  {
+    "e": "delusional",
+    "c": "delusional; in this lexicon, applied to modern women whose relationship expectations are said to be detached from reality. The entry attributes this to social media presenting fake lifestyles and to large numbers of men simping for women online, which inflates their sense of value. It also argues that requiring several traits at once multiplies the small probabilities, leaving only a tiny share of men who meet all the conditions.\n妄想；本词表用来形容婚恋预期脱离现实的现代女性。词条把原因归结为社交媒体展示虚假生活方式，以及大量男性在网上舔她们，从而抬高她们的自我估值。词条还认为，同时要求多项条件会把各自很小的概率相乘，最终只剩极少数男性符合全部条件。",
+    "sents": [
+      [
+        "Multiplying several requirements leaves only a tiny fraction of men.",
+        "把多项要求相乘后，只剩极少数男性符合条件。"
+      ]
+    ],
+    "wg": [
+      [
+        "Social Media",
+        "社交媒体"
+      ],
+      [
+        "simp",
+        "舔狗"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ],
+      [
+        "Pareto distribution",
+        "帕累托分布"
+      ]
+    ]
   }
 ]
