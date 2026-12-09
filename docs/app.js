@@ -189,7 +189,7 @@ const STRINGS = {
     'nav.score': '成绩',
     'nav.books': '词库',
     'nav.more': '更多',
-    'menu.title': '更多',
+    'menu.title': '菜单',
     'menu.voice': '发音设置',
     'menu.settings': '设置',
     'menu.profile': '个人资料',
@@ -510,7 +510,7 @@ const STRINGS = {
     'nav.score': 'Scores',
     'nav.books': 'Word books',
     'nav.more': 'More',
-    'menu.title': 'More',
+    'menu.title': 'Menu',
     'menu.voice': 'Pronunciation',
     'menu.settings': 'Settings',
     'menu.profile': 'Profile',
@@ -2607,28 +2607,10 @@ const pageHeader = (title, subtitle = '', back = true, backAction = 'back') => `
       <h1 class="page-header__title">${esc(title)}</h1>
       ${subtitle ? `<p class="page-header__subtitle">${esc(subtitle)}</p>` : ''}
     </div>
+    <button type="button" class="icon-button page-header__menu" data-action="menu" aria-label="${esc(
+      t('common.menu'),
+    )}"><span class="burger-glyph" aria-hidden="true">☰</span></button>
   </header>
-`;
-
-const renderBottomBar = () => `
-  <nav class="bottom-bar" aria-label="${esc(t('common.menu'))}">
-    <button type="button" class="bottom-bar__item" data-action="go" data-view="achievement">
-      <img src="${asset('assets/achievement.webp')}" alt="" class="bottom-bar__icon" />
-      <span>${esc(t('nav.achievement'))}</span>
-    </button>
-    <button type="button" class="bottom-bar__item" data-action="go" data-view="score">
-      <img src="${asset('assets/score.webp')}" alt="" class="bottom-bar__icon" />
-      <span>${esc(t('nav.score'))}</span>
-    </button>
-    <button type="button" class="bottom-bar__item" data-action="go" data-view="select-book">
-      <img src="${asset('assets/selectbook.webp')}" alt="" class="bottom-bar__icon" />
-      <span>${esc(t('nav.books'))}</span>
-    </button>
-    <button type="button" class="bottom-bar__item" data-action="menu">
-      <span class="bottom-bar__dots" aria-hidden="true">⋯</span>
-      <span>${esc(t('nav.more'))}</span>
-    </button>
-  </nav>
 `;
 
 const renderLoading = () => `
@@ -2955,9 +2937,14 @@ const renderReview = () => {
                 : ''
             }
           </div>
-          <span class="review-header__queue">${esc(
-            t('review.queue', { count: state.queue.length }),
-          )}</span>
+          <div class="review-header__tools">
+            <span class="review-header__queue">${esc(
+              t('review.queue', { count: state.queue.length }),
+            )}</span>
+            <button type="button" class="icon-button review-header__menu" data-action="menu" aria-label="${esc(
+              t('common.menu'),
+            )}"><span class="burger-glyph" aria-hidden="true">☰</span></button>
+          </div>
         </div>
         <div class="review-progress">
           <div class="review-progress__stats">
@@ -3975,6 +3962,16 @@ const renderOverlays = () => {
           </div>
           <div class="sheet__body">
             <div class="menu-list">
+              <button type="button" class="menu-item" data-action="go" data-view="achievement"><img class="menu-item__image" src="${asset(
+                'assets/achievement.webp',
+              )}" alt="" /><span>${esc(t('nav.achievement'))}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="score"><img class="menu-item__image" src="${asset(
+                'assets/score.webp',
+              )}" alt="" /><span>${esc(t('nav.score'))}</span></button>
+              <button type="button" class="menu-item" data-action="go" data-view="select-book"><img class="menu-item__image" src="${asset(
+                'assets/selectbook.webp',
+              )}" alt="" /><span>${esc(t('nav.books'))}</span></button>
+              <div class="menu-separator" role="separator"></div>
               <button type="button" class="menu-item" data-action="go" data-view="voice"><span class="menu-item__glyph">♪</span><span>${esc(
                 t('menu.voice'),
               )}</span></button>
@@ -4050,20 +4047,15 @@ const renderToast = () => {
 
 const render = () => {
   const view = $('#view');
-  const bottomBar = $('#bottomBar');
-  if (!view || !bottomBar) return;
+  if (!view) return;
 
   if (state.error) {
     view.innerHTML = renderError();
-    bottomBar.style.display = 'none';
-    bottomBar.innerHTML = '';
     renderOverlays();
     return;
   }
   if (!state.ready) {
     view.innerHTML = renderLoading();
-    bottomBar.style.display = 'none';
-    bottomBar.innerHTML = '';
     renderOverlays();
     return;
   }
@@ -4077,9 +4069,6 @@ const render = () => {
 
   document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
   view.innerHTML = renderView();
-  const showBar = state.view === 'review';
-  bottomBar.style.display = showBar ? 'block' : 'none';
-  bottomBar.innerHTML = showBar ? renderBottomBar() : '';
   renderOverlays();
 };
 

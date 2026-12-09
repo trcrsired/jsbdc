@@ -64,3 +64,15 @@
   .book-card__title{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
   .exam-banner{margin:16px var(--layout-pad) 0}
 }
+
+/* ---------- Top menu button and neutral speaker ---------- */
+.page-header__menu,.review-header__menu{margin-right:-8px;flex:none}
+.burger-glyph{font-size:24px;font-weight:400;line-height:1;display:block}
+.review-header__tools{flex:none;align-items:center;gap:6px;display:flex}
+.review-header__queue{padding-top:0}
+.speaker-button{background:var(--hover);border:1px solid var(--border);box-shadow:none}
+.speaker-button:active{background:var(--hover-strong)}
+.menu-item__image{object-fit:contain;flex:none;width:22px;height:22px;opacity:.92}
+.menu-item__glyph{flex:none}
+.menu-separator{border-top:1px solid var(--divider);margin:6px 8px}
+:root[data-theme=light] .menu-item__image{filter:invert();opacity:.78}
