@@ -2586,7 +2586,6 @@ const startExam = (bookId) => {
   render();
   startExamTimer();
   $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-  maybeExamAutoPlay();
   return true;
 };
 
@@ -2620,7 +2619,6 @@ const examAnswer = async (passed) => {
     state.lastAutoPlayed = null;
     render();
     $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-    maybeExamAutoPlay();
     return;
   }
 
@@ -2721,19 +2719,8 @@ const maybePromptExam = async () => {
 /* ---------- 自动发音 ---------- */
 
 const maybeAutoPlay = () => {
+  if (state.currentBook?.id === 41) return;
   const word = state.currentWord;
-  if (!word || !settings.autoPlayVoice || state.lastAutoPlayed === word) return;
-  state.lastAutoPlayed = word;
-  clearTimeout(state.autoPlayTimer);
-  state.autoPlayTimer = setTimeout(() => {
-    speakWord(word, currentLanguage(), { silent: true });
-  }, 180);
-};
-
-const maybeExamAutoPlay = () => {
-  const exam = state.exam;
-  if (exam.phase !== 'running') return;
-  const word = exam.words[exam.index];
   if (!word || !settings.autoPlayVoice || state.lastAutoPlayed === word) return;
   state.lastAutoPlayed = word;
   clearTimeout(state.autoPlayTimer);
@@ -3119,13 +3106,17 @@ const renderReview = () => {
             <h1 class="review-word ${languageWordClass(language)}" dir="${textDirection(
               language,
             )}">${esc(record.english)}</h1>
-            <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
-              t('review.play'),
-            )}" ${canPronounce(language) ? '' : 'disabled'}>
-              <span class="speaker-button__glyph" aria-hidden="true">${
-                canPronounce(language) ? '🔊' : '🔇'
-              }</span>
-            </button>
+            ${
+              kanaMode
+                ? ''
+                : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+                    t('review.play'),
+                  )}" ${canPronounce(language) ? '' : 'disabled'}>
+                    <span class="speaker-button__glyph" aria-hidden="true">${
+                      canPronounce(language) ? '🔊' : '🔇'
+                    }</span>
+                  </button>`
+            }
           </div>
           ${
             state.reviewMode === 'ask'
@@ -3149,6 +3140,9 @@ const renderReview = () => {
                       enterkeyhint="done"
                       autofocus
                     />
+                    <button type="submit" class="button button--primary kana-submit" ${
+                      state.busy ? 'disabled' : ''
+                    }>${esc(t('kana.check'))}</button>
                   </form>`
                 : `<div class="review-prompt">
                     <p class="review-prompt__title">${esc(t('review.promptTitle'))}</p>
@@ -3158,13 +3152,11 @@ const renderReview = () => {
           }
         </div>
       </div>
-      <div class="review-actions">
+      <div class="review-actions${kanaMode ? ' review-actions--empty' : ''}">
         ${
           state.reviewMode === 'ask'
             ? kanaMode
-              ? `<button type="submit" form="kanaForm" class="review-choice review-choice--wide" ${
-                  state.busy ? 'disabled' : ''
-                }>${esc(t('kana.check'))}</button>`
+              ? ''
               : `<button type="button" class="review-choice" data-action="dont-know" ${
                   state.busy ? 'disabled' : ''
                 }>
@@ -3677,13 +3669,17 @@ const renderExam = () => {
                 <h1 class="review-word exam-word ${languageWordClass(language)}" dir="${textDirection(
                   language,
                 )}">${esc(word)}</h1>
-                <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
-                  t('review.play'),
-                )}" ${canPronounce(language) ? '' : 'disabled'}>
-                  <span class="speaker-button__glyph" aria-hidden="true">${
-                    canPronounce(language) ? '🔊' : '🔇'
-                  }</span>
-                </button>
+                ${
+                  kanaExam
+                    ? ''
+                    : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+                        t('review.play'),
+                      )}" ${canPronounce(language) ? '' : 'disabled'}>
+                        <span class="speaker-button__glyph" aria-hidden="true">${
+                          canPronounce(language) ? '🔊' : '🔇'
+                        }</span>
+                      </button>`
+                }
               </div>
               ${
                 kanaExam
@@ -3706,6 +3702,9 @@ const renderExam = () => {
                         enterkeyhint="done"
                         autofocus
                       />
+                      <button type="submit" class="button button--primary kana-submit" ${
+                        exam.busy ? 'disabled' : ''
+                      }>${esc(t('kana.check'))}</button>
                     </form>`
                   : exam.revealed
                     ? renderDetails(state.entry, state.entryLoading, language)
@@ -3717,12 +3716,10 @@ const renderExam = () => {
             </div>
           </div>
         </div>
-        <div class="review-actions exam-actions">
+        <div class="review-actions exam-actions${kanaExam ? ' review-actions--empty' : ''}">
           ${
             kanaExam
-              ? `<button type="submit" form="examKanaForm" class="review-choice review-choice--wide" ${
-                  exam.busy ? 'disabled' : ''
-                }>${esc(t('kana.check'))}</button>`
+              ? ''
               : exam.revealed
                 ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
                     exam.busy ? 'disabled' : ''
@@ -5063,6 +5060,7 @@ const handleKanaSubmit = async () => {
     input.focus();
     return;
   }
+  if (settings.autoPlayVoice) speakWord(word, 'ja');
   if (kanaAnswerVariants(expected).has(answer)) {
     showToast(t('kana.correct'), 'success');
     await rememberWord();
@@ -5083,6 +5081,7 @@ const handleExamKanaSubmit = async () => {
     input.focus();
     return;
   }
+  if (settings.autoPlayVoice) speakWord(word, 'ja');
   if (kanaAnswerVariants(expected).has(answer)) {
     showToast(t('kana.correct'), 'success');
     await examAnswer(true);
@@ -5182,8 +5181,14 @@ const handleAction = (action, element, event) => {
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      if (settings.autoPlayVoice) {
+        speakWord(state.exam.words[state.exam.index], currentLanguage());
+      }
       break;
     case 'exam-dont-know':
+      if (settings.autoPlayVoice) {
+        speakWord(state.exam.words[state.exam.index], currentLanguage());
+      }
       void examAnswer(false);
       break;
     case 'exam-right':
