@@ -471,11 +471,21 @@
   },
   {
     "e": "warm approach",
-    "c": "approaching someone through a shared social circle, class, workplace or event.\n通过共同的社交圈、课程、工作场合或活动接近某人。",
+    "c": "approaching someone through a shared social circle, class, workplace or event. It is easier when such a circle exists, but it greatly reduces the dating pool compared with cold approach, especially in modern atomized society where shared communities and third places have weakened.\n通过共同的社交圈、课程、工作场合或活动接近某人。有这类圈子时更容易，但与 cold approach 相比会大幅缩小可约会人群；在现代原子化社会中尤其如此，共同社群和第三空间已经衰落。",
     "sents": [
       [
-        "A warm approach is usually easier than a cold approach.",
-        "warm approach 通常比 cold approach 容易。"
+        "Warm approach is easier, but in an atomized society it leaves you with a much smaller dating pool.",
+        "warm approach 更容易，但在原子化社会中，它会让你的可约会人群小得多。"
+      ]
+    ],
+    "wg": [
+      [
+        "cold approach",
+        "陌生搭讪"
+      ],
+      [
+        "atomized society",
+        "原子化社会"
       ]
     ]
   },
