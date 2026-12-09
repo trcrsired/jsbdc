@@ -161,11 +161,21 @@
   },
   {
     "e": "LDAR",
-    "c": "Lay Down And Rot; giving up on dating, self-improvement and social participation.\nLay Down And Rot；放弃约会、自我提升和社会参与。",
+    "c": "Lay Down And Rot; giving up on dating, self-improvement and social participation. In Chinese, best rendered as 躺平摆烂.\nLay Down And Rot；中文对应“躺平摆烂”，指放弃约会、自我提升和社会参与。",
     "sents": [
       [
         "After the rejection he decided to LDAR.",
-        "被拒绝后，他决定 LDAR。"
+        "被拒绝后，他决定躺平摆烂。"
+      ]
+    ],
+    "wg": [
+      [
+        "躺平摆烂",
+        "LDAR 的中文说法"
+      ],
+      [
+        "NEET",
+        "不升学、不就业、不参加培训的人"
       ]
     ]
   },
