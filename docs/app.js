@@ -3655,6 +3655,7 @@ const renderExam = () => {
       0,
     );
     const elapsedMs = exam.startedAt ? Date.now() - exam.startedAt : exam.durationMs || 0;
+    const kanaExam = book.id === 41;
     return `
       <div class="review-page exam-running">
         ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
@@ -3685,39 +3686,64 @@ const renderExam = () => {
                 </button>
               </div>
               ${
-                exam.revealed
-                  ? renderDetails(state.entry, state.entryLoading, language)
-                  : `<div class="review-prompt">
-                      <p class="review-prompt__title">${esc(t('exam.promptTitle'))}</p>
-                      <p class="review-prompt__hint">${esc(t('exam.promptHint'))}</p>
-                    </div>`
+                kanaExam
+                  ? `<div class="review-prompt">
+                      <p class="review-prompt__title">${esc(t('kana.prompt'))}</p>
+                      <p class="review-prompt__hint">${esc(t('kana.hint'))}</p>
+                    </div>
+                    <form class="kana-form" id="examKanaForm" data-role="kana-form" data-mode="exam" autocomplete="off">
+                      <input
+                        type="text"
+                        class="kana-input"
+                        data-role="kana-input"
+                        name="romaji"
+                        placeholder="${esc(t('kana.placeholder'))}"
+                        aria-label="${esc(t('kana.prompt'))}"
+                        autocomplete="off"
+                        autocapitalize="off"
+                        autocorrect="off"
+                        spellcheck="false"
+                        enterkeyhint="done"
+                        autofocus
+                      />
+                    </form>`
+                  : exam.revealed
+                    ? renderDetails(state.entry, state.entryLoading, language)
+                    : `<div class="review-prompt">
+                        <p class="review-prompt__title">${esc(t('exam.promptTitle'))}</p>
+                        <p class="review-prompt__hint">${esc(t('exam.promptHint'))}</p>
+                      </div>`
               }
             </div>
           </div>
         </div>
         <div class="review-actions exam-actions">
           ${
-            exam.revealed
-              ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
+            kanaExam
+              ? `<button type="submit" form="examKanaForm" class="review-choice review-choice--wide" ${
                   exam.busy ? 'disabled' : ''
-                }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
-                  t('exam.wrong'),
-                )}</span></button>
-                <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
-                  exam.busy ? 'disabled' : ''
-                }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
-                  t('exam.right'),
-                )}</span></button>`
-              : `<button type="button" class="review-choice" data-action="exam-dont-know" ${
-                  exam.busy ? 'disabled' : ''
-                }><img src="${asset('assets/nav-no.webp')}" alt="" /><span>${esc(
-                  t('exam.dontKnow'),
-                )}</span></button>
-                <button type="button" class="review-choice review-choice--accent" data-action="exam-know" ${
-                  exam.busy ? 'disabled' : ''
-                }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
-                  t('exam.know'),
-                )}</span></button>`
+                }>${esc(t('kana.check'))}</button>`
+              : exam.revealed
+                ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
+                    exam.busy ? 'disabled' : ''
+                  }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
+                    t('exam.wrong'),
+                  )}</span></button>
+                  <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
+                    exam.busy ? 'disabled' : ''
+                  }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
+                    t('exam.right'),
+                  )}</span></button>`
+                : `<button type="button" class="review-choice" data-action="exam-dont-know" ${
+                    exam.busy ? 'disabled' : ''
+                  }><img src="${asset('assets/nav-no.webp')}" alt="" /><span>${esc(
+                    t('exam.dontKnow'),
+                  )}</span></button>
+                  <button type="button" class="review-choice review-choice--accent" data-action="exam-know" ${
+                    exam.busy ? 'disabled' : ''
+                  }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
+                    t('exam.know'),
+                  )}</span></button>`
           }
         </div>
       </div>
@@ -4473,15 +4499,14 @@ const renderToast = () => {
 };
 
 const focusKanaInput = () => {
-  if (
-    state.view !== 'review' ||
-    state.currentBook?.id !== 41 ||
-    state.reviewMode !== 'ask' ||
-    state.menuOpen ||
-    state.confirm
-  ) {
-    return;
-  }
+  if (state.currentBook?.id !== 41 || state.menuOpen || state.confirm) return;
+  const active =
+    state.view === 'review'
+      ? state.reviewMode === 'ask'
+      : state.view === 'exam'
+        ? state.exam.phase === 'running' && !state.exam.revealed
+        : false;
+  if (!active) return;
   const input = document.querySelector('[data-role="kana-input"]');
   if (input instanceof HTMLInputElement && document.activeElement !== input) {
     input.focus({ preventScroll: true });
@@ -5047,6 +5072,26 @@ const handleKanaSubmit = async () => {
   }
 };
 
+const handleExamKanaSubmit = async () => {
+  if (state.busy || state.exam.phase !== 'running' || state.exam.busy) return;
+  const word = state.exam.words[state.exam.index];
+  const expected = KANA_ROMAJI[word];
+  const input = document.querySelector('[data-role="kana-input"]');
+  if (!expected || !(input instanceof HTMLInputElement)) return;
+  const answer = input.value.trim().toLowerCase().replace(/\s+/g, '');
+  if (!answer) {
+    input.focus();
+    return;
+  }
+  if (kanaAnswerVariants(expected).has(answer)) {
+    showToast(t('kana.correct'), 'success');
+    await examAnswer(true);
+  } else {
+    showToast(t('kana.wrong', { answer: expected }), 'error');
+    await examAnswer(false);
+  }
+};
+
 const handleAction = (action, element, event) => {
   switch (action) {
     case 'back':
@@ -5301,7 +5346,11 @@ document.addEventListener('submit', (event) => {
     return;
   }
   event.preventDefault();
-  void handleKanaSubmit();
+  if (target.dataset.mode === 'exam') {
+    void handleExamKanaSubmit();
+  } else {
+    void handleKanaSubmit();
+  }
 });
 
 document.addEventListener('change', (event) => {
