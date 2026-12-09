@@ -61,7 +61,7 @@
   },
   {
     "e": "Manosphere",
-    "c": "the loose online network of men's communities including incels, MGTOW, PUAs and MRAs.\n男性空间；由 incel、MGTOW、PUA、MRA 等男性网络社群组成的松散网络。",
+    "c": "the loose online network of men's communities including incels, MGTOW, PUAs and MRAs.\n男性空间；由 incel、米格道、PUA、MRA 等男性网络社群组成的松散网络。",
     "sents": [
       [
         "The manosphere has its own vocabulary.",
@@ -75,7 +75,7 @@
       ],
       [
         "MGTOW",
-        "Men Going Their Own Way"
+        "米格道"
       ],
       [
         "PUA",
@@ -89,11 +89,25 @@
   },
   {
     "e": "MGTOW",
-    "c": "Men Going Their Own Way; men who avoid marriage and long-term relationships with women.\nMen Going Their Own Way；主张远离女性、婚姻和长期关系的男性群体。",
+    "c": "Men Going Their Own Way; men who avoid marriage and long-term relationships with women.\n米格道（MGTOW，Men Going Their Own Way）；主张远离女性、婚姻和长期关系的男性群体。",
     "sents": [
       [
         "He identifies as MGTOW and avoids dating.",
-        "他自称 MGTOW，避免约会。"
+        "他自称米格道，避免约会。"
+      ]
+    ],
+    "wg": [
+      [
+        "manosphere",
+        "男性空间"
+      ],
+      [
+        "MRA",
+        "男性权利活动者"
+      ],
+      [
+        "LDAR",
+        "躺平摆烂"
       ]
     ]
   },
