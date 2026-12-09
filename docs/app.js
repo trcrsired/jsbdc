@@ -5222,6 +5222,7 @@ const handleAction = (action, element, event) => {
         state.previewReturnScroll = $('#view')?.scrollTop ?? 0;
         state.previewWord = word;
         go('preview');
+        speakWord(word, currentLanguage());
       }
       break;
     }
