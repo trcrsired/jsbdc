@@ -243,6 +243,9 @@ const STRINGS = {
     'achievement.tab.learned': '学会的单词',
     'achievement.tab.learning': '在学的单词',
     'achievement.total': '共 {count} 个',
+    'achievement.search': '搜索全部单词',
+    'achievement.searchEmpty': '没有匹配的单词',
+    'achievement.clearSearch': '清除搜索',
     'achievement.level': '记忆级别',
     'achievement.empty': '暂无单词',
     'achievement.limit': '显示前 {shown} 个，共 {total} 个',
@@ -568,6 +571,9 @@ const STRINGS = {
     'achievement.tab.learned': 'Learned',
     'achievement.tab.learning': 'Learning',
     'achievement.total': '{count} total',
+    'achievement.search': 'Search all words',
+    'achievement.searchEmpty': 'No matching words',
+    'achievement.clearSearch': 'Clear search',
     'achievement.level': 'Level',
     'achievement.empty': 'No words',
     'achievement.limit': 'Showing first {shown} of {total}',
@@ -1478,6 +1484,7 @@ const state = {
   voices: [],
   installPrompt: null,
   achievementTab: 0,
+  achievementQuery: '',
   previewWord: null,
   importing: false,
   audioPack: {
@@ -3285,11 +3292,37 @@ const renderAchievement = () => {
     { label: t('achievement.tab.all'), words: allWords },
   ];
   const active = tabs[state.achievementTab] ?? tabs[0];
-  const shown = active.words.slice(0, 300);
+  const query = state.achievementQuery.trim().toLowerCase();
+  const searching = query.length > 0;
+  const listWords = searching
+    ? allWords.filter((word) => word.english.toLowerCase().includes(query))
+    : active.words;
+  const shown = listWords.slice(0, 300);
 
   return `
     ${pageHeader(t('achievement.title'), bookName(book))}
     <div class="page">
+      <div class="progress-search">
+        <span class="progress-search__icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          class="progress-search__input"
+          data-role="progress-search"
+          value="${esc(state.achievementQuery)}"
+          placeholder="${esc(t('achievement.search'))}"
+          aria-label="${esc(t('achievement.search'))}"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        />
+        ${
+          state.achievementQuery
+            ? `<button type="button" class="progress-search__clear" data-action="clear-progress-search" aria-label="${esc(
+                t('achievement.clearSearch'),
+              )}">×</button>`
+            : ''
+        }
+      </div>
       <div class="segmented segmented--progress" role="tablist" aria-label="${esc(t('achievement.tabs'))}" style="margin-bottom:16px">
         ${tabs
           .map(
@@ -3304,11 +3337,13 @@ const renderAchievement = () => {
       </div>
       <div class="word-list">
         <div class="word-list__head"><span>${esc(
-          t('achievement.total', { count: formatCount(active.words.length) }),
+          t('achievement.total', { count: formatCount(listWords.length) }),
         )}</span><span>${esc(t('achievement.level'))}</span></div>
         ${
           shown.length === 0
-            ? `<p class="muted-text">${esc(t('achievement.empty'))}</p>`
+            ? `<p class="muted-text">${esc(
+                searching ? t('achievement.searchEmpty') : t('achievement.empty'),
+              )}</p>`
             : `<div class="word-list__rows">
                 ${shown
                   .map(
@@ -3324,11 +3359,11 @@ const renderAchievement = () => {
               </div>`
         }
         ${
-          active.words.length > shown.length
+          listWords.length > shown.length
             ? `<p class="achievement-limit">${esc(
                 t('achievement.limit', {
                   shown: formatCount(shown.length),
-                  total: formatCount(active.words.length),
+                  total: formatCount(listWords.length),
                 }),
               )}</p>`
             : ''
@@ -4779,7 +4814,13 @@ const handleAction = (action, element, event) => {
       break;
     case 'achievement-tab':
       state.achievementTab = Number(element.dataset.tab) || 0;
+      state.achievementQuery = '';
       render();
+      break;
+    case 'clear-progress-search':
+      state.achievementQuery = '';
+      render();
+      document.querySelector('[data-role="progress-search"]')?.focus();
       break;
     case 'toggle': {
       const key = element.dataset.key;
@@ -4895,6 +4936,21 @@ document.addEventListener('change', (event) => {
   if (target instanceof HTMLInputElement && target.dataset.role === 'import-file') {
     const file = target.files?.[0];
     if (file) void handleImportFile(file);
+  }
+});
+
+document.addEventListener('input', (event) => {
+  const target = event.target;
+  if (!(target instanceof HTMLInputElement) || target.dataset.role !== 'progress-search') {
+    return;
+  }
+  state.achievementQuery = target.value;
+  const caret = target.selectionStart ?? target.value.length;
+  render();
+  const next = document.querySelector('[data-role="progress-search"]');
+  if (next instanceof HTMLInputElement) {
+    next.focus();
+    next.setSelectionRange(caret, caret);
   }
 });
 
