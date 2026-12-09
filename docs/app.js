@@ -2671,6 +2671,7 @@ const startExam = (bookId) => {
     timeoutHandled: false,
     timedOut: false,
     dontKnow: false,
+    failedAdded: [],
   };
   state.entry = null;
   state.entryWord = null;
@@ -2692,35 +2693,62 @@ const openExam = (bookId) => {
   return true;
 };
 
-const addExamFailsToFailedBook = async (failedWords) => {
-  if (!settings.addExamFailsToBook || !failedWords.length) return;
-  const book = state.currentBook;
+let failedWordsQueue = Promise.resolve();
+
+const failedEntryFor = async (word, language) => {
+  if (state.bookEntries?.has(word)) return state.bookEntries.get(word);
+  if (state.entryWord === word && state.entry) return state.entry;
+  try {
+    return await getEntry(word, language);
+  } catch {
+    return null;
+  }
+};
+
+const addFailedWordToBook = async (word, context) => {
+  if (!settings.addExamFailsToBook) return;
+  const { bookId, language, entry: snapshot } = context;
+  const entry = snapshot ?? (await failedEntryFor(word, language));
   const stored = readFailedWords();
-  const now = Date.now();
-  await Promise.all(
-    failedWords.map(async (word) => {
-      const language = currentLanguage(word);
-      let entry = state.bookEntries?.get(word) ?? null;
-      if (!entry) {
-        try {
-          entry = await getEntry(word, language);
-        } catch {
-          entry = null;
-        }
-      }
-      const existing = stored[word];
-      stored[word] = {
-        word,
-        bookId: book?.id ?? null,
-        language,
-        entry,
-        failedAt: now,
-        count: (existing?.count || 0) + 1,
-      };
-    }),
-  );
+  const existing = stored[word];
+  stored[word] = {
+    word,
+    bookId,
+    language,
+    entry,
+    failedAt: Date.now(),
+    count: (existing?.count || 0) + 1,
+  };
   writeFailedWords(stored);
   state.details = null;
+};
+
+const persistFailedWord = (word, context) => {
+  failedWordsQueue = failedWordsQueue
+    .catch(() => {})
+    .then(() => addFailedWordToBook(word, context))
+    .catch((error) => {
+      showToast(
+        error instanceof Error ? error.message : t('loading.saveFailed'),
+        'error',
+      );
+    });
+  return failedWordsQueue;
+};
+
+const markExamWordFailed = (word) => {
+  const exam = state.exam;
+  if (!word || exam.phase !== 'running') return;
+  if (!Array.isArray(exam.failedAdded)) exam.failedAdded = [];
+  if (exam.failedAdded.includes(word)) return;
+  exam.failedAdded.push(word);
+  void persistFailedWord(word, {
+    bookId: state.currentBook?.id ?? null,
+    language: currentLanguage(word),
+    entry:
+      state.bookEntries?.get(word) ??
+      (state.entryWord === word ? state.entry : null),
+  });
 };
 
 const finishExam = async (results, timedOut = false) => {
@@ -2744,12 +2772,7 @@ const finishExam = async (results, timedOut = false) => {
   };
   render();
 
-  const failed = exam.words.filter((item) => results[item] === false);
-  try {
-    await addExamFailsToFailedBook(failed);
-  } catch (error) {
-    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
-  }
+  await failedWordsQueue;
 
   const passedCount = exam.words.filter((item) => results[item] === true).length;
   const record = {
@@ -5391,6 +5414,7 @@ const handleAction = (action, element, event) => {
     case 'exam-dont-know':
       state.exam = { ...state.exam, revealed: true, dontKnow: true };
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
+      markExamWordFailed(state.exam.words[state.exam.index]);
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
       if (settings.autoPlayVoice) {
@@ -5398,7 +5422,11 @@ const handleAction = (action, element, event) => {
       }
       break;
     case 'exam-next':
+      markExamWordFailed(state.exam.words[state.exam.index]);
+      void examAnswer(false);
+      break;
     case 'exam-wrong':
+      markExamWordFailed(state.exam.words[state.exam.index]);
       void examAnswer(false);
       break;
     case 'exam-right':
