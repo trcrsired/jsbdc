@@ -108,6 +108,9 @@
 .scroll-jump{position:fixed;right:max(16px, var(--layout-pad, 16px));bottom:calc(20px + var(--safe-bottom));z-index:30;display:flex;flex-direction:column;gap:8px}
 .scroll-jump__button{width:44px;height:44px;border:1px solid var(--border);background:var(--bar-bg);color:var(--fg-soft);border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px #0000002e;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .scroll-jump__button:active{background:var(--hover-strong)}
+.kana-form{margin-top:16px}
+.kana-input{width:100%;min-height:56px;border:1px solid var(--accent-border);background:var(--card);color:var(--fg);border-radius:16px;text-align:center;font-size:22px;letter-spacing:.08em;padding:0 14px;outline:none;appearance:none}
+.kana-input:focus{box-shadow:0 0 0 3px var(--accent-soft)}
 .preview-actions{grid-template-columns:1fr}
 @media (min-width:900px){
   .preview-actions{grid-template-columns:minmax(0,320px);justify-content:flex-end}

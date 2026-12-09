@@ -31,6 +31,34 @@ const INCREASE_QUEUE_WORD_COUNT = 7;
 const EXAM_WORD_COUNT = 50;
 const EXAM_FAILED_LEVEL = ACHIEVEMENT_LEVEL - 1;
 const DICT_GROUP_COUNT = 10;
+const KANA_ROMAJI = {"あ":"a","ア":"a","い":"i","イ":"i","う":"u","ウ":"u","え":"e","エ":"e","お":"o","オ":"o","か":"ka","カ":"ka","き":"ki","キ":"ki","く":"ku","ク":"ku","け":"ke","ケ":"ke","こ":"ko","コ":"ko","さ":"sa","サ":"sa","し":"shi","シ":"shi","す":"su","ス":"su","せ":"se","セ":"se","そ":"so","ソ":"so","た":"ta","タ":"ta","ち":"chi","チ":"chi","つ":"tsu","ツ":"tsu","て":"te","テ":"te","と":"to","ト":"to","な":"na","ナ":"na","に":"ni","ニ":"ni","ぬ":"nu","ヌ":"nu","ね":"ne","ネ":"ne","の":"no","ノ":"no","は":"ha","ハ":"ha","ひ":"hi","ヒ":"hi","ふ":"fu","フ":"fu","へ":"he","ヘ":"he","ほ":"ho","ホ":"ho","ま":"ma","マ":"ma","み":"mi","ミ":"mi","む":"mu","ム":"mu","め":"me","メ":"me","も":"mo","モ":"mo","や":"ya","ヤ":"ya","ゆ":"yu","ユ":"yu","よ":"yo","ヨ":"yo","ら":"ra","ラ":"ra","り":"ri","リ":"ri","る":"ru","ル":"ru","れ":"re","レ":"re","ろ":"ro","ロ":"ro","わ":"wa","ワ":"wa","を":"wo","ヲ":"wo","ん":"n","ン":"n","が":"ga","ガ":"ga","ぎ":"gi","ギ":"gi","ぐ":"gu","グ":"gu","げ":"ge","ゲ":"ge","ご":"go","ゴ":"go","ざ":"za","ザ":"za","じ":"ji","ジ":"ji","ず":"zu","ズ":"zu","ぜ":"ze","ゼ":"ze","ぞ":"zo","ゾ":"zo","だ":"da","ダ":"da","ぢ":"ji","ヂ":"ji","づ":"zu","ヅ":"zu","で":"de","デ":"de","ど":"do","ド":"do","ば":"ba","バ":"ba","び":"bi","ビ":"bi","ぶ":"bu","ブ":"bu","べ":"be","ベ":"be","ぼ":"bo","ボ":"bo","ぱ":"pa","パ":"pa","ぴ":"pi","ピ":"pi","ぷ":"pu","プ":"pu","ぺ":"pe","ペ":"pe","ぽ":"po","ポ":"po","きゃ":"kya","キャ":"kya","きゅ":"kyu","キュ":"kyu","きょ":"kyo","キョ":"kyo","しゃ":"sha","シャ":"sha","しゅ":"shu","シュ":"shu","しょ":"sho","ショ":"sho","ちゃ":"cha","チャ":"cha","ちゅ":"chu","チュ":"chu","ちょ":"cho","チョ":"cho","にゃ":"nya","ニャ":"nya","にゅ":"nyu","ニュ":"nyu","にょ":"nyo","ニョ":"nyo","ひゃ":"hya","ヒャ":"hya","ひゅ":"hyu","ヒュ":"hyu","ひょ":"hyo","ヒョ":"hyo","みゃ":"mya","ミャ":"mya","みゅ":"myu","ミュ":"myu","みょ":"myo","ミョ":"myo","りゃ":"rya","リャ":"rya","りゅ":"ryu","リュ":"ryu","りょ":"ryo","リョ":"ryo","ぎゃ":"gya","ギャ":"gya","ぎゅ":"gyu","ギュ":"gyu","ぎょ":"gyo","ギョ":"gyo","じゃ":"ja","ジャ":"ja","じゅ":"ju","ジュ":"ju","じょ":"jo","ジョ":"jo","びゃ":"bya","ビャ":"bya","びゅ":"byu","ビュ":"byu","びょ":"byo","ビョ":"byo","ぴゃ":"pya","ピャ":"pya","ぴゅ":"pyu","ピュ":"pyu","ぴょ":"pyo","ピョ":"pyo"};
+
+const kanaAnswerVariants = (romaji) => {
+  const variants = new Set([romaji]);
+  if (romaji === 'wo') variants.add('o');
+  if (romaji === 'shi') variants.add('si');
+  if (romaji === 'chi') variants.add('ti');
+  if (romaji === 'tsu') variants.add('tu');
+  if (romaji === 'fu') variants.add('hu');
+  if (romaji === 'ji') {
+    variants.add('zi');
+    variants.add('di');
+  }
+  if (romaji === 'zu') variants.add('du');
+  if (romaji === 'ja') {
+    variants.add('jya');
+    variants.add('zya');
+  }
+  if (romaji === 'ju') {
+    variants.add('jyu');
+    variants.add('zyu');
+  }
+  if (romaji === 'jo') {
+    variants.add('jyo');
+    variants.add('zyo');
+  }
+  return variants;
+};
 
 const VIEWS = new Set([
   'review',
@@ -267,6 +295,12 @@ const STRINGS = {
     'review.play': '播放发音',
     'review.promptTitle': '这个单词认识吗？',
     'review.promptHint': '先回忆意思，再选择“认识”或“不认识”。',
+    'kana.prompt': '输入罗马字',
+    'kana.hint': '按回车检查。',
+    'kana.placeholder': 'romaji',
+    'kana.check': '检查',
+    'kana.correct': '正确！',
+    'kana.wrong': '错误！罗马字：{answer}',
     'review.dontKnow': '不认识',
     'review.know': '认识',
     'review.next': '下一个',
@@ -596,6 +630,12 @@ const STRINGS = {
     'review.play': 'Play pronunciation',
     'review.promptTitle': 'Do you know this word?',
     'review.promptHint': 'Recall the meaning first, then choose “Know” or “Don’t know”.',
+    'kana.prompt': 'Type the romaji',
+    'kana.hint': 'Press Enter to check.',
+    'kana.placeholder': 'romaji',
+    'kana.check': 'Check',
+    'kana.correct': 'Right!',
+    'kana.wrong': 'Wrong! Romaji: {answer}',
     'review.dontKnow': 'Don’t know',
     'review.know': 'Know',
     'review.next': 'Next',
@@ -2929,6 +2969,7 @@ const renderReview = () => {
   const progress = currentBookProgress();
   const progressPercent =
     progress.total > 0 ? Math.min(100, (progress.done / progress.total) * 100) : 0;
+  const kanaMode = book.id === 41 && state.reviewMode === 'ask';
 
   let body = '';
   if (record) {
@@ -2949,10 +2990,31 @@ const renderReview = () => {
           </div>
           ${
             state.reviewMode === 'ask'
-              ? `<div class="review-prompt">
-                  <p class="review-prompt__title">${esc(t('review.promptTitle'))}</p>
-                  <p class="review-prompt__hint">${esc(t('review.promptHint'))}</p>
-                </div>`
+              ? kanaMode
+                ? `<div class="review-prompt">
+                    <p class="review-prompt__title">${esc(t('kana.prompt'))}</p>
+                    <p class="review-prompt__hint">${esc(t('kana.hint'))}</p>
+                  </div>
+                  <form class="kana-form" id="kanaForm" data-role="kana-form" autocomplete="off">
+                    <input
+                      type="text"
+                      class="kana-input"
+                      data-role="kana-input"
+                      name="romaji"
+                      placeholder="${esc(t('kana.placeholder'))}"
+                      aria-label="${esc(t('kana.prompt'))}"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      autocorrect="off"
+                      spellcheck="false"
+                      enterkeyhint="done"
+                      autofocus
+                    />
+                  </form>`
+                : `<div class="review-prompt">
+                    <p class="review-prompt__title">${esc(t('review.promptTitle'))}</p>
+                    <p class="review-prompt__hint">${esc(t('review.promptHint'))}</p>
+                  </div>`
               : renderDetails(state.entry, state.entryLoading, language)
           }
         </div>
@@ -2960,9 +3022,13 @@ const renderReview = () => {
       <div class="review-actions">
         ${
           state.reviewMode === 'ask'
-            ? `<button type="button" class="review-choice" data-action="dont-know" ${
-                state.busy ? 'disabled' : ''
-              }>
+            ? kanaMode
+              ? `<button type="submit" form="kanaForm" class="review-choice review-choice--wide" ${
+                  state.busy ? 'disabled' : ''
+                }>${esc(t('kana.check'))}</button>`
+              : `<button type="button" class="review-choice" data-action="dont-know" ${
+                  state.busy ? 'disabled' : ''
+                }>
                 <img src="${asset('assets/nav-no.webp')}" alt="" />
                 <span>${esc(t('review.dontKnow'))}</span>
               </button>
@@ -4234,6 +4300,23 @@ const renderToast = () => {
   root.innerHTML = `<div class="toast${tone}" role="status">${esc(state.toast.message)}</div>`;
 };
 
+const focusKanaInput = () => {
+  if (
+    state.view !== 'review' ||
+    state.currentBook?.id !== 41 ||
+    state.reviewMode !== 'ask' ||
+    state.menuOpen ||
+    state.confirm
+  ) {
+    return;
+  }
+  const input = document.querySelector('[data-role="kana-input"]');
+  if (input instanceof HTMLInputElement && document.activeElement !== input) {
+    input.focus({ preventScroll: true });
+    input.select();
+  }
+};
+
 const render = () => {
   const view = $('#view');
   if (!view) return;
@@ -4259,6 +4342,7 @@ const render = () => {
   document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
   view.innerHTML = renderView();
   renderOverlays();
+  focusKanaInput();
 };
 
 /* ---------- 导航 ---------- */
@@ -4768,6 +4852,26 @@ const handleMarkKnown = async () => {
   showToast(t('review.addKnownSuccess'), 'success');
 };
 
+const handleKanaSubmit = async () => {
+  if (state.busy) return;
+  const word = state.currentWord;
+  const expected = KANA_ROMAJI[word];
+  const input = document.querySelector('[data-role="kana-input"]');
+  if (!expected || !(input instanceof HTMLInputElement)) return;
+  const answer = input.value.trim().toLowerCase().replace(/\s+/g, '');
+  if (!answer) {
+    input.focus();
+    return;
+  }
+  if (kanaAnswerVariants(expected).has(answer)) {
+    showToast(t('kana.correct'), 'success');
+    await rememberWord();
+  } else {
+    showToast(t('kana.wrong', { answer: expected }), 'error');
+    await forgetWord();
+  }
+};
+
 const handleAction = (action, element, event) => {
   switch (action) {
     case 'back':
@@ -5008,6 +5112,18 @@ document.addEventListener('click', (event) => {
   if (!element) return;
   if (element.disabled) return;
   handleAction(element.dataset.action, element, event);
+});
+
+document.addEventListener('submit', (event) => {
+  const target = event.target;
+  if (
+    !(target instanceof HTMLFormElement) ||
+    target.dataset.role !== 'kana-form'
+  ) {
+    return;
+  }
+  event.preventDefault();
+  void handleKanaSubmit();
 });
 
 document.addEventListener('change', (event) => {
