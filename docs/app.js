@@ -2071,6 +2071,7 @@ const ensureQueue = async () => {
   state.queue = queue;
   persistQueue(state.currentBook.id, queue);
   resetReviewState();
+  void preloadGroups(state.queue, currentLanguage());
 };
 
 const resetQueue = async () => {
@@ -2308,7 +2309,6 @@ const loadBook = async (bookId, options = {}) => {
     state.busy = false;
     state.ready = true;
     await ensureQueue();
-    void preloadGroups(relation, book.language ?? 'en');
     render();
     maybeAutoPlay();
     setTimeout(maybePromptExam, 120);
@@ -2345,7 +2345,13 @@ const loadBookDetails = async () => {
     const allRecords = await storeGetAll('userWords');
     const recordMap = new Map(allRecords.map((record) => [record.english, record]));
     const relations = await Promise.all(
-      state.books.map((book) => loadRelation(book.id)),
+      state.books.map(async (book) => {
+        try {
+          return await loadRelation(book.id);
+        } catch {
+          return [];
+        }
+      }),
     );
     const currentId = Number(settings.userBookId) || 0;
     state.details = state.books.map((book, index) => {
