@@ -3279,10 +3279,10 @@ const renderAchievement = () => {
     )
     .sort((left, right) => right.rememberLevel - left.rememberLevel);
   const tabs = [
-    { label: t('achievement.tab.all'), words: allWords },
     { label: t('achievement.tab.review'), words: reviewWords },
     { label: t('achievement.tab.learned'), words: learnedWords },
     { label: t('achievement.tab.learning'), words: learningWords },
+    { label: t('achievement.tab.all'), words: allWords },
   ];
   const active = tabs[state.achievementTab] ?? tabs[0];
   const shown = active.words.slice(0, 300);
