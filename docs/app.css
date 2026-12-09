@@ -86,3 +86,10 @@
   .review-progress .pill{padding:0 6px}
   .review-progress .review-header__level{font-size:10px}
 }
+
+.word-list__row--button{width:100%;text-align:left}
+.word-list__row--button:active{background:var(--hover)}
+.preview-actions{grid-template-columns:1fr}
+@media (min-width:900px){
+  .preview-actions{grid-template-columns:minmax(0,320px);justify-content:flex-end}
+}

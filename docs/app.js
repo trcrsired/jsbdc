@@ -42,6 +42,7 @@ const VIEWS = new Set([
   'option',
   'profile',
   'about',
+  'preview',
 ]);
 
 const thisScript = document.currentScript;
@@ -264,6 +265,8 @@ const STRINGS = {
     'review.next': '下一个',
     'review.wrong': '错误',
     'review.right': '正确',
+    'preview.title': '单词预览',
+    'preview.return': '返回',
     'exam.title': '词书测验',
     'exam.subtitle': '随机抽测 50 个单词',
     'exam.menu': '词书测验',
@@ -584,6 +587,8 @@ const STRINGS = {
     'review.next': 'Next',
     'review.wrong': 'Wrong',
     'review.right': 'Right',
+    'preview.title': 'Word preview',
+    'preview.return': 'Return',
     'exam.title': 'Book exam',
     'exam.subtitle': '50 random words',
     'exam.menu': 'Book exam',
@@ -1460,6 +1465,7 @@ const state = {
   voices: [],
   installPrompt: null,
   achievementTab: 0,
+  previewWord: null,
   importing: false,
   audioPack: {
     supported: Boolean(navigator.storage?.getDirectory),
@@ -3051,6 +3057,58 @@ const renderSelectBook = () => {
   `;
 };
 
+/* ---------- 视图：单词预览 ---------- */
+
+const renderWordPreview = () => {
+  const book = state.currentBook;
+  const word = state.previewWord;
+  const record = word ? state.words[word] : null;
+  if (!book || !record) return renderAchievement();
+  const language = book.language ?? 'en';
+  return `
+    <div class="review-page">
+      <header class="review-header">
+        <div class="review-header__main">
+          <div class="review-header__tools">
+            <button type="button" class="icon-button page-header__back" data-action="back" aria-label="${esc(
+              t('common.back'),
+            )}"><span class="back-glyph">‹</span></button>
+            <p class="review-header__book">${esc(bookName(book))}</p>
+          </div>
+          <div class="review-header__tools">
+            <span class="review-header__queue">${esc(t('preview.title'))}</span>
+            <button type="button" class="icon-button review-header__menu" data-action="menu" aria-label="${esc(
+              t('common.menu'),
+            )}"><span class="burger-glyph" aria-hidden="true">☰</span></button>
+          </div>
+        </div>
+      </header>
+      <div class="review-scroll">
+        <div class="review-scroll__inner">
+          <div class="word-row">
+            <h1 class="review-word ${languageWordClass(language)}" dir="${textDirection(
+              language,
+            )}">${esc(record.english)}</h1>
+            <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+              t('review.play'),
+            )}" ${canPronounce(language) ? '' : 'disabled'}>
+              <span class="speaker-button__glyph" aria-hidden="true">${
+                canPronounce(language) ? '🔊' : '🔇'
+              }</span>
+            </button>
+          </div>
+          ${renderDetails(state.entry, state.entryLoading, language)}
+        </div>
+      </div>
+      <div class="review-actions preview-actions">
+        <button type="button" class="button button--ghost button--block" data-action="back">${esc(
+          t('preview.return'),
+        )}</button>
+      </div>
+    </div>
+  `;
+};
+
 /* ---------- 视图：成绩 ---------- */
 
 const renderScore = () => {
@@ -3199,10 +3257,12 @@ const renderAchievement = () => {
                 ${shown
                   .map(
                     (word) => `
-                  <div class="word-list__row">
+                  <button type="button" class="word-list__row word-list__row--button" data-action="preview-word" data-word="${esc(
+                    word.english,
+                  )}">
                     <span class="word-list__english">${esc(word.english)}</span>
                     <span class="word-list__level">${word.rememberLevel}</span>
-                  </div>`,
+                  </button>`,
                   )
                   .join('')}
               </div>`
@@ -3936,6 +3996,8 @@ const renderView = () => {
       return renderProfile();
     case 'about':
       return renderAbout();
+    case 'preview':
+      return renderWordPreview();
     default:
       return renderSelectBook();
   }
@@ -4081,6 +4143,8 @@ const afterViewEnter = (view) => {
     void refreshAudioPackInfo();
   } else if (view === 'score') {
     void refreshScores().then(render);
+  } else if (view === 'preview') {
+    void ensureEntry(state.previewWord, currentLanguage());
   } else if (view === 'exam' && state.exam.phase === 'idle' && state.currentBook) {
     // 显示测验介绍
   }
@@ -4089,7 +4153,10 @@ const afterViewEnter = (view) => {
 const go = (view) => {
   let target = view;
   if (!VIEWS.has(target)) target = 'select-book';
-  if (!state.currentBook && ['review', 'score', 'achievement', 'exam'].includes(target)) {
+  if (
+    !state.currentBook &&
+    ['review', 'score', 'achievement', 'exam', 'preview'].includes(target)
+  ) {
     target = 'select-book';
   }
   state.view = target;
@@ -4588,6 +4655,14 @@ const handleAction = (action, element, event) => {
     case 'select-book':
       void chooseBook(Number(element.dataset.id));
       break;
+    case 'preview-word': {
+      const word = element.dataset.word;
+      if (word && state.words[word]) {
+        state.previewWord = word;
+        go('preview');
+      }
+      break;
+    }
     case 'know':
       state.reviewMode = 'judge';
       void ensureEntry(state.currentWord, currentLanguage());
@@ -4609,7 +4684,10 @@ const handleAction = (action, element, event) => {
       void handleMarkKnown();
       break;
     case 'play-word':
-      speakWord(state.currentWord, currentLanguage());
+      speakWord(
+        state.view === 'preview' ? state.previewWord : state.currentWord,
+        currentLanguage(),
+      );
       break;
     case 'speak':
       speakText(element.dataset.text, element.dataset.lang || 'en');
