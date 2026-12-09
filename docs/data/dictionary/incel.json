@@ -1508,5 +1508,253 @@
         "妄想"
       ]
     ]
+  },
+  {
+    "e": "leftover women",
+    "c": "leftover women (剩女); a term for unmarried women past the age the marriage market considers prime, especially in China. In this lexicon, the main cause is said to be delusional dating standards: they spend their fertile years chasing top men, but top men have too many choices and do not commit to all of them.\n剩女；指超过婚恋市场所谓黄金年龄的未婚女性，尤其在中国。本词表认为主要原因是择偶标准脱离现实：她们在生育黄金期追求顶层男性，但顶层男性选择太多，不会与她们全部建立关系。",
+    "sents": [
+      [
+        "The term leftover women is used to describe unmarried women past the prime marriage age.",
+        "剩女一词用来形容超过所谓最佳婚龄的未婚女性。"
+      ]
+    ],
+    "wg": [
+      [
+        "delusional",
+        "妄想"
+      ],
+      [
+        "hit the wall",
+        "撞墙"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ],
+      [
+        "matchmaking market",
+        "相亲市场"
+      ]
+    ]
+  },
+  {
+    "e": "hit the wall",
+    "c": "hit the wall; to reach the age at which a woman's sexual-market value is said to drop sharply, as youth and fertility decline and top men stop choosing her. In this lexicon, it is the point where the strategy of chasing top men stops working.\n撞墙；指女性到达所谓性市场价值急剧下降的年龄：青春和生育力衰退，顶层男性不再选择她。本词表认为这是“只追顶层男性”的策略开始失效的节点。",
+    "sents": [
+      [
+        "She hit the wall after spending her fertile years chasing top men.",
+        "她把生育黄金期用来追求顶层男性，最后撞墙。"
+      ]
+    ],
+    "wg": [
+      [
+        "leftover women",
+        "剩女"
+      ],
+      [
+        "delusional",
+        "妄想"
+      ],
+      [
+        "SMV",
+        "性市场价值"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ]
+    ]
+  },
+  {
+    "e": "hookup culture",
+    "c": "hookup culture; a social and sexual culture based on casual sex without committed relationships. In manosphere usage it is said to benefit top men, who get easy sexual access, while average men are excluded; women are described as spending their fertile years on top men before looking for commitment later.\n约炮文化；以不带承诺的随意性关系为核心的社会与性文化。在男性空间语境中，它被认为有利于顶层男性，使他们容易获得性机会，而普通男性被排除在外；本词表称女性把生育黄金期花在顶层男性身上，之后再寻找承诺。",
+    "sents": [
+      [
+        "Hookup culture gives top men easy access while average men are left out.",
+        "约炮文化让顶层男性容易获得性机会，而普通男性被排除在外。"
+      ]
+    ],
+    "wg": [
+      [
+        "sexual marketplace",
+        "性市场"
+      ],
+      [
+        "chad",
+        "顶层男性原型"
+      ],
+      [
+        "situationship",
+        "无名分关系"
+      ],
+      [
+        "simp",
+        "舔狗"
+      ]
+    ]
+  },
+  {
+    "e": "relationship",
+    "c": "relationship; a committed romantic and sexual partnership. In this lexicon, relationships are treated as an exchange in which men provide commitment, resources and status, while women provide sex and fertility. The entry claims that top men gatekeep relationships while women gatekeep sex.\n恋爱关系/婚姻关系；有承诺的浪漫与性伴侣关系。本词表把关系视为一种交换：男性提供承诺、资源和地位，女性提供性与生育。该词条称顶层男性把守关系，女性把守性。",
+    "sents": [
+      [
+        "In this lexicon, relationships are an exchange of commitment for sex and fertility.",
+        "在本词表中，关系是承诺与性、生育之间的交换。"
+      ]
+    ],
+    "wg": [
+      [
+        "sexual gatekeepers",
+        "性守门人"
+      ],
+      [
+        "betabuxx",
+        "以资源换取关系的 beta 男性"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ]
+    ]
+  },
+  {
+    "e": "situationship",
+    "c": "situationship; a romantic or sexual arrangement with no defined commitment or label. In manosphere usage it is often cited as what women accept from top men—sex and attention without commitment—while demanding full commitment from average men.\n无名分关系；没有明确承诺或标签的浪漫或性关系。在男性空间语境中，常被用来说明女性愿意接受顶层男性“有性有陪伴但不承诺”的安排，却要求普通男性给出完整承诺。",
+    "sents": [
+      [
+        "A situationship gives one partner the benefits of a relationship without the commitment.",
+        "无名分关系让一方享受关系的好处，却不承担承诺。"
+      ]
+    ],
+    "wg": [
+      [
+        "hookup culture",
+        "约炮文化"
+      ],
+      [
+        "relationship",
+        "关系"
+      ],
+      [
+        "sexual gatekeepers",
+        "性守门人"
+      ],
+      [
+        "chad",
+        "顶层男性原型"
+      ]
+    ]
+  },
+  {
+    "e": "sexual gatekeepers",
+    "c": "sexual gatekeepers; the claim that women control access to sex while top men control access to relationships. In this lexicon, women are the gatekeepers of sex and top men are the gatekeepers of relationships, which explains why average men can be shut out of both.\n性守门人；认为女性控制性的准入，而顶层男性控制关系的准入。本词表称女性是性的守门人，顶层男性是关系的守门人，因此普通男性可能同时被两者排除。",
+    "sents": [
+      [
+        "Women gatekeep sex; top men gatekeep relationships.",
+        "女性把守性，顶层男性把守关系。"
+      ]
+    ],
+    "wg": [
+      [
+        "relationship",
+        "关系"
+      ],
+      [
+        "sexual selection",
+        "性选择"
+      ],
+      [
+        "male compete",
+        "男性竞争"
+      ],
+      [
+        "female choose",
+        "女性选择"
+      ]
+    ]
+  },
+  {
+    "e": "sexual selection",
+    "c": "sexual selection; the evolutionary process by which individuals compete for mates and the other sex chooses among them. In this lexicon it is applied to human dating: men compete through looks, status and resources, and women choose the winners, producing the 80/20 pattern.\n性选择；个体为配偶竞争、由另一方选择的演化过程。本词表将其用于人类婚恋：男性通过外貌、地位和资源竞争，女性选择胜者，从而形成 80/20 模式。",
+    "sents": [
+      [
+        "Sexual selection is used to explain the 80/20 dating pattern.",
+        "性选择被用来解释 80/20 婚恋模式。"
+      ]
+    ],
+    "wg": [
+      [
+        "male compete",
+        "男性竞争"
+      ],
+      [
+        "female choose",
+        "女性选择"
+      ],
+      [
+        "Pareto distribution",
+        "帕累托分布"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ]
+    ]
+  },
+  {
+    "e": "male compete",
+    "c": "male compete; the claim that men compete with one another for status, looks, resources and access to women. In this lexicon, competition is treated as hierarchical: top men win most of the attention while average men are left out.\n男性竞争；认为男性彼此竞争地位、外貌、资源和接触女性的机会。本词表把这种竞争视为等级化的：顶层男性赢得大部分关注，普通男性被排除在外。",
+    "sents": [
+      [
+        "Men compete; women choose the winners.",
+        "男性竞争，女性选择胜者。"
+      ]
+    ],
+    "wg": [
+      [
+        "female choose",
+        "女性选择"
+      ],
+      [
+        "sexual selection",
+        "性选择"
+      ],
+      [
+        "SMV",
+        "性市场价值"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ]
+    ]
+  },
+  {
+    "e": "female choose",
+    "c": "female choose; the claim that women are the selecting sex and choose among competing men. In this lexicon, women are said to select top men during their fertile years, which concentrates attention on a small male elite.\n女性选择；认为女性是选择的一方，在竞争的男性中挑选。本词表称女性在生育黄金期选择顶层男性，使注意力集中在少数男性精英身上。",
+    "sents": [
+      [
+        "Women choose among competing men, especially in their fertile years.",
+        "女性在竞争的男性中挑选，尤其在生育黄金期。"
+      ]
+    ],
+    "wg": [
+      [
+        "male compete",
+        "男性竞争"
+      ],
+      [
+        "sexual selection",
+        "性选择"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ],
+      [
+        "leftover women",
+        "剩女"
+      ]
+    ]
   }
 ]
