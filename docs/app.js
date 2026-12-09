@@ -923,7 +923,7 @@ const BOOK_NAMES = {
   31: { zh: '多邻国 CEFR A1–C2', en: 'Duolingo CEFR A1–C2' },
   57: { zh: '英语专业八级', en: 'TEM-8' },
   58: { zh: 'SAT', en: 'SAT' },
-  59: { zh: '托业', en: 'TOEIC' },
+  59: { zh: 'TOEIC', en: 'TOEIC' },
   11: { zh: '新概念英语1', en: 'New Concept English 1' },
   12: { zh: '新概念英语2', en: 'New Concept English 2' },
   13: { zh: '新概念英语3', en: 'New Concept English 3' },
