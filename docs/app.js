@@ -2537,7 +2537,6 @@ const startExam = (bookId) => {
   state.entryWord = null;
   state.entryLoading = false;
   state.lastAutoPlayed = null;
-  void ensureEntry(words[0], currentLanguage());
   render();
   $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
   maybeExamAutoPlay();
@@ -2572,7 +2571,6 @@ const examAnswer = async (passed) => {
     state.entryWord = null;
     state.entryLoading = false;
     state.lastAutoPlayed = null;
-    void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
     render();
     $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
     maybeExamAutoPlay();
@@ -3600,43 +3598,67 @@ const renderExam = () => {
       0,
     );
     return `
-      ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
-      <div class="page exam-page">
-        <div class="exam-progress">
-          <span>${esc(
-            t('exam.progress', { current: exam.index + 1, total: exam.words.length }),
-          )}</span>
-          <span>${esc(t('exam.knownCount', { count: passedCount }))}</span>
-        </div>
-        <div class="exam-progress__track"><span class="exam-progress__fill" style="width:${
-          (exam.index / exam.words.length) * 100
-        }%"></span></div>
-        <div class="exam-word-card">
-          <div class="word-row">
-            <h1 class="review-word exam-word ${languageWordClass(language)}" dir="${textDirection(
-              language,
-            )}">${esc(word)}</h1>
-            <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
-              t('review.play'),
-            )}" ${canPronounce(language) ? '' : 'disabled'}>
-              <span class="speaker-button__glyph" aria-hidden="true">${
-                canPronounce(language) ? '🔊' : '🔇'
-              }</span>
-            </button>
+      <div class="review-page exam-running">
+        ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
+        <div class="review-scroll">
+          <div class="review-scroll__inner">
+            <div class="exam-progress">
+              <span>${esc(
+                t('exam.progress', { current: exam.index + 1, total: exam.words.length }),
+              )}</span>
+              <span>${esc(t('exam.knownCount', { count: passedCount }))}</span>
+            </div>
+            <div class="exam-progress__track"><span class="exam-progress__fill" style="width:${
+              (exam.index / exam.words.length) * 100
+            }%"></span></div>
+            <div class="exam-word-card">
+              <div class="word-row">
+                <h1 class="review-word exam-word ${languageWordClass(language)}" dir="${textDirection(
+                  language,
+                )}">${esc(word)}</h1>
+                <button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
+                  t('review.play'),
+                )}" ${canPronounce(language) ? '' : 'disabled'}>
+                  <span class="speaker-button__glyph" aria-hidden="true">${
+                    canPronounce(language) ? '🔊' : '🔇'
+                  }</span>
+                </button>
+              </div>
+              ${
+                exam.revealed
+                  ? renderDetails(state.entry, state.entryLoading, language)
+                  : `<div class="review-prompt">
+                      <p class="review-prompt__title">${esc(t('exam.promptTitle'))}</p>
+                      <p class="review-prompt__hint">${esc(t('exam.promptHint'))}</p>
+                    </div>`
+              }
+            </div>
           </div>
-          ${renderDetails(state.entry, state.entryLoading, language)}
         </div>
         <div class="review-actions exam-actions">
-          <button type="button" class="review-choice" data-action="exam-wrong" ${
-            exam.busy ? 'disabled' : ''
-          }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
-            t('exam.wrong'),
-          )}</span></button>
-          <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
-            exam.busy ? 'disabled' : ''
-          }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
-            t('exam.right'),
-          )}</span></button>
+          ${
+            exam.revealed
+              ? `<button type="button" class="review-choice" data-action="exam-wrong" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-incorrect.webp')}" alt="" /><span>${esc(
+                  t('exam.wrong'),
+                )}</span></button>
+                <button type="button" class="review-choice review-choice--accent" data-action="exam-right" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-right.webp')}" alt="" /><span>${esc(
+                  t('exam.right'),
+                )}</span></button>`
+              : `<button type="button" class="review-choice" data-action="exam-dont-know" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-no.webp')}" alt="" /><span>${esc(
+                  t('exam.dontKnow'),
+                )}</span></button>
+                <button type="button" class="review-choice review-choice--accent" data-action="exam-know" ${
+                  exam.busy ? 'disabled' : ''
+                }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
+                  t('exam.know'),
+                )}</span></button>`
+          }
         </div>
       </div>
     `;
@@ -5045,6 +5067,15 @@ const handleAction = (action, element, event) => {
       if (state.currentBook) {
         if (!startExam(state.currentBook.id)) showToast(t('exam.noWords'), 'error');
       }
+      break;
+    case 'exam-know':
+      state.exam = { ...state.exam, revealed: true };
+      void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
+      render();
+      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      break;
+    case 'exam-dont-know':
+      void examAnswer(false);
       break;
     case 'exam-right':
       void examAnswer(true);

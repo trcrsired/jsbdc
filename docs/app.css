@@ -123,3 +123,6 @@
 .word-list__main{min-width:0;flex:1;justify-content:space-between;align-items:center;gap:12px;color:inherit;font:inherit;text-align:left;display:flex}
 .word-list__restore{background:var(--hover);border:1px solid var(--border);border-radius:50%;flex:none;justify-content:center;align-items:center;width:34px;height:34px;color:var(--accent-text);font-size:17px;display:flex}
 .word-list__restore:active{background:var(--hover-strong)}
+
+/* ---------- Exam running layout matches review ---------- */
+.exam-running .exam-actions{position:static;margin-top:0}
