@@ -1,4 +1,4 @@
-const VERSION = '2026-12-09-05';
+const VERSION = '2026-12-09-07';
 const CACHE_NAME = `jsbdc-static-${VERSION}`;
 let isUpdate = false;
 
@@ -70,6 +70,9 @@ const dataUrls = async () => {
     './data/books.json',
     './data/dictionary/index.json',
     ...books.map((book) => `./data/relations/${book.id}.json`),
+    ...books
+      .filter((book) => book.dictionary)
+      .map((book) => `./data/dictionary/${book.dictionary}.json`),
     ...index.letters.map((item) => `./data/dictionary/${item.letter}.json`),
   ];
 };

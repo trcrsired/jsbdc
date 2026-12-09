@@ -1021,7 +1021,13 @@ const getEntry = async (word, language = 'en') => {
 };
 
 const preloadGroups = async (words, language = 'en') => {
-  const groups = [...new Set(words.map((word) => dictGroupForWord(word, language)))];
+  const groups = [
+    ...new Set(
+      words
+        .filter((word) => !state.bookEntries?.has(word))
+        .map((word) => dictGroupForWord(word, language)),
+    ),
+  ];
   const queue = [...groups];
   const worker = async () => {
     while (queue.length) {
@@ -1446,6 +1452,7 @@ const state = {
   entry: null,
   entryWord: null,
   entryLoading: false,
+  bookEntries: null,
   lastAutoPlayed: null,
   autoPlayTimer: null,
   exam: {
@@ -2252,6 +2259,9 @@ const loadBook = async (bookId, options = {}) => {
 
   try {
     const relation = await loadRelation(bookId);
+    const bookEntries = book.dictionary
+      ? await fetchJson(`data/dictionary/${book.dictionary}.json`)
+      : null;
     const existing = await storeBulkGet('userWords', relation);
     const now = Date.now();
     const words = {};
@@ -2264,6 +2274,9 @@ const loadBook = async (bookId, options = {}) => {
     const queue = readQueue(bookId).filter((word) => Boolean(words[word]));
 
     state.currentBook = book;
+    state.bookEntries = bookEntries
+      ? new Map(bookEntries.map((entry) => [entry.e, entry]))
+      : null;
     state.words = words;
     state.wordOrder = relation;
     state.queue = queue;
@@ -2537,7 +2550,8 @@ const ensureEntry = async (word, language, force = false) => {
   state.entry = null;
   render();
   try {
-    const entry = await getEntry(word, language);
+    const entry =
+      state.bookEntries?.get(word) ?? (await getEntry(word, language));
     if (state.entryWord === word) {
       state.entry = entry;
       state.entryLoading = false;
@@ -3940,7 +3954,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">39,117</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">39,201</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(

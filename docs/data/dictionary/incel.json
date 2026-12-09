@@ -1,0 +1,958 @@
+[
+  {
+    "e": "incel",
+    "c": "involuntary celibate; a man who wants a romantic or sexual partner but has been unable to find one.\n非自愿独居者；找不到女友的男性。",
+    "sents": [
+      [
+        "He has called himself an incel for years.",
+        "他多年来一直自称 incel。"
+      ]
+    ],
+    "wg": [
+      [
+        "inceldom",
+        "非自愿独居状态"
+      ],
+      [
+        "truecel",
+        "从未有过恋爱或性经验的 incel"
+      ]
+    ]
+  },
+  {
+    "e": "foid",
+    "c": "derogatory incel term for a woman, shortened from 'female humanoid'; used to express contempt or distance.\n对女性的贬义称呼，来自 female + humanoid。",
+    "sents": [
+      [
+        "So my son has started calling me \"foid\". I found out what this means after chat gpting it and I'm becoming increasingly concerned. This started one day after I came from Pilates and remarked about how I was having little luck finding him a new father. He then replied calling me \"a foid\". I asked where he heard this word and he then said I was \"jestermaxxing by trying to improve my body for chads\" and that I would never be a \"stacy\". Can someone please give any advice on how to proceed with this matter and if anyone else has experienced this. Thank you.",
+        "我儿子开始叫我“foid”。我用 ChatGPT 查了词义后越来越担心。事情始于我从普拉提课回来，随口说我一直没找到合适的对象给他当新爸爸。他回答时叫我“foid”。我问他在哪里学到这个词，他说我在“为了 chad 锻炼身体，jestermaxxing”，还说我永远成不了“stacy”。有人能建议我该怎么处理这件事，或者是否有人经历过类似情况吗？谢谢。"
+      ]
+    ],
+    "wg": [
+      [
+        "femoid",
+        "foid 的完整形式"
+      ],
+      [
+        "stacy",
+        "被 incel 认为有吸引力的女性原型"
+      ]
+    ]
+  },
+  {
+    "e": "dogpill",
+    "c": "incel theory that a significant number of women prefer sex with dogs over men; used as a derogatory claim about women, especially pet owners.\n认为部分女性更愿意与狗发生性关系的 incel 理论，常用来贬低养宠物的女性。",
+    "sents": [
+      [
+        "The dogpill is often used ironically on incel forums.",
+        "dogpill 在 incel 论坛上经常被反讽地使用。"
+      ]
+    ],
+    "wg": [
+      [
+        "cat lady",
+        "养猫的单身女性（贬义）"
+      ],
+      [
+        "petmaxxing",
+        "通过养宠物提高吸引力"
+      ]
+    ]
+  },
+  {
+    "e": "Manosphere",
+    "c": "the loose online network of men's communities including incels, MGTOW, PUAs and MRAs.\n由 incel、MGTOW、PUA、MRA 等男性网络社群组成的松散圈子。",
+    "sents": [
+      [
+        "The manosphere has its own vocabulary.",
+        "manosphere 有自己的词汇体系。"
+      ]
+    ]
+  },
+  {
+    "e": "MGTOW",
+    "c": "Men Going Their Own Way; men who avoid marriage and long-term relationships with women.\nMen Going Their Own Way；主张远离女性、婚姻和长期关系的男性群体。",
+    "sents": [
+      [
+        "He identifies as MGTOW and avoids dating.",
+        "他自称 MGTOW，避免约会。"
+      ]
+    ]
+  },
+  {
+    "e": "PUA",
+    "c": "Pickup Artist; someone who studies and uses scripted techniques to approach and attract women.\n搭讪艺术家；研究并使用套路搭讪、吸引女性的人。",
+    "sents": [
+      [
+        "The PUA gave him a script for cold approach.",
+        "那个 PUA 给了他一套冷搭讪话术。"
+      ]
+    ],
+    "wg": [
+      [
+        "cold approach",
+        "陌生搭讪"
+      ],
+      [
+        "warm approach",
+        "熟人圈搭讪"
+      ]
+    ]
+  },
+  {
+    "e": "MRA",
+    "c": "Men's Rights Activist/Advocate; a men's movement focused on issues framed as disadvantaging men.\n男性权利活动者；关注被认为对男性不利的议题。",
+    "sents": [
+      [
+        "The MRA argued that family courts favor women.",
+        "那位 MRA 认为家庭法庭偏袒女性。"
+      ]
+    ]
+  },
+  {
+    "e": "noodlewhore",
+    "c": "derogatory incel term for East Asian women, especially those perceived as preferring white men; from 'noodle' + 'whore'.\n对东亚女性的贬称，尤其针对被认为偏爱白人男性的东亚女性；面条婊。",
+    "sents": [
+      [
+        "The term noodlewhore appears in some incel posts.",
+        "noodlewhore 出现在部分 incel 帖子中。"
+      ]
+    ],
+    "wg": [
+      [
+        "currywhore",
+        "对南亚女性的类似贬称"
+      ],
+      [
+        "slavicwhore",
+        "对斯拉夫女性的类似贬称"
+      ]
+    ]
+  },
+  {
+    "e": "bluepill",
+    "c": "accepting mainstream or feminist views about gender and dating; the opposite of redpill in manosphere usage.\n接受主流或女权主义性别观、婚恋观；在 manosphere 语境中与 redpill 相对。",
+    "sents": [
+      [
+        "He called his friend bluepilled for believing in gender equality.",
+        "他因为朋友相信性别平等而说对方是 bluepilled。"
+      ]
+    ]
+  },
+  {
+    "e": "normie",
+    "c": "an ordinary person outside incel or manosphere spaces; someone with mainstream views.\n圈外人；主流社会中的普通人。",
+    "sents": [
+      [
+        "Normies do not understand the blackpill.",
+        "normie 不理解 blackpill。"
+      ]
+    ]
+  },
+  {
+    "e": "AWALT",
+    "c": "All Women Are Like That; an incel generalization that all women share the same hypergamous nature.\nAll Women Are Like That；incel 圈内对所有女性的概括性说法。",
+    "sents": [
+      [
+        "AWALT is used as a shorthand generalization on the forum.",
+        "AWALT 在论坛上被用作概括性简称。"
+      ]
+    ]
+  },
+  {
+    "e": "LDAR",
+    "c": "Lay Down And Rot; giving up on dating, self-improvement and social participation.\nLay Down And Rot；放弃约会、自我提升和社会参与。",
+    "sents": [
+      [
+        "After the rejection he decided to LDAR.",
+        "被拒绝后，他决定 LDAR。"
+      ]
+    ]
+  },
+  {
+    "e": "NEET",
+    "c": "Not in Education, Employment, or Training; a person outside school and work.\n不升学、不就业、不参加培训的人。",
+    "sents": [
+      [
+        "He is a NEET living with his parents.",
+        "他是和父母同住的 NEET。"
+      ]
+    ]
+  },
+  {
+    "e": "666",
+    "c": "the 6-6-6 dating rule: six feet tall, six-pack abs and a six-figure income; sometimes also six inches.\n6-6-6 择偶标准：六英尺高、六块腹肌、六位数收入，有时也指六英寸。",
+    "sents": [
+      [
+        "The 666 rule is a shorthand for high dating standards.",
+        "666 规则是高标准择偶的简称。"
+      ]
+    ]
+  },
+  {
+    "e": "304",
+    "c": "leetspeak for 'hoe'; a derogatory term for a promiscuous woman.\n'hoe' 的变体写法；对性经历较多的女性的贬称。",
+    "sents": [
+      [
+        "He called her a 304 in a forum post.",
+        "他在论坛帖子里称她为 304。"
+      ]
+    ]
+  },
+  {
+    "e": "hoe",
+    "c": "derogatory term for a promiscuous woman; in incel usage, a woman judged by body count.\n对性经历较多的女性的贬称；incel 语境中常按性伴侣数量评判女性。",
+    "sents": [
+      [
+        "The word hoe is used as a slur in these spaces.",
+        "hoe 在这些圈子里被当作贬称使用。"
+      ]
+    ]
+  },
+  {
+    "e": "whores",
+    "c": "plural of whore; a derogatory term for women, especially those perceived as promiscuous.\nwhore 的复数；对女性，尤其被认为性经历较多的女性的贬称。",
+    "sents": [
+      [
+        "The post used whores as a general insult.",
+        "那个帖子把 whores 当作泛称辱骂。"
+      ]
+    ]
+  },
+  {
+    "e": "currywhore",
+    "c": "derogatory incel term for South Asian women, especially those perceived as preferring white men; from 'curry' + 'whore'.\n对南亚女性的贬称，尤其针对被认为偏爱白人男性的南亚女性；咖哩婊。",
+    "sents": [
+      [
+        "Currywhore is a racialized slur used in some manosphere posts.",
+        "currywhore 是部分 manosphere 帖子中使用的种族化贬称。"
+      ]
+    ]
+  },
+  {
+    "e": "ricecel",
+    "c": "an East or Southeast Asian incel; 'rice' + 'cel'.\n东亚或东南亚裔 incel；rice + cel。",
+    "sents": [
+      [
+        "He describes himself as a ricecel.",
+        "他自称 ricecel。"
+      ]
+    ],
+    "wg": [
+      [
+        "ricecuck",
+        "对东亚男性的贬称"
+      ],
+      [
+        "hapacel",
+        "亚欧混血 incel"
+      ]
+    ]
+  },
+  {
+    "e": "ricecuck",
+    "c": "derogatory term for an East Asian man perceived as submissive or unsuccessful in dating, especially in interracial relationships.\n对被认为在婚恋中处于弱势的东亚男性的贬称，常用于跨种族关系语境。",
+    "sents": [
+      [
+        "The insult ricecuck combines race and cuckold.",
+        "ricecuck 这个侮辱词结合了种族标签和 cuckold。"
+      ]
+    ]
+  },
+  {
+    "e": "cuck",
+    "c": "short for cuckold; a man whose partner has sex with others, or by extension a weak or submissive man.\ncuckold 的缩写；伴侣与他人发生关系的男性，引申为软弱、顺从的男性。",
+    "sents": [
+      [
+        "Cuck is used as a general insult in the manosphere.",
+        "cuck 在 manosphere 中被用作泛用侮辱。"
+      ]
+    ]
+  },
+  {
+    "e": "hapacel",
+    "c": "a mixed-race Asian/white person, especially the son of a white father and Asian mother, perceived as an incel; 'hapa' + 'cel'.\n亚欧混血者，尤其指白男亚女所生、被认为难以找到伴侣的男性；hapa + cel。",
+    "sents": [
+      [
+        "The term hapacel is used in discussions of mixed-race dating outcomes.",
+        "hapacel 用于讨论混血者的婚恋处境。"
+      ]
+    ]
+  },
+  {
+    "e": "Go ER",
+    "c": "reference to Elliot Rodger; in incel usage, a euphemism for carrying out a retaliatory mass attack.\n指 Elliot Rodger；在 incel 语境中是对报复性大规模袭击的委婉说法。",
+    "sents": [
+      [
+        "Moderators ban explicit calls to 'Go ER'.",
+        "版主会封禁明确的 'Go ER' 号召。"
+      ]
+    ]
+  },
+  {
+    "e": "betabuxx",
+    "c": "a beta male who provides money, resources or commitment to a woman in exchange for a relationship; 'beta' + 'bux'.\n通过提供金钱、资源或承诺来换取关系的 beta 男性；beta + bux。",
+    "sents": [
+      [
+        "He accused the husband of being a betabuxx.",
+        "他指责那位丈夫是 betabuxx。"
+      ]
+    ]
+  },
+  {
+    "e": "abortion",
+    "c": "abortion; in this lexicon, discussed from an anti-abortion position that treats the fertilized egg as the beginning of life.\n堕胎；本词表从反堕胎立场讨论，把受精卵视为生命的起点。",
+    "sents": [
+      [
+        "The entry connects abortion to the lexicon's views on sex and responsibility.",
+        "该词条把堕胎与词表中的性与责任观点联系起来。"
+      ]
+    ]
+  },
+  {
+    "e": "sex-selective abortion",
+    "c": "abortion based on the fetus's sex; in this lexicon, used to explain male-biased sex ratios and their social effects.\n基于胎儿性别的堕胎；本词表用它解释男性偏多的出生性别比及其社会后果。",
+    "sents": [
+      [
+        "Sex-selective abortion is cited as a cause of skewed sex ratios.",
+        "性别选择堕胎被认为是出生性别比失衡的原因之一。"
+      ]
+    ]
+  },
+  {
+    "e": "slavicwhore",
+    "c": "derogatory incel term for Slavic women, especially those perceived as preferring non-Slavic or Asian men.\n对斯拉夫女性的贬称，尤其针对被认为偏爱非斯拉夫或亚洲男性的斯拉夫女性；斯拉夫婊。",
+    "sents": [
+      [
+        "Slavicwhore is a slur used in some race-focused manosphere discussions.",
+        "slavicwhore 是部分以种族为主题的 manosphere 讨论中的贬称。"
+      ]
+    ]
+  },
+  {
+    "e": "JBW",
+    "c": "Just Be White; the theory that being white gives men a decisive advantage in the sexual marketplace.\nJust Be White；认为白人身份在婚恋市场中给男性带来决定性优势的理论。",
+    "sents": [
+      [
+        "JBW is often paired with claims about Asian women and white men.",
+        "JBW 常与关于亚女白男的论述一起出现。"
+      ]
+    ]
+  },
+  {
+    "e": "Oxford Study",
+    "c": "a study often cited in manosphere discussions of East Asian women's dating preferences; used as shorthand for the claimed pattern of out-marriage to white men.\n常被 manosphere 引用的研究，用来概括东亚女性外嫁白人男性的模式；牛津研究。",
+    "sents": [
+      [
+        "The Oxford Study is invoked in debates about interracial dating.",
+        "牛津研究常被用于跨种族婚恋争论。"
+      ]
+    ]
+  },
+  {
+    "e": "hypergamy",
+    "c": "the tendency to seek a partner of higher status, income or attractiveness; in incel usage, the claimed female preference for top-tier men.\n向上择偶，即倾向选择地位、收入或吸引力更高的伴侣；incel 语境中指女性偏好顶层男性。",
+    "sents": [
+      [
+        "Hypergamy is a central concept in the manosphere.",
+        "hypergamy 是 manosphere 的核心概念之一。"
+      ]
+    ]
+  },
+  {
+    "e": "chad",
+    "c": "the archetypal attractive, sexually successful alpha male in incel and manosphere discourse.\nincel 与 manosphere 话语中典型的有吸引力、性成功的 alpha 男性。",
+    "sents": [
+      [
+        "Chad is depicted as the man who gets the girl.",
+        "chad 被描绘成能赢得女性的人。"
+      ]
+    ],
+    "wg": [
+      [
+        "stacey",
+        "对应的女性原型"
+      ],
+      [
+        "becky",
+        "普通女性原型"
+      ]
+    ]
+  },
+  {
+    "e": "stacey",
+    "c": "the archetypal attractive, sexually successful woman in incel discourse; often spelled Stacy.\nincel 话语中典型的有吸引力、性成功的女性原型；常写作 Stacy。",
+    "sents": [
+      [
+        "Stacey is the female counterpart to Chad.",
+        "stacey 是 chad 的女性对应原型。"
+      ]
+    ]
+  },
+  {
+    "e": "becky",
+    "c": "an average or less attractive woman in incel archetypes, contrasted with Stacey.\nincel 原型中相貌普通或较低的女性，与 stacey 相对。",
+    "sents": [
+      [
+        "Becky is portrayed as ordinary rather than glamorous.",
+        "becky 被描绘成普通而非耀眼的女性。"
+      ]
+    ]
+  },
+  {
+    "e": "cat lady",
+    "c": "a derogatory term for a single woman who lives with cats; in incel usage, tied to claims about women's preferences and the dogpill.\n对养猫单身女性的贬称；incel 语境中常与 dogpill 等说法联系。",
+    "sents": [
+      [
+        "The cat lady trope is used as an insult in these forums.",
+        "cat lady 是这些论坛中的贬义刻板印象。"
+      ]
+    ]
+  },
+  {
+    "e": "JBF",
+    "c": "Just Be First; the theory that being a woman's first sexual partner gives a man an advantage.\nJust Be First；认为成为女性第一个性伴侣会给男性带来优势的理论。",
+    "sents": [
+      [
+        "JBF is presented as a counterpart to JBW.",
+        "JBF 被当作 JBW 的对应理论。"
+      ]
+    ]
+  },
+  {
+    "e": "No hymen no diamond",
+    "c": "a slogan rejecting marriage or expensive commitment to women who are not virgins.\n拒绝与非处女结婚或给予昂贵承诺的口号。",
+    "sents": [
+      [
+        "The slogan 'No hymen no diamond' appears in purity-focused manosphere posts.",
+        "'No hymen no diamond' 出现在强调贞洁的 manosphere 帖子中。"
+      ]
+    ]
+  },
+  {
+    "e": "tradwife",
+    "c": "a traditional wife; an online persona or lifestyle promoting domesticity and submission to a husband.\n传统妻子；在网络上展示或倡导家庭主妇式生活、顺从丈夫的人设或生活方式。",
+    "sents": [
+      [
+        "The tradwife image is popular on social media.",
+        "tradwife 形象在社交媒体上很流行。"
+      ]
+    ]
+  },
+  {
+    "e": "sexual marketplace",
+    "c": "the idea that dating and sex operate as a market with supply, demand and ranked value; often linked to the 80/20 rule.\n把婚恋与性视为具有供需和等级价值的市场；常与 80/20 法则联系。",
+    "sents": [
+      [
+        "In the sexual marketplace, looks and status are treated as currency.",
+        "在 sexual marketplace 中，外貌和地位被当作货币。"
+      ]
+    ]
+  },
+  {
+    "e": "lindsey clancy",
+    "c": "the Lindsay Clancy case, cited in manosphere discourse about feminism, motherhood and infanticide.\nLindsay Clancy 案；在 manosphere 关于女权、母职与杀婴的讨论中被引用。",
+    "sents": [
+      [
+        "The case is referenced in arguments about family and responsibility.",
+        "该案件被用于关于家庭与责任的争论。"
+      ]
+    ]
+  },
+  {
+    "e": "cold approach",
+    "c": "approaching a stranger in public without a prior social connection.\n在没有既有社交关系的情况下，在公共场合搭讪陌生人。",
+    "sents": [
+      [
+        "Cold approach requires confidence and tolerance for rejection.",
+        "cold approach 需要自信并承受被拒绝。"
+      ]
+    ]
+  },
+  {
+    "e": "warm approach",
+    "c": "approaching someone through a shared social circle, class, workplace or event.\n通过共同的社交圈、课程、工作场合或活动接近某人。",
+    "sents": [
+      [
+        "A warm approach is usually easier than a cold approach.",
+        "warm approach 通常比 cold approach 容易。"
+      ]
+    ]
+  },
+  {
+    "e": "incel wiki",
+    "c": "incels.wiki, an online encyclopedia of incel and manosphere terminology.\nincels.wiki；收录 incel 与 manosphere 术语的在线百科。",
+    "sents": [
+      [
+        "The incel wiki defines many of these terms.",
+        "incel wiki 定义了许多这类术语。"
+      ]
+    ]
+  },
+  {
+    "e": "Great Replacement Theory",
+    "c": "the theory that immigration and differential birth rates are replacing native populations; in manosphere discussion, used to explain demographic and sexual-market trends.\n认为移民和生育率差异正在取代原住人口的理论；在 manosphere 讨论中用来解释人口与婚恋趋势。",
+    "sents": [
+      [
+        "Great Replacement Theory is invoked in some demographic arguments.",
+        "Great Replacement Theory 被用于部分人口论争。"
+      ]
+    ]
+  },
+  {
+    "e": "slut",
+    "c": "a derogatory term for a woman perceived as promiscuous.\n对被认为性经历较多的女性的贬称。",
+    "sents": [
+      [
+        "The word slut is used as a shaming label.",
+        "slut 被用作羞辱性标签。"
+      ]
+    ]
+  },
+  {
+    "e": "dark triad",
+    "c": "the personality traits narcissism, Machiavellianism and psychopathy; in manosphere discourse, often claimed to be attractive to women.\n自恋、马基雅维利主义和精神病态三种人格特质的组合；manosphere 话语中常称其对女性有吸引力。",
+    "sents": [
+      [
+        "The dark triad is discussed as a supposedly attractive male trait.",
+        "dark triad 被讨论为所谓有吸引力的男性特质。"
+      ]
+    ]
+  },
+  {
+    "e": "feminism",
+    "c": "feminism; in this lexicon, viewed as an ideology that serves capitalism while opposing men, with the position that 'all feminism sucks'.\n女权主义；本词表将其视为服务资本主义、敌视男性的意识形态，并持“所有女权主义都很糟”的立场。",
+    "sents": [
+      [
+        "The entry reflects the lexicon's openly anti-feminist position.",
+        "该词条反映了词表公开的反女权立场。"
+      ]
+    ]
+  },
+  {
+    "e": "IQ",
+    "c": "intelligence quotient; in manosphere discourse, often used to rank individuals or groups and to support claims about sexual selection.\n智商；在 manosphere 话语中常被用来给人或群体排名，并支持性选择相关论点。",
+    "sents": [
+      [
+        "IQ is frequently cited in forum debates.",
+        "IQ 在论坛争论中经常被引用。"
+      ]
+    ]
+  },
+  {
+    "e": "redpill",
+    "c": "the belief that one has awakened to the hidden realities of gender, dating and society; the core metaphor of the manosphere.\n认为自己看清了性别、婚恋和社会隐藏真相的信念；manosphere 的核心隐喻。",
+    "sents": [
+      [
+        "He says he took the redpill after reading the forum.",
+        "他说读了论坛后接受了 redpill。"
+      ]
+    ]
+  },
+  {
+    "e": "based",
+    "c": "expressing agreement or approval, especially for an unapologetic or politically incorrect statement.\n表示赞同或欣赏，尤其针对毫不道歉或政治不正确的言论。",
+    "sents": [
+      [
+        "The reply simply said 'based'.",
+        "回复只写了 'based'。"
+      ]
+    ]
+  },
+  {
+    "e": "69ers",
+    "c": "a woman who is a 6 out of 10 but believes she is a 9 out of 10.\n自评 6 分却认为自己有 9 分的女性。",
+    "sents": [
+      [
+        "He called her a 69er in the thread.",
+        "他在帖子里称她为 69er。"
+      ]
+    ]
+  },
+  {
+    "e": "OF Girls",
+    "c": "OnlyFans Girls; women who sell photos or videos on OnlyFans; in manosphere usage, often discussed as monetized attention and sexuality.\nOnlyFans 女孩；在 OnlyFans 上出售照片或视频的女性；manosphere 语境中常被视为注意力与性资源的货币化。",
+    "sents": [
+      [
+        "OF Girls are often discussed in manosphere debates about the sexual marketplace.",
+        "OF Girls 常出现在 manosphere 关于性市场的讨论中。"
+      ]
+    ]
+  },
+  {
+    "e": "simp",
+    "c": "a man who gives excessive attention or money to women in hope of affection; in this lexicon, considered ineffective because it inflates women's egos.\n过度关注或花钱讨好女性以换取好感的男性；本词表认为这种做法无效，只会抬高女性自我评价。",
+    "sents": [
+      [
+        "Simping does not work; it only boosts their egos.",
+        "舔狗没有用，只会抬高她们的自我评价。"
+      ]
+    ]
+  },
+  {
+    "e": "Globalization",
+    "c": "global economic and cultural integration; in this lexicon, discussed as a force that reshapes dating markets and gender relations.\n全球经济文化一体化；本词表将其视为重塑婚恋市场和性别关系的力量。",
+    "sents": [
+      [
+        "Globalization is blamed for some changes in local dating markets.",
+        "全球化被认为导致本地婚恋市场的一些变化。"
+      ]
+    ]
+  },
+  {
+    "e": "Social Media",
+    "c": "online platforms for public sharing and attention; in this lexicon, seen as amplifying female hypergamy and male competition.\n社交媒体；本词表认为它放大了女性的向上择偶和男性竞争。",
+    "sents": [
+      [
+        "Social media is said to distort dating expectations.",
+        "社交媒体被认为扭曲了择偶预期。"
+      ]
+    ]
+  },
+  {
+    "e": "TFR",
+    "c": "total fertility rate; the average number of children a woman would have over her lifetime.\n总和生育率；女性一生平均生育子女数。",
+    "sents": [
+      [
+        "TFR is falling in many East Asian countries.",
+        "许多东亚国家的 TFR 正在下降。"
+      ]
+    ]
+  },
+  {
+    "e": "Sex ratio at birth",
+    "c": "birth sex ratio; this lexicon treats 103:100 as the natural baseline. Any value above 103 is considered statistically impossible without sex-selection. The US figure of 105:100 is attributed to a 260:100 second-child ratio in Asian communities.\n出生性别比；本词表以 103:100 为自然基线，认为高于 103 的数值在统计上不可能没有性别选择。美国 105:100 被归因于亚洲社群第二胎 260:100 的比例。",
+    "sents": [
+      [
+        "The entry argues that a sex ratio at birth above 103 indicates sex-selection.",
+        "该词条认为出生性别比高于 103 就说明存在性别选择。"
+      ]
+    ]
+  },
+  {
+    "e": "Nian rebellion",
+    "c": "the Nian Rebellion (1851–1868), cited in this lexicon as an example of social unrest linked to famine and a surplus of men.\n捻军叛乱（1851–1868）；本词表将其作为饥荒与男性过剩导致社会动荡的例子。",
+    "sents": [
+      [
+        "The Nian rebellion is used as a historical analogy.",
+        "捻军叛乱被用作历史类比。"
+      ]
+    ]
+  },
+  {
+    "e": "capitalist alienation",
+    "c": "a Marxist concept of estrangement from one's labor and social relations; in this lexicon, applied to gender and dating, following Jason Unruhe's argument.\n马克思主义中的劳动与社会关系异化；本词表按 Jason Unruhe 的论述将其用于性别与婚恋。",
+    "sents": [
+      [
+        "Capitalist alienation is offered as an alternative to biological explanations.",
+        "资本异化被当作生物决定论之外的另一种解释。"
+      ]
+    ]
+  },
+  {
+    "e": "Patriarchy",
+    "c": "the claim that society is systematically ruled by men; in this lexicon, rejected as a blue-pill/feminist concept without archaeological support.\n认为社会由男性系统统治的说法；本词表将其视为缺乏考古证据的 blue-pill/女权概念而拒绝。",
+    "sents": [
+      [
+        "The entry disputes the existence of patriarchy.",
+        "该词条否认父权制的存在。"
+      ]
+    ]
+  },
+  {
+    "e": "looksmaxx",
+    "c": "to improve one's physical appearance to increase dating success; from 'looks' + '-maxx'.\n通过改善外貌来提高婚恋成功率；looks + -maxx。",
+    "sents": [
+      [
+        "He spent the summer trying to looksmaxx.",
+        "他整个夏天都在尝试 looksmaxx。"
+      ]
+    ],
+    "wg": [
+      [
+        "-maxxing",
+        "最大化某方面的努力"
+      ]
+    ]
+  },
+  {
+    "e": "jestermax",
+    "c": "to try to attract women by being funny or entertaining, often at the cost of dignity; 'jester' + '-maxx'.\n通过搞笑、取悦他人来吸引女性，常被认为牺牲尊严；jester + -maxx。",
+    "sents": [
+      [
+        "He was jestermaxxing at the party.",
+        "他在聚会上 jestermaxx。"
+      ]
+    ]
+  },
+  {
+    "e": "Rejection",
+    "c": "the experience of being turned down; in this lexicon, discussed as a fear rooted in tribal social exclusion and as an obstacle to approaching women.\n被拒绝；本词表将其视为源于部落式社会排斥的恐惧，也是接近女性的障碍。",
+    "sents": [
+      [
+        "If you want a girlfriend, you have to approach a girl and face rejection.",
+        "如果你想交女朋友，就必须接近女生并面对被拒绝。"
+      ]
+    ]
+  },
+  {
+    "e": "friendzone",
+    "c": "the situation where one person wants romance but the other treats them only as a friend.\n一方想发展恋爱关系，另一方只把对方当朋友的状态。",
+    "sents": [
+      [
+        "He complained about being in the friendzone.",
+        "他抱怨自己被发了好人卡。"
+      ]
+    ]
+  },
+  {
+    "e": "dickpill",
+    "c": "the incel theory that penis size is a decisive factor in sexual success.\n认为阴茎尺寸是性成功决定性因素的 incel 理论。",
+    "sents": [
+      [
+        "The dickpill is part of the broader blackpill worldview.",
+        "dickpill 是更广泛的 blackpill 世界观的一部分。"
+      ]
+    ]
+  },
+  {
+    "e": "SMV",
+    "c": "sexual market value; a supposed ranking of a person's attractiveness in the dating market.\n性市场价值；对个人在婚恋市场中吸引力的等级评估。",
+    "sents": [
+      [
+        "SMV is used to compare men and women on a 1–10 scale.",
+        "SMV 用 1–10 分比较男女的婚恋价值。"
+      ]
+    ]
+  },
+  {
+    "e": "-pill",
+    "c": "a suffix for a worldview or realization, from the red pill/blue pill metaphor; e.g. redpill, blackpill, dogpill.\n表示某种世界观或觉醒的后缀，来自 red pill/blue pill 隐喻，如 redpill、blackpill、dogpill。",
+    "sents": [
+      [
+        "The -pill suffix marks a claimed truth about gender or dating.",
+        "-pill 后缀标记某种关于性别或婚恋的所谓真相。"
+      ]
+    ]
+  },
+  {
+    "e": "-maxxing",
+    "c": "a suffix meaning optimizing or maximizing a trait or strategy, e.g. looksmaxxing, gymmaxxing.\n表示对某项特质或策略进行优化、最大化的后缀，如 looksmaxxing、gymmaxxing。",
+    "sents": [
+      [
+        "-maxxing turns a noun into a self-improvement strategy.",
+        "-maxxing 把名词变成自我提升策略。"
+      ]
+    ]
+  },
+  {
+    "e": "-fuel",
+    "c": "a suffix for content that fuels a feeling or belief, e.g. ragefuel, suifuel.\n表示助长某种情绪或信念的内容的后缀，如 ragefuel、suifuel。",
+    "sents": [
+      [
+        "-fuel marks material that intensifies a mood.",
+        "-fuel 标记会强化某种情绪的材料。"
+      ]
+    ]
+  },
+  {
+    "e": "Alpha",
+    "c": "the dominant, most sexually successful male archetype in manosphere discourse.\nmanosphere 话语中占主导、性成功最高的男性原型。",
+    "sents": [
+      [
+        "Alpha males are presented as the top of the hierarchy.",
+        "alpha 男性被呈现为等级顶端。"
+      ]
+    ]
+  },
+  {
+    "e": "Beta",
+    "c": "a lower-status, less sexually successful male archetype; often used for men who provide resources without attraction.\n地位较低、性成功较少的男性原型；常指只提供资源却缺乏吸引力的男性。",
+    "sents": [
+      [
+        "Beta males are contrasted with Chads.",
+        "beta 男性与 chad 相对。"
+      ]
+    ]
+  },
+  {
+    "e": "Omega",
+    "c": "the lowest male archetype in the alpha/beta/omega hierarchy; a social outcast.\nalpha/beta/omega 等级中最低的男性原型；被排斥者。",
+    "sents": [
+      [
+        "Omega is used for the man at the bottom of the hierarchy.",
+        "omega 指等级最底层的男性。"
+      ]
+    ]
+  },
+  {
+    "e": "gynocentrism",
+    "c": "the claim that society is centered on women's interests and perspectives.\n认为社会以女性利益和视角为中心的说法。",
+    "sents": [
+      [
+        "Gynocentrism is a common theme in manosphere critiques.",
+        "gynocentrism 是 manosphere 批评中的常见主题。"
+      ]
+    ]
+  },
+  {
+    "e": "It's over.",
+    "c": "a fatalistic incel phrase meaning one's romantic prospects are hopeless.\nincel 的宿命论短语，表示自己的婚恋前景毫无希望。",
+    "sents": [
+      [
+        "He posted 'It's over' after another rejection.",
+        "又一次被拒绝后，他发了 'It's over'。"
+      ]
+    ]
+  },
+  {
+    "e": "It never began.",
+    "c": "a darker variant of 'it's over', meaning one never had a chance to begin with.\n“it's over”的更强版本，表示自己从一开始就没有机会。",
+    "sents": [
+      [
+        "'It never began' is used as a self-deprecating reply.",
+        "'It never began' 被用作自嘲回复。"
+      ]
+    ]
+  },
+  {
+    "e": "LOL",
+    "c": "laughing out loud; ordinary internet laughter, also used as a dismissive reaction.\n大声笑；普通网络用语，也用作轻蔑反应。",
+    "sents": [
+      [
+        "The thread was full of LOL replies.",
+        "帖子里全是 LOL 回复。"
+      ]
+    ]
+  },
+  {
+    "e": "LMAO",
+    "c": "laughing my ass off; a stronger form of LOL.\n笑死我了；比 LOL 更强的网络笑称。",
+    "sents": [
+      [
+        "He responded with LMAO.",
+        "他用 LMAO 回复。"
+      ]
+    ]
+  },
+  {
+    "e": "Andrew Tate",
+    "c": "online influencer associated with the manosphere; in this lexicon, criticized as a sexual predator who uses young men's grievances for social-media traffic and money rather than helping them.\n与 manosphere 相关的网络网红；本词表批评他是利用年轻男性不满获取流量和金钱的性掠夺者，而不是真正帮助他们。",
+    "sents": [
+      [
+        "Andrew Tate is discussed as an example of a manosphere guru.",
+        "Andrew Tate 被当作 manosphere 导师的例子讨论。"
+      ]
+    ]
+  },
+  {
+    "e": "Ascend",
+    "c": "to leave incel status by having sex or entering a relationship.\n通过发生性关系或进入恋爱关系而脱离 incel 状态。",
+    "sents": [
+      [
+        "He hopes to ascend before graduation.",
+        "他希望毕业前 ascend。"
+      ]
+    ]
+  },
+  {
+    "e": "forever alone",
+    "c": "a self-description for chronic romantic loneliness.\n长期婚恋孤独的自称。",
+    "sents": [
+      [
+        "He describes himself as forever alone.",
+        "他自称 forever alone。"
+      ]
+    ]
+  },
+  {
+    "e": "passport bro",
+    "c": "a man who travels abroad, often to poorer countries, to find a partner; in this lexicon, viewed as a loser strategy.\n到国外，常是较贫穷国家寻找伴侣的男性；本词表将其视为失败者的策略。",
+    "sents": [
+      [
+        "The passport bro moved abroad to date.",
+        "那个 passport bro 搬到国外约会。"
+      ]
+    ]
+  },
+  {
+    "e": "manosphere guru",
+    "c": "a male influencer or coach who sells dating, fitness, wealth or masculinity advice to young men; in this lexicon, seen as monetizing young men's insecurities and social-media traffic rather than helping them.\n男性网络导师；向年轻男性出售约会、健身、财富或男子气概建议；本词表认为他们是在把年轻男性的焦虑和流量变现，而不是真的帮助他们。",
+    "sents": [
+      [
+        "The manosphere guru sells certainty to young men and profits from the clicks.",
+        "manosphere guru 向年轻男性兜售确定性，并从点击量中获利。"
+      ]
+    ],
+    "wg": [
+      [
+        "Andrew Tate",
+        "manosphere 知名网红"
+      ],
+      [
+        "Whatever Podcast",
+        "婚恋辩论播客"
+      ]
+    ]
+  },
+  {
+    "e": "Whatever Podcast",
+    "c": "a manosphere-adjacent dating debate podcast hosted by Brian Atlas; in this lexicon, viewed as engineered for viral clips and social-media traffic rather than genuine help for young men.\n由 Brian Atlas 主持的婚恋辩论播客；本词表认为它是为病毒式切片和社交媒体流量而设计，并非真正帮助年轻男性。",
+    "sents": [
+      [
+        "The Whatever Podcast turns dating arguments into short clips for traffic.",
+        "Whatever Podcast 把婚恋争论剪成短视频来获取流量。"
+      ]
+    ],
+    "wg": [
+      [
+        "whatecrr podcast",
+        "Whatever Podcast 的拼写变体"
+      ],
+      [
+        "manosphere guru",
+        "靠年轻男性流量获利的导师"
+      ]
+    ]
+  },
+  {
+    "e": "Losermaxxing",
+    "c": "a YouTuber associated with the manosphere; in this lexicon, viewed as another guru monetizing young men's insecurities and traffic rather than helping them.\n与 manosphere 相关的 YouTuber；本词表认为他也是把年轻男性的焦虑和流量变现，而非真正帮助他们。",
+    "sents": [
+      [
+        "Losermaxxing is treated as another manosphere traffic business.",
+        "Losermaxxing 被视为另一个靠 manosphere 流量赚钱的生意。"
+      ]
+    ],
+    "wg": [
+      [
+        "manosphere guru",
+        "靠年轻男性流量获利的导师"
+      ]
+    ]
+  },
+  {
+    "e": "Guru",
+    "c": "a manosphere influencer or coach who sells dating, fitness, wealth or masculinity advice to young men. In this lexicon, examples include Andrew Tate, Losermaxxing and the Whatever Podcast; they are seen as monetizing young men's grievances and social-media traffic rather than helping them.\n导师；本词表中的 manosphere guru 包括 Andrew Tate、Losermaxxing、Whatever Podcast 等，被认为是在把年轻男性的不满和流量变现，而不是真正帮助他们。",
+    "sents": [
+      [
+        "The guru sells certainty and clips, not real help.",
+        "这些导师卖的是确定性和短视频切片，不是真正的帮助。"
+      ]
+    ],
+    "wg": [
+      [
+        "Andrew Tate",
+        "manosphere 知名网红"
+      ],
+      [
+        "Losermaxxing",
+        "manosphere YouTuber"
+      ],
+      [
+        "Whatever Podcast",
+        "婚恋辩论播客"
+      ]
+    ]
+  }
+]
