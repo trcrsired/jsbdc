@@ -5231,7 +5231,9 @@ const handleAction = (action, element, event) => {
         state.previewReturnScroll = $('#view')?.scrollTop ?? 0;
         state.previewWord = word;
         go('preview');
-        speakWord(word, currentLanguage());
+        if (settings.autoPlayVoice) {
+          speakWord(word, currentLanguage());
+        }
       }
       break;
     }
@@ -5284,14 +5286,18 @@ const handleAction = (action, element, event) => {
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-      speakWord(state.exam.words[state.exam.index], currentLanguage());
+      if (settings.autoPlayVoice) {
+        speakWord(state.exam.words[state.exam.index], currentLanguage());
+      }
       break;
     case 'exam-dont-know':
       state.exam = { ...state.exam, revealed: true, dontKnow: true };
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-      speakWord(state.exam.words[state.exam.index], currentLanguage());
+      if (settings.autoPlayVoice) {
+        speakWord(state.exam.words[state.exam.index], currentLanguage());
+      }
       break;
     case 'exam-next':
     case 'exam-wrong':
