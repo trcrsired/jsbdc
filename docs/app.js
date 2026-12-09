@@ -3733,7 +3733,7 @@ const renderExam = () => {
                   language,
                 )}">${esc(word)}</h1>
                 ${
-                  kanaExam
+                  kanaExam || !exam.revealed
                     ? ''
                     : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
                         t('review.play'),
