@@ -309,8 +309,10 @@ const STRINGS = {
     'review.right': '正确',
     'preview.title': '单词预览',
     'preview.return': '返回',
-    'preview.restoreKnown': '取消熟词并恢复原状态',
-    'preview.restoreKnownSuccess': '已恢复原记忆状态',
+    'preview.restoreKnown': '恢复记忆等级',
+    'preview.restoreKnownSuccess': '已恢复记忆等级',
+    'preview.restoreKnownMessage': '将该单词恢复为之前的记忆等级？',
+    'preview.restoreKnownConfirm': '恢复',
     'exam.title': '词书测验',
     'exam.subtitle': '随机抽测 50 个单词',
     'exam.menu': '词书测验',
@@ -648,8 +650,10 @@ const STRINGS = {
     'review.right': 'Right',
     'preview.title': 'Word preview',
     'preview.return': 'Return',
-    'preview.restoreKnown': 'Remove known and restore previous state',
-    'preview.restoreKnownSuccess': 'Previous memory state restored',
+    'preview.restoreKnown': 'Restore memory level',
+    'preview.restoreKnownSuccess': 'Memory level restored',
+    'preview.restoreKnownMessage': 'Restore this word to its previous memory level?',
+    'preview.restoreKnownConfirm': 'Restore',
     'exam.title': 'Book exam',
     'exam.subtitle': '50 random words',
     'exam.menu': 'Book exam',
@@ -2302,6 +2306,13 @@ const restoreKnownWord = async (word) => {
     render();
     return;
   }
+  const confirmed = await confirmDialog({
+    title: t('preview.restoreKnown'),
+    message: t('preview.restoreKnownMessage'),
+    confirmText: t('preview.restoreKnownConfirm'),
+    danger: true,
+  });
+  if (!confirmed) return;
   state.busy = true;
   try {
     const record = { ...backup, english: word };
