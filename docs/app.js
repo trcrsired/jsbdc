@@ -38,7 +38,13 @@ const examWordCount = (total) => {
 };
 const EXAM_SECONDS_PER_WORD = 12;
 const examTimeLimitMs = (count) => Math.max(0, Number(count) || 0) * EXAM_SECONDS_PER_WORD * 1000;
-const EXAM_FAILED_LEVEL = ACHIEVEMENT_LEVEL - 1;
+const FAILED_BOOK_ID = 72;
+const FAILED_BOOK = {
+  id: FAILED_BOOK_ID,
+  name: 'Failed Words',
+  count: 0,
+  failedBook: true,
+};
 const DICT_GROUP_COUNT = 10;
 const KANA_ROMAJI = {"あ":"a","ア":"a","い":"i","イ":"i","う":"u","ウ":"u","え":"e","エ":"e","お":"o","オ":"o","か":"ka","カ":"ka","き":"ki","キ":"ki","く":"ku","ク":"ku","け":"ke","ケ":"ke","こ":"ko","コ":"ko","さ":"sa","サ":"sa","し":"shi","シ":"shi","す":"su","ス":"su","せ":"se","セ":"se","そ":"so","ソ":"so","た":"ta","タ":"ta","ち":"chi","チ":"chi","つ":"tsu","ツ":"tsu","て":"te","テ":"te","と":"to","ト":"to","な":"na","ナ":"na","に":"ni","ニ":"ni","ぬ":"nu","ヌ":"nu","ね":"ne","ネ":"ne","の":"no","ノ":"no","は":"ha","ハ":"ha","ひ":"hi","ヒ":"hi","ふ":"fu","フ":"fu","へ":"he","ヘ":"he","ほ":"ho","ホ":"ho","ま":"ma","マ":"ma","み":"mi","ミ":"mi","む":"mu","ム":"mu","め":"me","メ":"me","も":"mo","モ":"mo","や":"ya","ヤ":"ya","ゆ":"yu","ユ":"yu","よ":"yo","ヨ":"yo","ら":"ra","ラ":"ra","り":"ri","リ":"ri","る":"ru","ル":"ru","れ":"re","レ":"re","ろ":"ro","ロ":"ro","わ":"wa","ワ":"wa","を":"wo","ヲ":"wo","ん":"n","ン":"n","が":"ga","ガ":"ga","ぎ":"gi","ギ":"gi","ぐ":"gu","グ":"gu","げ":"ge","ゲ":"ge","ご":"go","ゴ":"go","ざ":"za","ザ":"za","じ":"ji","ジ":"ji","ず":"zu","ズ":"zu","ぜ":"ze","ゼ":"ze","ぞ":"zo","ゾ":"zo","だ":"da","ダ":"da","ぢ":"ji","ヂ":"ji","づ":"zu","ヅ":"zu","で":"de","デ":"de","ど":"do","ド":"do","ば":"ba","バ":"ba","び":"bi","ビ":"bi","ぶ":"bu","ブ":"bu","べ":"be","ベ":"be","ぼ":"bo","ボ":"bo","ぱ":"pa","パ":"pa","ぴ":"pi","ピ":"pi","ぷ":"pu","プ":"pu","ぺ":"pe","ペ":"pe","ぽ":"po","ポ":"po","きゃ":"kya","キャ":"kya","きゅ":"kyu","キュ":"kyu","きょ":"kyo","キョ":"kyo","しゃ":"sha","シャ":"sha","しゅ":"shu","シュ":"shu","しょ":"sho","ショ":"sho","ちゃ":"cha","チャ":"cha","ちゅ":"chu","チュ":"chu","ちょ":"cho","チョ":"cho","にゃ":"nya","ニャ":"nya","にゅ":"nyu","ニュ":"nyu","にょ":"nyo","ニョ":"nyo","ひゃ":"hya","ヒャ":"hya","ひゅ":"hyu","ヒュ":"hyu","ひょ":"hyo","ヒョ":"hyo","みゃ":"mya","ミャ":"mya","みゅ":"myu","ミュ":"myu","みょ":"myo","ミョ":"myo","りゃ":"rya","リャ":"rya","りゅ":"ryu","リュ":"ryu","りょ":"ryo","リョ":"ryo","ぎゃ":"gya","ギャ":"gya","ぎゅ":"gyu","ギュ":"gyu","ぎょ":"gyo","ギョ":"gyo","じゃ":"ja","ジャ":"ja","じゅ":"ju","ジュ":"ju","じょ":"jo","ジョ":"jo","びゃ":"bya","ビャ":"bya","びゅ":"byu","ビュ":"byu","びょ":"byo","ビョ":"byo","ぴゃ":"pya","ピャ":"pya","ぴゅ":"pyu","ピュ":"pyu","ぴょ":"pyo","ピョ":"pyo"};
 
@@ -155,6 +161,7 @@ const DEFAULT_SETTINGS = {
   showSynonym: true,
   showSentence: true,
   confirmMarkKnown: true,
+  addExamFailsToBook: true,
   language: detectLanguage(),
   learnerLanguage: 'zh',
   theme: 'system',
@@ -169,6 +176,7 @@ const loadSettings = () => {
       ...saved,
       orderType: saved.orderType === 0 ? 0 : 1,
       autoPlayVoice: saved.autoPlayVoice !== false,
+      addExamFailsToBook: saved.addExamFailsToBook !== false,
       pronunciationEngine: saved.pronunciationEngine === 'youdao' ? 'youdao' : 'webtts',
       pronunciationType: saved.pronunciationType === 'uk' ? 'uk' : 'us',
       language: saved.language === 'zh' || saved.language === 'en' ? saved.language : detectLanguage(),
@@ -237,6 +245,8 @@ const STRINGS = {
     'menu.about': '关于',
     'menu.thanks': '感谢支持！',
     'empty.title': '无词可学，休息一下',
+    'failedBook.emptyTitle': '错题本是空的',
+    'failedBook.emptyText': '测验中答错的单词会出现在这里，方便集中复习。',
     'empty.text': '当前词库已经学完，去成绩页看看成果吧。',
     'loading.starting': '正在启动',
     'loading.books': '正在加载词库...',
@@ -329,7 +339,7 @@ const STRINGS = {
     'exam.introText':
       '从当前词书中随机抽取 {count} 个单词（不足则全部抽取），包括已经记住的单词，限时 {time}。全部答对，词书才算真正完成。',
     'exam.introNote':
-      '答错的单词记忆等级会降到 8，需要继续复习。时间到而未作答的单词不会降低记忆等级。测验结果也可以用来估算你已经认识多少单词。',
+      '答错的单词不会降低记忆等级；可在设置中决定是否加入“错题本”继续学习。时间到而未作答的单词同样不会降低记忆等级。测验结果也可以用来估算你已经认识多少单词。',
     'exam.start': '开始测验',
     'exam.startExam': '开始测验',
     'exam.retake': '重新测验',
@@ -352,7 +362,7 @@ const STRINGS = {
     'exam.resultSamplePassedText':
       '本次抽测全部通过，但词书中还有 {count} 个单词需要继续复习，全部达到最高等级后词书才算完成。',
     'exam.resultFailedText':
-      '有 {count} 个单词没有通过，已把它们的记忆等级降到 8。继续学习后再来测验吧。',
+      '有 {count} 个单词没有通过。它们不会降低记忆等级，继续学习后再来测验吧。',
     'exam.failedWords': '需要继续复习的单词',
     'exam.resultPassedBadge': '词书已完成',
     'exam.resultSampleBadge': '抽测通过',
@@ -498,6 +508,8 @@ const STRINGS = {
     'settings.autoPlayDesc': '显示新单词时自动朗读',
     'settings.markKnownConfirm': '加为熟词前确认',
     'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
+    'settings.addExamFails': '考试错词加入错题本',
+    'settings.addExamFailsDesc': '只把测验中答错的单词加入错题本',
     'settings.order': '单词学习排序方式',
     'settings.orderDesc': '切换后会重新生成学习队列',
     'settings.sequential': '顺序学习',
@@ -585,6 +597,8 @@ const STRINGS = {
     'menu.about': 'About',
     'menu.thanks': 'Thanks for your support!',
     'empty.title': 'Nothing left to learn',
+    'failedBook.emptyTitle': 'Failed Words is empty',
+    'failedBook.emptyText': 'Words marked wrong in exams will appear here for focused review.',
     'empty.text': 'You have finished this word book. Check your scores for the results.',
     'loading.starting': 'Starting',
     'loading.books': 'Loading word books...',
@@ -676,7 +690,7 @@ const STRINGS = {
     'exam.introText':
       '{count} words are drawn at random from the current book (or all words if the book is smaller), including words you have already learned. Time limit: {time}. You must pass every word for the book to count as finished.',
     'exam.introNote':
-      'Failed words drop to memory level 8 and need more review. Words left unanswered when time runs out are not penalized. The result also estimates how many words you know.',
+      'Wrong answers do not lower memory levels; you can choose in Settings whether they are added to Failed Words for more practice. Unanswered words after a timeout are not penalized either. The result also estimates how many words you know.',
     'exam.start': 'Start exam',
     'exam.startExam': 'Start exam',
     'exam.retake': 'Retake exam',
@@ -699,7 +713,7 @@ const STRINGS = {
     'exam.resultSamplePassedText':
       'You passed this sample, but {count} words in the book still need review before the book is finished.',
     'exam.resultFailedText':
-      '{count} words failed and have been moved back to memory level 8. Keep learning and try again.',
+      '{count} words failed. Their memory levels are unchanged; keep learning and try again.',
     'exam.failedWords': 'Words to keep reviewing',
     'exam.resultPassedBadge': 'Book completed',
     'exam.resultSampleBadge': 'Sample passed',
@@ -849,6 +863,8 @@ const STRINGS = {
     'settings.autoPlayDesc': 'Read new words aloud automatically',
     'settings.markKnownConfirm': 'Confirm before marking known',
     'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
+    'settings.addExamFails': 'Add exam failed words to Failed Words',
+    'settings.addExamFailsDesc': 'Only words marked wrong in exams go to the Failed Words book',
     'settings.order': 'Study order',
     'settings.orderDesc': 'Changing this rebuilds the study queue',
     'settings.sequential': 'Sequential',
@@ -949,6 +965,7 @@ const BOOK_NAMES = {
   66: { zh: '阿拉伯语 CEFR C2', en: 'Arabic CEFR C2' },
   67: { zh: '阿拉伯语 综合词汇', en: 'Arabic Vocabulary' },
   71: { zh: '男性空间', en: 'Manosphere' },
+  72: { zh: '错题本', en: 'Failed Words' },
 };
 
 const t = (key, params) => {
@@ -1072,8 +1089,23 @@ const fetchJson = async (path) => {
   }
 };
 
-const loadBooks = async () => fetchJson('data/books.json');
+const loadBooks = async () => {
+  const books = [...(await fetchJson('data/books.json'))];
+  const virtual = {
+    ...FAILED_BOOK,
+    count: failedWordList().length,
+  };
+  const manosphere = books.findIndex((book) => book.id === 71);
+  if (manosphere >= 0) {
+    books.splice(manosphere, 0, virtual);
+  } else {
+    books.push(virtual);
+  }
+  return books;
+};
+
 const loadRelation = async (bookId) => {
+  if (bookId === FAILED_BOOK_ID) return failedWordList();
   const data = await fetchJson(`data/relations/${bookId}.json`);
   return data.words;
 };
@@ -1571,6 +1603,7 @@ const state = {
   achievementQuery: '',
   previewReturnScroll: null,
   previewWord: null,
+  wordLanguages: null,
   importing: false,
   audioPack: {
     supported: Boolean(navigator.storage?.getDirectory),
@@ -1594,7 +1627,8 @@ let toastTimer = null;
 let examTimer = null;
 let updatePromptWorker = null;
 
-const currentLanguage = () => state.currentBook?.language ?? 'en';
+const currentLanguage = (word) =>
+  (word && state.wordLanguages?.get(word)) || state.currentBook?.language || 'en';
 
 
 /* ---------- OPFS 离线语音包 ---------- */
@@ -2015,6 +2049,31 @@ const removeKnownBackup = (word) => {
   writeKnownBackups(backups);
 };
 
+const FAILED_WORDS_KEY = 'jsbdc-failed-words';
+
+const readFailedWords = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(FAILED_WORDS_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+};
+
+const writeFailedWords = (records) => {
+  try {
+    localStorage.setItem(FAILED_WORDS_KEY, JSON.stringify(records));
+  } catch {
+    // ignore
+  }
+};
+
+const failedWordList = () =>
+  Object.values(readFailedWords())
+    .sort((left, right) => (right.failedAt || 0) - (left.failedAt || 0))
+    .map((record) => record.word)
+    .filter(Boolean);
+
 const createRecord = (english, now = Date.now()) => ({
   english,
   rememberLevel: 0,
@@ -2198,7 +2257,9 @@ const ensureQueue = async () => {
   state.queue = queue;
   persistQueue(state.currentBook.id, queue);
   resetReviewState();
-  void preloadGroups(state.queue, currentLanguage());
+  if (!state.currentBook.failedBook) {
+    void preloadGroups(state.queue, currentLanguage());
+  }
 };
 
 const resetQueue = async () => {
@@ -2353,35 +2414,6 @@ const restoreKnownWord = async (word) => {
   }
 };
 
-const applyExamFailures = async (failedWords) => {
-  const now = Date.now();
-  const dueStart = now - FORGET_TIME_POINTS[ACHIEVEMENT_LEVEL] - 1000;
-  const nextWords = { ...state.words };
-  const updates = [];
-
-  for (const english of failedWords) {
-    const existing = state.words[english];
-    if (!existing || existing.rememberLevel <= EXAM_FAILED_LEVEL) continue;
-    const record = {
-      ...existing,
-      rememberLevel: EXAM_FAILED_LEVEL,
-      startRememberingAt: Math.min(existing.startRememberingAt, dueStart),
-      lastRememberingAt: now,
-      isInTheWordBook: true,
-      notRememberCounter: existing.notRememberCounter + 1,
-    };
-    updates.push(record);
-    nextWords[english] = record;
-  }
-
-  if (!updates.length) return;
-  await storeBulkPut('userWords', updates);
-  state.words = nextWords;
-  state.details = null;
-  if (!isBookFinished()) state.promptShown = false;
-  await ensureQueue();
-  await updateTodayScore();
-};
 
 const clearRecords = async () => {
   if (state.busy) return;
@@ -2397,6 +2429,7 @@ const clearRecords = async () => {
     }));
     await storeBulkPut('userWords', updated);
     writeKnownBackups({});
+    writeFailedWords({});
     clearExamRecords();
     state.examRecords = {};
     state.details = null;
@@ -2438,10 +2471,20 @@ const loadBook = async (bookId, options = {}) => {
   render();
 
   try {
-    const relation = await loadRelation(bookId);
-    const bookEntries = book.dictionary
-      ? await fetchJson(`data/dictionary/${book.dictionary}.json`)
-      : null;
+    const failedRecords = book.failedBook ? readFailedWords() : null;
+    const relation = book.failedBook
+      ? Object.values(failedRecords)
+          .sort((left, right) => (right.failedAt || 0) - (left.failedAt || 0))
+          .map((record) => record.word)
+          .filter(Boolean)
+      : await loadRelation(bookId);
+    const bookEntries = book.failedBook
+      ? Object.values(failedRecords)
+          .filter((record) => record.entry)
+          .map((record) => [record.word, record.entry])
+      : book.dictionary
+        ? await fetchJson(`data/dictionary/${book.dictionary}.json`)
+        : null;
     const existing = await storeBulkGet('userWords', relation);
     const now = Date.now();
     const words = {};
@@ -2453,9 +2496,19 @@ const loadBook = async (bookId, options = {}) => {
     const { scores, todayScore } = await initScoresForBook(bookId, currentScore);
     const queue = readQueue(bookId).filter((word) => Boolean(words[word]));
 
-    state.currentBook = book;
-    state.bookEntries = bookEntries
-      ? new Map(bookEntries.map((entry) => [entry.e, entry]))
+    state.currentBook = book.failedBook ? { ...book, count: relation.length } : book;
+    state.bookEntries = book.failedBook
+      ? new Map(bookEntries)
+      : bookEntries
+        ? new Map(bookEntries.map((entry) => [entry.e, entry]))
+        : null;
+    state.wordLanguages = book.failedBook
+      ? new Map(
+          Object.values(failedRecords).map((record) => [
+            record.word,
+            record.language || 'en',
+          ]),
+        )
       : null;
     state.words = words;
     state.wordOrder = relation;
@@ -2464,7 +2517,8 @@ const loadBook = async (bookId, options = {}) => {
     state.scores = scores;
     state.todayScore = todayScore;
     state.currentScore = currentScore;
-    state.completedRatio = book.count > 0 ? (currentScore / book.count) * 100 : 0;
+    state.completedRatio =
+      state.currentBook.count > 0 ? (currentScore / state.currentBook.count) * 100 : 0;
     state.reviewMode = 'ask';
     state.markKnown = false;
     state.entry = null;
@@ -2513,6 +2567,7 @@ const loadBookDetails = async () => {
     const relations = await Promise.all(
       state.books.map(async (book) => {
         try {
+          if (book.failedBook) return failedWordList();
           return await loadRelation(book.id);
         } catch {
           return [];
@@ -2533,6 +2588,7 @@ const loadBookDetails = async () => {
       }
       return {
         ...book,
+        count: book.failedBook ? relations[index].length : book.count,
         learningCount,
         learnedCount,
         isCurrent: currentId === book.id,
@@ -2636,6 +2692,37 @@ const openExam = (bookId) => {
   return true;
 };
 
+const addExamFailsToFailedBook = async (failedWords) => {
+  if (!settings.addExamFailsToBook || !failedWords.length) return;
+  const book = state.currentBook;
+  const stored = readFailedWords();
+  const now = Date.now();
+  await Promise.all(
+    failedWords.map(async (word) => {
+      const language = currentLanguage(word);
+      let entry = state.bookEntries?.get(word) ?? null;
+      if (!entry) {
+        try {
+          entry = await getEntry(word, language);
+        } catch {
+          entry = null;
+        }
+      }
+      const existing = stored[word];
+      stored[word] = {
+        word,
+        bookId: book?.id ?? null,
+        language,
+        entry,
+        failedAt: now,
+        count: (existing?.count || 0) + 1,
+      };
+    }),
+  );
+  writeFailedWords(stored);
+  state.details = null;
+};
+
 const finishExam = async (results, timedOut = false) => {
   const exam = state.exam;
   if (exam.phase !== 'running') return;
@@ -2659,7 +2746,7 @@ const finishExam = async (results, timedOut = false) => {
 
   const failed = exam.words.filter((item) => results[item] === false);
   try {
-    await applyExamFailures(failed);
+    await addExamFailsToFailedBook(failed);
   } catch (error) {
     showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
   }
@@ -2779,7 +2866,7 @@ const maybeAutoPlay = () => {
   state.lastAutoPlayed = word;
   clearTimeout(state.autoPlayTimer);
   state.autoPlayTimer = setTimeout(() => {
-    speakWord(word, currentLanguage(), { silent: true });
+    speakWord(word, currentLanguage(word), { silent: true });
   }, 180);
 };
 
@@ -3122,6 +3209,16 @@ const renderEmpty = () => `
   </div>
 `;
 
+const renderFailedBookEmpty = () => `
+  <div class="review-scroll">
+    <div class="empty-state">
+      <img src="${asset('assets/book-library.webp')}" alt="" class="empty-state__image empty-state__image--small" />
+      <h2 class="empty-state__title">${esc(t('failedBook.emptyTitle'))}</h2>
+      <p class="empty-state__text">${esc(t('failedBook.emptyText'))}</p>
+    </div>
+  </div>
+`;
+
 const currentBookProgress = () => {
   let learning = 0;
   let learned = 0;
@@ -3142,7 +3239,7 @@ const renderReview = () => {
   const book = state.currentBook;
   if (!book) return renderSelectBook();
   const record = state.currentWord ? state.words[state.currentWord] : null;
-  const language = book.language ?? 'en';
+  const language = record ? currentLanguage(record.english) : book.language ?? 'en';
   const finished = isBookFinished();
   const passed = examPassed(book.id);
   const banner = finished && !passed && state.queue.length > 0;
@@ -3256,7 +3353,7 @@ const renderReview = () => {
   } else if (finished) {
     body = renderExamEmpty(passed);
   } else {
-    body = renderEmpty();
+    body = book.failedBook ? renderFailedBookEmpty() : renderEmpty();
   }
 
   return `
@@ -3399,7 +3496,7 @@ const renderWordPreview = () => {
   const word = state.previewWord;
   const record = word ? state.words[word] : null;
   if (!book || !record) return renderAchievement();
-  const language = book.language ?? 'en';
+  const language = currentLanguage(record.english);
   const knownBackup =
     record.rememberLevel === ACHIEVEMENT_LEVEL
       ? readKnownBackups()[record.english]
@@ -3701,7 +3798,7 @@ const renderExam = () => {
 
   if (exam.phase === 'running') {
     const word = exam.words[exam.index];
-    const language = book.language ?? 'en';
+    const language = currentLanguage(word);
     const passedCount = exam.words.reduce(
       (count, item) => count + (exam.results[item] ? 1 : 0),
       0,
@@ -4018,6 +4115,7 @@ const renderOption = () => `
       <h2 class="section-title">${esc(t('settings.learning'))}</h2>
       ${toggleRow(t('settings.autoPlay'), t('settings.autoPlayDesc'), 'autoPlayVoice')}
       ${toggleRow(t('settings.markKnownConfirm'), t('settings.markKnownConfirmDesc'), 'confirmMarkKnown')}
+      ${toggleRow(t('settings.addExamFails'), t('settings.addExamFailsDesc'), 'addExamFailsToBook')}
       <div class="setting-row setting-row--stack">
         <div>
           <h3 class="setting-row__title">${esc(t('settings.order'))}</h3>
@@ -4656,7 +4754,7 @@ const afterViewEnter = (view) => {
   } else if (view === 'score') {
     void refreshScores().then(render);
   } else if (view === 'preview') {
-    void ensureEntry(state.previewWord, currentLanguage());
+    void ensureEntry(state.previewWord, currentLanguage(state.previewWord));
   } else if (view === 'exam' && state.exam.phase === 'idle' && state.currentBook) {
     // 显示测验介绍
   }
@@ -5232,19 +5330,19 @@ const handleAction = (action, element, event) => {
         state.previewWord = word;
         go('preview');
         if (settings.autoPlayVoice) {
-          speakWord(word, currentLanguage());
+          speakWord(word, currentLanguage(word));
         }
       }
       break;
     }
     case 'know':
       state.reviewMode = 'judge';
-      void ensureEntry(state.currentWord, currentLanguage());
+      void ensureEntry(state.currentWord, currentLanguage(state.currentWord));
       render();
       break;
     case 'dont-know':
       state.reviewMode = 'next';
-      void ensureEntry(state.currentWord, currentLanguage());
+      void ensureEntry(state.currentWord, currentLanguage(state.currentWord));
       render();
       break;
     case 'next':
@@ -5267,7 +5365,7 @@ const handleAction = (action, element, event) => {
       } else if (state.view === 'exam' && state.exam?.phase === 'running') {
         word = state.exam.words[state.exam.index] ?? word;
       }
-      speakWord(word, currentLanguage());
+      speakWord(word, currentLanguage(word));
       break;
     }
     case 'speak':
@@ -5283,20 +5381,20 @@ const handleAction = (action, element, event) => {
       break;
     case 'exam-know':
       state.exam = { ...state.exam, revealed: true, dontKnow: false };
-      void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
+      void ensureEntry(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
       if (settings.autoPlayVoice) {
-        speakWord(state.exam.words[state.exam.index], currentLanguage());
+        speakWord(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
       }
       break;
     case 'exam-dont-know':
       state.exam = { ...state.exam, revealed: true, dontKnow: true };
-      void ensureEntry(state.exam.words[state.exam.index], currentLanguage());
+      void ensureEntry(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
       render();
       $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
       if (settings.autoPlayVoice) {
-        speakWord(state.exam.words[state.exam.index], currentLanguage());
+        speakWord(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
       }
       break;
     case 'exam-next':
