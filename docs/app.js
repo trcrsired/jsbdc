@@ -36,6 +36,8 @@ const examWordCount = (total) => {
   const blocks = Math.floor(words / EXAM_WORD_BLOCK) + (words % EXAM_WORD_BLOCK ? 1 : 0);
   return blocks * EXAM_WORD_PER_BLOCK;
 };
+const EXAM_SECONDS_PER_WORD = 12;
+const examTimeLimitMs = (count) => Math.max(0, Number(count) || 0) * EXAM_SECONDS_PER_WORD * 1000;
 const EXAM_FAILED_LEVEL = ACHIEVEMENT_LEVEL - 1;
 const DICT_GROUP_COUNT = 10;
 const KANA_ROMAJI = {"あ":"a","ア":"a","い":"i","イ":"i","う":"u","ウ":"u","え":"e","エ":"e","お":"o","オ":"o","か":"ka","カ":"ka","き":"ki","キ":"ki","く":"ku","ク":"ku","け":"ke","ケ":"ke","こ":"ko","コ":"ko","さ":"sa","サ":"sa","し":"shi","シ":"shi","す":"su","ス":"su","せ":"se","セ":"se","そ":"so","ソ":"so","た":"ta","タ":"ta","ち":"chi","チ":"chi","つ":"tsu","ツ":"tsu","て":"te","テ":"te","と":"to","ト":"to","な":"na","ナ":"na","に":"ni","ニ":"ni","ぬ":"nu","ヌ":"nu","ね":"ne","ネ":"ne","の":"no","ノ":"no","は":"ha","ハ":"ha","ひ":"hi","ヒ":"hi","ふ":"fu","フ":"fu","へ":"he","ヘ":"he","ほ":"ho","ホ":"ho","ま":"ma","マ":"ma","み":"mi","ミ":"mi","む":"mu","ム":"mu","め":"me","メ":"me","も":"mo","モ":"mo","や":"ya","ヤ":"ya","ゆ":"yu","ユ":"yu","よ":"yo","ヨ":"yo","ら":"ra","ラ":"ra","り":"ri","リ":"ri","る":"ru","ル":"ru","れ":"re","レ":"re","ろ":"ro","ロ":"ro","わ":"wa","ワ":"wa","を":"wo","ヲ":"wo","ん":"n","ン":"n","が":"ga","ガ":"ga","ぎ":"gi","ギ":"gi","ぐ":"gu","グ":"gu","げ":"ge","ゲ":"ge","ご":"go","ゴ":"go","ざ":"za","ザ":"za","じ":"ji","ジ":"ji","ず":"zu","ズ":"zu","ぜ":"ze","ゼ":"ze","ぞ":"zo","ゾ":"zo","だ":"da","ダ":"da","ぢ":"ji","ヂ":"ji","づ":"zu","ヅ":"zu","で":"de","デ":"de","ど":"do","ド":"do","ば":"ba","バ":"ba","び":"bi","ビ":"bi","ぶ":"bu","ブ":"bu","べ":"be","ベ":"be","ぼ":"bo","ボ":"bo","ぱ":"pa","パ":"pa","ぴ":"pi","ピ":"pi","ぷ":"pu","プ":"pu","ぺ":"pe","ペ":"pe","ぽ":"po","ポ":"po","きゃ":"kya","キャ":"kya","きゅ":"kyu","キュ":"kyu","きょ":"kyo","キョ":"kyo","しゃ":"sha","シャ":"sha","しゅ":"shu","シュ":"shu","しょ":"sho","ショ":"sho","ちゃ":"cha","チャ":"cha","ちゅ":"chu","チュ":"chu","ちょ":"cho","チョ":"cho","にゃ":"nya","ニャ":"nya","にゅ":"nyu","ニュ":"nyu","にょ":"nyo","ニョ":"nyo","ひゃ":"hya","ヒャ":"hya","ひゅ":"hyu","ヒュ":"hyu","ひょ":"hyo","ヒョ":"hyo","みゃ":"mya","ミャ":"mya","みゅ":"myu","ミュ":"myu","みょ":"myo","ミョ":"myo","りゃ":"rya","リャ":"rya","りゅ":"ryu","リュ":"ryu","りょ":"ryo","リョ":"ryo","ぎゃ":"gya","ギャ":"gya","ぎゅ":"gyu","ギュ":"gyu","ぎょ":"gyo","ギョ":"gyo","じゃ":"ja","ジャ":"ja","じゅ":"ju","ジュ":"ju","じょ":"jo","ジョ":"jo","びゃ":"bya","ビャ":"bya","びゅ":"byu","ビュ":"byu","びょ":"byo","ビョ":"byo","ぴゃ":"pya","ピャ":"pya","ぴゅ":"pyu","ピュ":"pyu","ぴょ":"pyo","ピョ":"pyo"};
@@ -321,15 +323,15 @@ const STRINGS = {
     'preview.restoreKnownMessage': '将该单词恢复为之前的记忆等级？',
     'preview.restoreKnownConfirm': '恢复',
     'exam.title': '词书测验',
-    'exam.subtitle': '随机抽测 50 个单词',
+    'exam.subtitle': '随机抽测单词',
     'exam.menu': '词书测验',
     'exam.introTitle': '完成词书测验',
     'exam.introText':
-      '从当前词书中随机抽取 50 个单词（不足 50 个则全部抽取），包括已经记住的单词。全部答对，词书才算真正完成。',
+      '从当前词书中随机抽取 {count} 个单词（不足则全部抽取），包括已经记住的单词，限时 {time}。全部答对，词书才算真正完成。',
     'exam.introNote':
-      '答错的单词记忆等级会降到 8，需要继续复习。测验结果也可以用来估算你已经认识多少单词。',
+      '答错的单词记忆等级会降到 8，需要继续复习。时间到而未作答的单词不会降低记忆等级。测验结果也可以用来估算你已经认识多少单词。',
     'exam.start': '开始测验',
-    'exam.startExam': '开始 50 词测验',
+    'exam.startExam': '开始测验',
     'exam.retake': '重新测验',
     'exam.backToReview': '返回学习',
     'exam.quitTitle': '退出测验',
@@ -359,6 +361,11 @@ const STRINGS = {
     'exam.resultEstimate': '估计认识 {count} 个单词',
     'exam.resultEstimateHint': '按随机抽测比例估算，本词书共 {count} 个单词',
     'exam.timeSpent': '用时 {time}',
+    'exam.timeUsedOfLimit': '用时 {used} / 限时 {limit}',
+    'exam.timeLeftTitle': '剩余时间',
+    'exam.timeUp': '时间到，测验未通过；未作答的单词不会降低记忆等级。',
+    'exam.resultTimedOutText': '时间到，测验未通过。未作答的 {count} 个单词不会降低记忆等级。',
+    'exam.unansweredCount': '未作答 {count} 个（不计为答错）',
     'exam.lastResult': '上次测验：通过 {passed} / {total}',
     'exam.estimate': '估计认识 {count} 个单词',
     'exam.entryTitle': '词书测验',
@@ -663,15 +670,15 @@ const STRINGS = {
     'preview.restoreKnownMessage': 'Restore this word to its previous memory level?',
     'preview.restoreKnownConfirm': 'Restore',
     'exam.title': 'Book exam',
-    'exam.subtitle': '50 random words',
+    'exam.subtitle': 'Random words',
     'exam.menu': 'Book exam',
     'exam.introTitle': 'Finish with an exam',
     'exam.introText':
-      '50 words are drawn at random from the current book (or all words if the book is smaller), including words you have already learned. You must pass every word for the book to count as finished.',
+      '{count} words are drawn at random from the current book (or all words if the book is smaller), including words you have already learned. Time limit: {time}. You must pass every word for the book to count as finished.',
     'exam.introNote':
-      'Failed words drop to memory level 8 and need more review. The result also estimates how many words you know.',
+      'Failed words drop to memory level 8 and need more review. Words left unanswered when time runs out are not penalized. The result also estimates how many words you know.',
     'exam.start': 'Start exam',
-    'exam.startExam': 'Start 50-word exam',
+    'exam.startExam': 'Start exam',
     'exam.retake': 'Retake exam',
     'exam.backToReview': 'Back to study',
     'exam.quitTitle': 'Quit exam',
@@ -701,6 +708,11 @@ const STRINGS = {
     'exam.resultEstimate': 'Estimated vocabulary: {count} words',
     'exam.resultEstimateHint': 'Estimated from the random sample; this book has {count} words.',
     'exam.timeSpent': 'Time: {time}',
+    'exam.timeUsedOfLimit': 'Time: {used} / limit {limit}',
+    'exam.timeLeftTitle': 'Time remaining',
+    'exam.timeUp': 'Time is up. The exam is not passed; unanswered words are not penalized.',
+    'exam.resultTimedOutText': 'Time is up, so the exam is not passed. The {count} unanswered words are not penalized.',
+    'exam.unansweredCount': '{count} unanswered (not counted as wrong)',
     'exam.lastResult': 'Last exam: {passed} / {total} passed',
     'exam.estimate': 'Estimated vocabulary: {count} words',
     'exam.entryTitle': 'Book exam',
@@ -2549,10 +2561,24 @@ const updateExamTimer = () => {
     stopExamTimer();
     return;
   }
-  const element = document.querySelector('[data-role="exam-timer"]');
-  if (!element) return;
   const startedAt = state.exam.startedAt || Date.now();
-  element.textContent = formatExamTime(Date.now() - startedAt);
+  const limitMs = state.exam.timeLimitMs || 0;
+  const remainingMs = Math.max(0, startedAt + limitMs - Date.now());
+  const element = document.querySelector('[data-role="exam-timer"]');
+  if (element) {
+    element.textContent = formatExamTime(Math.ceil(remainingMs / 1000) * 1000);
+  }
+  if (remainingMs <= 0 && !state.exam.timeoutHandled) {
+    state.exam = { ...state.exam, timeoutHandled: true };
+    void handleExamTimeout();
+  }
+};
+
+const handleExamTimeout = async () => {
+  const exam = state.exam;
+  if (exam.phase !== 'running' || exam.busy) return;
+  showToast(t('exam.timeUp'), 'error');
+  await finishExam(exam.results, true);
 };
 
 const stopExamTimer = () => {
@@ -2585,6 +2611,9 @@ const startExam = (bookId) => {
     busy: false,
     startedAt: Date.now(),
     durationMs: 0,
+    timeLimitMs: examTimeLimitMs(words.length),
+    timeoutHandled: false,
+    timedOut: false,
   };
   state.entry = null;
   state.entryWord = null;
@@ -2604,6 +2633,50 @@ const openExam = (bookId) => {
   }
   go('exam');
   return true;
+};
+
+const finishExam = async (results, timedOut = false) => {
+  const exam = state.exam;
+  if (exam.phase !== 'running') return;
+  stopExamTimer();
+  const durationMs = timedOut
+    ? exam.timeLimitMs || 0
+    : Math.min(
+        Date.now() - (exam.startedAt || Date.now()),
+        exam.timeLimitMs || Number.POSITIVE_INFINITY,
+      );
+  state.exam = {
+    ...exam,
+    results,
+    phase: 'finished',
+    busy: true,
+    durationMs,
+    timedOut,
+    timeoutHandled: true,
+  };
+  render();
+
+  const failed = exam.words.filter((item) => results[item] === false);
+  try {
+    await applyExamFailures(failed);
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  }
+
+  const passedCount = exam.words.filter((item) => results[item] === true).length;
+  const record = {
+    bookId: exam.bookId,
+    passed: !timedOut && passedCount === exam.words.length,
+    date: Date.now(),
+    total: exam.words.length,
+    passedCount,
+    timedOut,
+  };
+  state.examRecords = { ...state.examRecords, [String(exam.bookId)]: record };
+  writeExamRecord(record);
+  state.exam = { ...state.exam, busy: false };
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
 };
 
 const examAnswer = async (passed) => {
@@ -2629,35 +2702,7 @@ const examAnswer = async (passed) => {
     return;
   }
 
-  stopExamTimer();
-  state.exam = {
-    ...exam,
-    results,
-    phase: 'finished',
-    busy: true,
-    durationMs: Date.now() - (exam.startedAt || Date.now()),
-  };
-  render();
-
-  const failed = exam.words.filter((item) => results[item] === false);
-  try {
-    await applyExamFailures(failed);
-  } catch (error) {
-    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
-  }
-
-  const record = {
-    bookId: exam.bookId,
-    passed: failed.length === 0,
-    date: Date.now(),
-    total: exam.words.length,
-    passedCount: exam.words.length - failed.length,
-  };
-  state.examRecords = { ...state.examRecords, [String(exam.bookId)]: record };
-  writeExamRecord(record);
-  state.exam = { ...state.exam, busy: false };
-  render();
-  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  await finishExam(results, false);
 };
 
 const retakeExam = () => {
@@ -3647,6 +3692,10 @@ const renderExam = () => {
   const book = state.currentBook;
   if (!book) return renderSelectBook();
   const exam = state.exam;
+  const introCount = Math.min(
+    examWordCount(state.wordOrder.length),
+    state.wordOrder.length,
+  );
 
   if (exam.phase === 'running') {
     const word = exam.words[exam.index];
@@ -3655,7 +3704,10 @@ const renderExam = () => {
       (count, item) => count + (exam.results[item] ? 1 : 0),
       0,
     );
-    const elapsedMs = exam.startedAt ? Date.now() - exam.startedAt : exam.durationMs || 0;
+    const remainingMs = Math.max(
+      0,
+      (exam.startedAt || Date.now()) + (exam.timeLimitMs || 0) - Date.now(),
+    );
     const kanaExam = book.id === 41;
     return `
       <div class="review-page exam-running">
@@ -3666,8 +3718,10 @@ const renderExam = () => {
               <span>${esc(
                 t('exam.progress', { current: exam.index + 1, total: exam.words.length }),
               )}</span>
-              <span><span class="exam-timer" data-role="exam-timer">${esc(
-                formatExamTime(elapsedMs),
+              <span><span class="exam-timer" data-role="exam-timer" title="${esc(
+                t('exam.timeLeftTitle'),
+              )}" aria-label="${esc(t('exam.timeLeftTitle'))}">${esc(
+                formatExamTime(Math.ceil(remainingMs / 1000) * 1000),
               )}</span> · ${esc(t('exam.knownCount', { count: passedCount }))}</span>
             </div>
             <div class="exam-progress__track"><span class="exam-progress__fill" style="width:${
@@ -3759,8 +3813,17 @@ const renderExam = () => {
   if (exam.phase === 'finished') {
     const total = exam.words.length;
     const failedWords = exam.words.filter((word) => exam.results[word] === false);
-    const passedCount = total - failedWords.length;
-    const passed = total > 0 && failedWords.length === 0;
+    const unansweredWords = exam.words.filter(
+      (word) => exam.results[word] === undefined,
+    );
+    const passedCount = exam.words.filter(
+      (word) => exam.results[word] === true,
+    ).length;
+    const passed =
+      !exam.timedOut &&
+      total > 0 &&
+      failedWords.length === 0 &&
+      unansweredWords.length === 0;
     const learnedCount = state.wordOrder.reduce(
       (count, word) =>
         count + (state.words[word]?.rememberLevel === ACHIEVEMENT_LEVEL ? 1 : 0),
@@ -3801,14 +3864,30 @@ const renderExam = () => {
             t('exam.resultEstimateHint', { count: formatCount(book.count) }),
           )}</p>
           <p class="exam-result__hint">${esc(
-            t('exam.timeSpent', { time: formatExamTime(exam.durationMs || 0) }),
+            t('exam.timeUsedOfLimit', {
+              used: formatExamTime(exam.durationMs || 0),
+              limit: formatExamTime(exam.timeLimitMs || 0),
+            }),
           )}</p>
+          ${
+            unansweredWords.length
+              ? `<p class="exam-result__hint">${esc(
+                  t('exam.unansweredCount', {
+                    count: formatCount(unansweredWords.length),
+                  }),
+                )}</p>`
+              : ''
+          }
           <p class="exam-result__text">${esc(
-            passed
-              ? bookComplete
-                ? t('exam.resultPassedText')
-                : t('exam.resultSamplePassedText', { count: remaining })
-              : t('exam.resultFailedText', { count: failedWords.length }),
+            exam.timedOut
+              ? t('exam.resultTimedOutText', {
+                  count: formatCount(unansweredWords.length),
+                })
+              : passed
+                ? bookComplete
+                  ? t('exam.resultPassedText')
+                  : t('exam.resultSamplePassedText', { count: remaining })
+                : t('exam.resultFailedText', { count: failedWords.length }),
           )}</p>
           ${
             failedWords.length
@@ -3843,7 +3922,12 @@ const renderExam = () => {
       <div class="exam-intro">
         <div class="exam-intro__icon" aria-hidden="true">✓</div>
         <h2 class="exam-intro__title">${esc(t('exam.introTitle'))}</h2>
-        <p class="exam-intro__text">${esc(t('exam.introText'))}</p>
+        <p class="exam-intro__text">${esc(
+          t('exam.introText', {
+            count: formatCount(introCount),
+            time: formatExamTime(examTimeLimitMs(introCount)),
+          }),
+        )}</p>
         <p class="note exam-intro__note">${esc(t('exam.introNote'))}</p>
         ${
           record
