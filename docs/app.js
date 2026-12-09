@@ -238,6 +238,7 @@ const STRINGS = {
       '原版作者：DerekXu · 本版本为非官方个人重写版，仅用于学习与交流。学习记录与设置仅保存在本机浏览器中，不会上传。',
     'achievement.title': '学习成果',
     'achievement.tabs': '学习成果分类',
+    'achievement.tab.all': '全部',
     'achievement.tab.review': '待复习单词',
     'achievement.tab.learned': '学会的单词',
     'achievement.tab.learning': '在学的单词',
@@ -562,6 +563,7 @@ const STRINGS = {
       'Original author: DerekXu · This is an unofficial personal rewrite for learning and exchange. Study records and settings stay in this browser and are never uploaded.',
     'achievement.title': 'Progress',
     'achievement.tabs': 'Progress categories',
+    'achievement.tab.all': 'All',
     'achievement.tab.review': 'Due for review',
     'achievement.tab.learned': 'Learned',
     'achievement.tab.learning': 'Learning',
@@ -3257,6 +3259,9 @@ const renderAchievement = () => {
   if (!book) return renderSelectBook();
   const now = Date.now();
   const all = Object.values(state.words);
+  const allWords = state.wordOrder
+    .map((word) => state.words[word])
+    .filter(Boolean);
   const reviewWords = all
     .filter(
       (word) =>
@@ -3274,6 +3279,7 @@ const renderAchievement = () => {
     )
     .sort((left, right) => right.rememberLevel - left.rememberLevel);
   const tabs = [
+    { label: t('achievement.tab.all'), words: allWords },
     { label: t('achievement.tab.review'), words: reviewWords },
     { label: t('achievement.tab.learned'), words: learnedWords },
     { label: t('achievement.tab.learning'), words: learningWords },
@@ -3284,7 +3290,7 @@ const renderAchievement = () => {
   return `
     ${pageHeader(t('achievement.title'), bookName(book))}
     <div class="page">
-      <div class="segmented" role="tablist" aria-label="${esc(t('achievement.tabs'))}" style="margin-bottom:16px">
+      <div class="segmented segmented--progress" role="tablist" aria-label="${esc(t('achievement.tabs'))}" style="margin-bottom:16px">
         ${tabs
           .map(
             (tab, index) => `

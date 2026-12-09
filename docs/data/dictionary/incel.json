@@ -841,21 +841,41 @@
   },
   {
     "e": "It's over.",
-    "c": "a fatalistic incel phrase meaning one's romantic prospects are hopeless.\nincel 的宿命论短语，表示自己的婚恋前景毫无希望。",
+    "c": "a fatalistic incel phrase meaning one's romantic prospects are hopeless. It is commonly answered with 'It never began.', meaning the person never had a chance to begin with.\nincel 的宿命论短语，表示自己的婚恋前景毫无希望；常见的回复是“It never began.”（从未开始过），意为此人从一开始就没有机会。",
     "sents": [
       [
         "He posted 'It's over' after another rejection.",
         "又一次被拒绝后，他发了 'It's over'。"
       ]
+    ],
+    "wg": [
+      [
+        "It never began.",
+        "从未开始过"
+      ],
+      [
+        "blackpill",
+        "blackpill 世界观"
+      ]
     ]
   },
   {
     "e": "It never began.",
-    "c": "a darker variant of 'it's over', meaning one never had a chance to begin with.\n“it's over”的更强版本，表示自己从一开始就没有机会。",
+    "c": "a darker variant of 'It's over.' and a common reply to it, meaning one never had a chance to begin with.\n“It's over.”的更强版本，也是对其常见的回复，表示自己从一开始就没有机会。",
     "sents": [
       [
         "'It never began' is used as a self-deprecating reply.",
         "'It never began' 被用作自嘲回复。"
+      ]
+    ],
+    "wg": [
+      [
+        "It's over.",
+        "一切都完了"
+      ],
+      [
+        "blackpill",
+        "blackpill 世界观"
       ]
     ]
   },

@@ -92,6 +92,10 @@
 
 .word-list__row--button{width:100%;text-align:left}
 .word-list__row--button:active{background:var(--hover)}
+.segmented--progress .segmented__item{font-size:12px;line-height:1.2;padding:0 4px}
+@media (max-width:359px){
+  .segmented--progress .segmented__item{font-size:11px;padding:0 2px}
+}
 .preview-actions{grid-template-columns:1fr}
 @media (min-width:900px){
   .preview-actions{grid-template-columns:minmax(0,320px);justify-content:flex-end}
