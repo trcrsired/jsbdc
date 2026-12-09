@@ -1423,7 +1423,7 @@
   },
   {
     "e": "Pareto distribution",
-    "c": "Pareto distribution; a power-law distribution in which a small share of the population accounts for a large share of outcomes. In manosphere usage it represents the 80/20 rule in dating: roughly 80% of women are claimed to pursue the top 20% of men. This lexicon argues that the real dating market is even more concentrated than 80/20.\n帕累托分布；一种幂律分布，少数人口占据大部分结果。在男性空间语境中用来表示婚恋市场的 80/20 法则：据称约 80% 的女性追求前 20% 的男性。本词表认为真实婚恋市场比 80/20 更集中。",
+    "c": "Pareto distribution; a power-law distribution in which a small share of the population accounts for a large share of outcomes. In manosphere usage it represents the 80/20 rule in dating: roughly 80% of women are claimed to pursue the top 20% of men. This lexicon argues that the real dating market is even more concentrated than 80/20. A cited example is the Chinese matchmaking market, where some city events are said to run about one man to forty women even though men outnumber women in cities, especially at fertile ages; the entry attributes this not to a shortage of men but to women pursuing only the top 1% of men.\n帕累托分布；一种幂律分布，少数人口占据大部分结果。在男性空间语境中用来表示婚恋市场的 80/20 法则：据称约 80% 的女性追求前 20% 的男性。本词表认为真实婚恋市场比 80/20 更集中。一个例子是中国相亲市场：一些城市活动据说男女比例约为 1:40，尽管城市中男性更多，尤其在生育年龄段；该词条认为原因不是男性稀缺，而是女性只追求前 1% 的男性。",
     "sents": [
       [
         "The Pareto distribution is used to illustrate the 80/20 dating claim, which this lexicon says understates the real market.",
@@ -1442,6 +1442,10 @@
       [
         "SMV",
         "性市场价值"
+      ],
+      [
+        "matchmaking market",
+        "相亲市场"
       ],
       [
         "delusional",
@@ -1474,6 +1478,34 @@
       [
         "Pareto distribution",
         "帕累托分布"
+      ]
+    ]
+  },
+  {
+    "e": "matchmaking market",
+    "c": "matchmaking market; commercial or organized matchmaking events and agencies, especially in China. In this lexicon, the market is described as fraudulent: some city events are said to have ratios around one man to forty women, not because men are scarce—there are more men in cities, especially at fertile ages—but because the women there pursue only the top 1% of men. The entry argues that a man has a better chance of a proper deal through cold approach than through the matchmaking market.\n相亲市场；商业或组织化的相亲活动与婚介机构，尤其指中国。本词表称该市场是骗局：一些城市活动男女比例约为 1:40，并不是因为男性稀缺——城市中男性更多，尤其在生育年龄段——而是因为参加的女性只追求前 1% 的男性。该词条认为，男性通过冷接触（cold approach）比通过相亲市场更有可能得到公平的交易。",
+    "sents": [
+      [
+        "A man who cold approaches has a better chance of a proper deal than one who relies on the matchmaking market.",
+        "主动冷接触的男性，比依赖相亲市场的男性更有可能得到公平的交易。"
+      ]
+    ],
+    "wg": [
+      [
+        "Pareto distribution",
+        "帕累托分布"
+      ],
+      [
+        "cold approach",
+        "冷接触"
+      ],
+      [
+        "hypergamy",
+        "向上择偶"
+      ],
+      [
+        "delusional",
+        "妄想"
       ]
     ]
   }
