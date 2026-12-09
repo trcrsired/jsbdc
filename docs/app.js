@@ -4829,12 +4829,16 @@ const handleAction = (action, element, event) => {
     case 'mark-known':
       void handleMarkKnown();
       break;
-    case 'play-word':
-      speakWord(
-        state.view === 'preview' ? state.previewWord : state.currentWord,
-        currentLanguage(),
-      );
+    case 'play-word': {
+      let word = state.currentWord;
+      if (state.view === 'preview') {
+        word = state.previewWord;
+      } else if (state.view === 'exam' && state.exam?.phase === 'running') {
+        word = state.exam.words[state.exam.index] ?? word;
+      }
+      speakWord(word, currentLanguage());
       break;
+    }
     case 'speak':
       speakText(element.dataset.text, element.dataset.lang || 'en');
       break;
