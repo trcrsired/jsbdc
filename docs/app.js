@@ -2922,21 +2922,7 @@ const renderReview = () => {
     <div class="review-page">
       <header class="review-header">
         <div class="review-header__main">
-          <div>
-            <p class="review-header__book">${esc(bookName(book))}</p>
-            ${
-              record
-                ? `<div class="review-header__meta">
-                    <span class="pill ${
-                      record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL
-                        ? 'pill--success'
-                        : ''
-                    }">${esc(reviewStatus(record))}</span>
-                    <span class="review-header__level">${esc(reviewLevel(record))}</span>
-                  </div>`
-                : ''
-            }
-          </div>
+          <p class="review-header__book">${esc(bookName(book))}</p>
           <div class="review-header__tools">
             <span class="review-header__queue">${esc(
               t('review.queue', { count: state.queue.length }),
@@ -2948,6 +2934,16 @@ const renderReview = () => {
         </div>
         <div class="review-progress">
           <div class="review-progress__stats">
+            ${
+              record
+                ? `<span class="pill ${
+                    record.isInTheWordBook && record.rememberLevel === ACHIEVEMENT_LEVEL
+                      ? 'pill--success'
+                      : ''
+                  }">${esc(reviewStatus(record))}</span>
+                  <span class="review-header__level">${esc(reviewLevel(record))}</span>`
+                : ''
+            }
             <span class="review-progress__stat">
               <span class="review-progress__dot review-progress__dot--learning"></span>
               ${esc(t('review.progressLearning', { count: formatCount(progress.learning) }))}

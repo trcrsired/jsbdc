@@ -24,7 +24,7 @@
 /* ---------- Review progress and selectable text ---------- */
 .review-header{flex-direction:column;align-items:stretch;gap:0}
 .review-header__main{justify-content:space-between;align-items:flex-start;gap:12px;display:flex}
-.review-progress{margin-top:10px}
+.review-progress{margin-top:8px}
 .review-progress__stats{color:var(--muted);font-variant-numeric:tabular-nums;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:11px;display:flex}
 .review-progress__stat{align-items:center;gap:6px;display:inline-flex}
 .review-progress__dot{background:var(--accent);border-radius:50%;flex:none;width:7px;height:7px}
@@ -76,3 +76,13 @@
 .menu-item__glyph{flex:none}
 .menu-separator{border-top:1px solid var(--divider);margin:6px 8px}
 :root[data-theme=light] .menu-item__image{filter:invert();opacity:.78}
+
+.review-progress__stats{gap:4px 12px}
+.review-progress .pill{min-height:20px;padding:0 8px;font-size:10px}
+.review-progress .review-header__level{font-size:11px}
+
+@media (max-width:359px){
+  .review-progress__stats{gap:4px 7px}
+  .review-progress .pill{padding:0 6px}
+  .review-progress .review-header__level{font-size:10px}
+}
