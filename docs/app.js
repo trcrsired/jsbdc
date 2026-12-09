@@ -3990,7 +3990,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">39,207</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">39,210</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
