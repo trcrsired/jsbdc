@@ -857,6 +857,7 @@ const BOOK_NAMES = {
   65: { zh: '阿拉伯语 CEFR C1', en: 'Arabic CEFR C1' },
   66: { zh: '阿拉伯语 CEFR C2', en: 'Arabic CEFR C2' },
   67: { zh: '阿拉伯语 综合词汇', en: 'Arabic Vocabulary' },
+  71: { zh: 'Incel / Manosphere 词汇', en: 'Incel / Manosphere Vocabulary' },
 };
 
 const t = (key, params) => {
