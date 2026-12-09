@@ -145,6 +145,7 @@ const DEFAULT_SETTINGS = {
   showWordGroup: true,
   showSynonym: true,
   showSentence: true,
+  confirmMarkKnown: true,
   language: detectLanguage(),
   learnerLanguage: 'zh',
   theme: 'system',
@@ -308,6 +309,8 @@ const STRINGS = {
     'review.right': '正确',
     'preview.title': '单词预览',
     'preview.return': '返回',
+    'preview.restoreKnown': '取消熟词并恢复原状态',
+    'preview.restoreKnownSuccess': '已恢复原记忆状态',
     'exam.title': '词书测验',
     'exam.subtitle': '随机抽测 50 个单词',
     'exam.menu': '词书测验',
@@ -476,6 +479,8 @@ const STRINGS = {
     'settings.learning': '学习',
     'settings.autoPlay': '自动发音',
     'settings.autoPlayDesc': '显示新单词时自动朗读',
+    'settings.markKnownConfirm': '加为熟词前确认',
+    'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
     'settings.order': '单词学习排序方式',
     'settings.orderDesc': '切换后会重新生成学习队列',
     'settings.sequential': '顺序学习',
@@ -643,6 +648,8 @@ const STRINGS = {
     'review.right': 'Right',
     'preview.title': 'Word preview',
     'preview.return': 'Return',
+    'preview.restoreKnown': 'Remove known and restore previous state',
+    'preview.restoreKnownSuccess': 'Previous memory state restored',
     'exam.title': 'Book exam',
     'exam.subtitle': '50 random words',
     'exam.menu': 'Book exam',
@@ -815,6 +822,8 @@ const STRINGS = {
     'settings.learning': 'Learning',
     'settings.autoPlay': 'Auto-play pronunciation',
     'settings.autoPlayDesc': 'Read new words aloud automatically',
+    'settings.markKnownConfirm': 'Confirm before marking known',
+    'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
     'settings.order': 'Study order',
     'settings.orderDesc': 'Changing this rebuilds the study queue',
     'settings.sequential': 'Sequential',
@@ -1939,6 +1948,47 @@ const clearAudioPacks = async () => {
 };
 
 
+const KNOWN_BACKUP_KEY = 'jsbdc-known-backups';
+
+const readKnownBackups = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(KNOWN_BACKUP_KEY) || '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+};
+
+const writeKnownBackups = (backups) => {
+  try {
+    localStorage.setItem(KNOWN_BACKUP_KEY, JSON.stringify(backups));
+  } catch {
+    // ignore
+  }
+};
+
+const saveKnownBackup = (word, record) => {
+  const backups = readKnownBackups();
+  if (backups[word]) return;
+  backups[word] = {
+    rememberLevel: record.rememberLevel,
+    rememberTimes: record.rememberTimes,
+    startRememberingAt: record.startRememberingAt,
+    lastRememberingAt: record.lastRememberingAt,
+    isInTheWordBook: record.isInTheWordBook,
+    rememberCounter: record.rememberCounter,
+    notRememberCounter: record.notRememberCounter,
+  };
+  writeKnownBackups(backups);
+};
+
+const removeKnownBackup = (word) => {
+  const backups = readKnownBackups();
+  if (!backups[word]) return;
+  delete backups[word];
+  writeKnownBackups(backups);
+};
+
 const createRecord = (english, now = Date.now()) => ({
   english,
   rememberLevel: 0,
@@ -2215,6 +2265,10 @@ const completeRememberWord = async () => {
     const record = { ...state.words[word] };
     const rest = state.queue.slice(1);
 
+    if (record.rememberLevel !== ACHIEVEMENT_LEVEL) {
+      saveKnownBackup(word, record);
+    }
+
     if (!record.isInTheWordBook) {
       record.isInTheWordBook = true;
       record.startRememberingAt = Date.now();
@@ -2236,6 +2290,33 @@ const completeRememberWord = async () => {
     state.busy = false;
     render();
     setTimeout(maybePromptExam, 60);
+  }
+};
+
+const restoreKnownWord = async (word) => {
+  if (!word || state.busy) return;
+  const backup = readKnownBackups()[word];
+  if (!backup) return;
+  if (state.words[word]?.rememberLevel !== ACHIEVEMENT_LEVEL) {
+    removeKnownBackup(word);
+    render();
+    return;
+  }
+  state.busy = true;
+  try {
+    const record = { ...backup, english: word };
+    await storePut('userWords', record);
+    state.words = { ...state.words, [word]: record };
+    removeKnownBackup(word);
+    state.details = null;
+    await updateTodayScore();
+    await ensureQueue();
+    showToast(t('preview.restoreKnownSuccess'), 'success');
+  } catch (error) {
+    showToast(error instanceof Error ? error.message : t('loading.saveFailed'), 'error');
+  } finally {
+    state.busy = false;
+    render();
   }
 };
 
@@ -2282,6 +2363,7 @@ const clearRecords = async () => {
       rememberTimes: 0,
     }));
     await storeBulkPut('userWords', updated);
+    writeKnownBackups({});
     clearExamRecords();
     state.examRecords = {};
     state.details = null;
@@ -3045,17 +3127,17 @@ const renderReview = () => {
                   <img src="${asset('assets/nav-next.webp')}" alt="" />
                   <span>${esc(t('review.next'))}</span>
                 </button>`
-              : `<div class="review-known-row">
-                  <div>
+              : `<button type="button" class="review-known-row" data-action="mark-known" ${
+                  state.busy ? 'disabled' : ''
+                }>
+                  <span class="review-known-row__body">
                     <span class="review-known-row__title">${esc(t('review.addKnown'))}</span>
                     <span class="review-known-row__hint">${esc(t('review.markKnownHint'))}</span>
-                  </div>
-                  <button type="button" class="toggle ${
+                  </span>
+                  <span class="toggle ${
                     state.markKnown ? 'is-on' : ''
-                  }" role="switch" aria-checked="${state.markKnown}" aria-label="${esc(
-                    t('review.addKnown'),
-                  )}" data-action="mark-known"><span class="toggle__thumb"></span></button>
-                </div>
+                  }" role="switch" aria-checked="${state.markKnown}"><span class="toggle__thumb"></span></span>
+                </button>
                 <button type="button" class="review-choice" data-action="wrong" ${
                   state.busy ? 'disabled' : ''
                 }>
@@ -3218,6 +3300,10 @@ const renderWordPreview = () => {
   const record = word ? state.words[word] : null;
   if (!book || !record) return renderAchievement();
   const language = book.language ?? 'en';
+  const knownBackup =
+    record.rememberLevel === ACHIEVEMENT_LEVEL
+      ? readKnownBackups()[record.english]
+      : null;
   return `
     <div class="review-page">
       <header class="review-header">
@@ -3254,6 +3340,15 @@ const renderWordPreview = () => {
         </div>
       </div>
       <div class="review-actions preview-actions">
+        ${
+          knownBackup
+            ? `<button type="button" class="button button--ghost button--block" data-action="restore-known" data-word="${esc(
+                record.english,
+              )}" ${state.busy ? 'disabled' : ''}>${esc(
+                t('preview.restoreKnown'),
+              )}</button>`
+            : ''
+        }
         <button type="button" class="button button--ghost button--block" data-action="back">${esc(
           t('preview.return'),
         )}</button>
@@ -3392,6 +3487,7 @@ const renderAchievement = () => {
     ? allWords.filter((word) => word.english.toLowerCase().includes(query))
     : active.words;
   const shown = listWords.slice(0, 300);
+  const knownBackups = readKnownBackups();
 
   return `
     ${pageHeader(t('achievement.title'), bookName(book))}
@@ -3442,12 +3538,23 @@ const renderAchievement = () => {
                 ${shown
                   .map(
                     (word) => `
-                  <button type="button" class="word-list__row word-list__row--button" data-action="preview-word" data-word="${esc(
-                    word.english,
-                  )}">
-                    <span class="word-list__english">${esc(word.english)}</span>
-                    <span class="word-list__level">${word.rememberLevel}</span>
-                  </button>`,
+                  <div class="word-list__row">
+                    <button type="button" class="word-list__main word-list__row--button" data-action="preview-word" data-word="${esc(
+                      word.english,
+                    )}">
+                      <span class="word-list__english">${esc(word.english)}</span>
+                      <span class="word-list__level">${word.rememberLevel}</span>
+                    </button>
+                    ${
+                      knownBackups[word.english] && word.rememberLevel === ACHIEVEMENT_LEVEL
+                        ? `<button type="button" class="word-list__restore" data-action="restore-known" data-word="${esc(
+                            word.english,
+                          )}" aria-label="${esc(
+                            t('preview.restoreKnown'),
+                          )}" title="${esc(t('preview.restoreKnown'))}">↺</button>`
+                        : ''
+                    }
+                  </div>`,
                   )
                   .join('')}
               </div>`
@@ -3721,6 +3828,7 @@ const renderOption = () => `
     <section class="settings-section">
       <h2 class="section-title">${esc(t('settings.learning'))}</h2>
       ${toggleRow(t('settings.autoPlay'), t('settings.autoPlayDesc'), 'autoPlayVoice')}
+      ${toggleRow(t('settings.markKnownConfirm'), t('settings.markKnownConfirmDesc'), 'confirmMarkKnown')}
       <div class="setting-row setting-row--stack">
         <div>
           <h3 class="setting-row__title">${esc(t('settings.order'))}</h3>
@@ -4835,15 +4943,17 @@ const chooseBook = async (bookId) => {
 
 const handleMarkKnown = async () => {
   if (!state.currentWord || state.busy) return;
-  const confirmed = await confirmDialog({
-    title: t('review.addKnown'),
-    message: t('review.addKnownMessage'),
-    confirmText: t('review.addKnown'),
-  });
-  if (!confirmed) {
-    state.markKnown = false;
-    render();
-    return;
+  if (settings.confirmMarkKnown) {
+    const confirmed = await confirmDialog({
+      title: t('review.addKnown'),
+      message: t('review.addKnownMessage'),
+      confirmText: t('review.addKnown'),
+    });
+    if (!confirmed) {
+      state.markKnown = false;
+      render();
+      return;
+    }
   }
   state.markKnown = true;
   render();
@@ -4932,6 +5042,9 @@ const handleAction = (action, element, event) => {
       break;
     case 'mark-known':
       void handleMarkKnown();
+      break;
+    case 'restore-known':
+      void restoreKnownWord(element.dataset.word);
       break;
     case 'play-word': {
       let word = state.currentWord;
