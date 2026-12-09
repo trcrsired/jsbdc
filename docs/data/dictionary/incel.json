@@ -1902,5 +1902,61 @@
         "人口崩溃"
       ]
     ]
+  },
+  {
+    "e": "fakecel",
+    "c": "fakecel; someone who claims to be an incel but is judged not to meet the community's definition—often because they have had sex or a relationship, or are considered too attractive or socially successful. In incels.is and other incel communities, users accuse each other of being fakecels and argue that large numbers of fakecels claim incel identity, which dilutes the label and the community's credibility. The term is used for gatekeeping.\n假 incel；自称 incel 但被社区认为不符合定义的人——通常因为有过性经历或恋爱关系，或被认为外貌、社交条件太好。在 incels.is 等 incel 社区中，用户互相指责对方是 fakecel，并称大量 fakecel 冒充 incel 身份，稀释了这个标签和社区的可信度。该词用于身份门槛审查。",
+    "sents": [
+      [
+        "Users on incels.is frequently accuse each other of being fakecels.",
+        "incels.is 上的用户经常互相指责对方是 fakecel。"
+      ]
+    ],
+    "wg": [
+      [
+        "truecel",
+        "真 incel"
+      ],
+      [
+        "incel",
+        "非自愿独居者"
+      ],
+      [
+        "volcel",
+        "自愿独居者"
+      ],
+      [
+        "incels.is",
+        "incel 论坛"
+      ]
+    ]
+  },
+  {
+    "e": "truecel",
+    "c": "truecel; an incel who is considered to meet the community's strictest definition—typically never having had sex or a relationship despite genuine attempts, and without obvious voluntary reasons. In incel communities, truecel is the opposite of fakecel and is used to rank who is genuinely involuntarily celibate.\n真 incel；被认为符合社区最严格定义的 incel——通常是从未有过性经历或恋爱关系、确实尝试过，且没有明显的自愿因素。在 incel 社区中，truecel 与 fakecel 相对，用来区分谁才是真正的非自愿独居者。",
+    "sents": [
+      [
+        "Only members judged to meet the strictest criteria are called truecels.",
+        "只有被认为符合最严格标准的成员才被称为 truecel。"
+      ]
+    ],
+    "wg": [
+      [
+        "fakecel",
+        "假 incel"
+      ],
+      [
+        "incel",
+        "非自愿独居者"
+      ],
+      [
+        "volcel",
+        "自愿独居者"
+      ],
+      [
+        "blackpill",
+        "blackpill 世界观"
+      ]
+    ]
   }
 ]
