@@ -217,7 +217,7 @@ const vibrationSupported = () =>
 const vibratePenalty = () => {
   if (!settings.vibrateOnFail || !vibrationSupported()) return;
   try {
-    navigator.vibrate([40, 30, 60]);
+    navigator.vibrate([500, 200, 500, 200, 700]);
   } catch {
     // ignore devices that reject vibration
   }
@@ -530,7 +530,7 @@ const STRINGS = {
     'settings.markKnownConfirm': '加为熟词前确认',
     'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
     'settings.vibrateOnFail': '答错震动',
-    'settings.vibrateOnFailDesc': '点“不认识”或“错误”时震动一下作为惩罚提醒（仅支持振动的设备）',
+    'settings.vibrateOnFailDesc': '点“不认识”或“错误”时长时间震动作为惩罚提醒（仅支持振动的设备）',
     'settings.failedWordsMode': '错题本收录',
     'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
     'settings.failedWordsModeOff': '关闭',
@@ -890,7 +890,7 @@ const STRINGS = {
     'settings.markKnownConfirm': 'Confirm before marking known',
     'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
     'settings.vibrateOnFail': 'Vibrate on mistakes',
-    'settings.vibrateOnFailDesc': 'Vibrate as a penalty when you choose “Don’t know” or “Wrong” (supported devices only)',
+    'settings.vibrateOnFailDesc': 'A long, unpleasant vibration when you choose “Don’t know” or “Wrong” (supported devices only)',
     'settings.failedWordsMode': 'Failed Words collection',
     'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
     'settings.failedWordsModeOff': 'Off',
