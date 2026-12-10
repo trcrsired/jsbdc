@@ -3901,6 +3901,33 @@ const renderAchievement = () => {
           .join('')}
       </div>
       <div class="word-list">
+        ${
+          totalPages > 1
+            ? `<nav class="pager" data-pages="${totalPages}" aria-label="${esc(
+                t('achievement.pagination'),
+              )}">
+                <button type="button" class="pager__button" data-action="achievement-page" data-page="prev" ${
+                  page <= 1 ? 'disabled' : ''
+                }>${esc(t('achievement.pagePrev'))}</button>
+                <label class="pager__jump">
+                  <input
+                    class="pager__input"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="${totalPages}"
+                    value="${page}"
+                    data-role="achievement-page-input"
+                    aria-label="${esc(t('achievement.pageJump'))}"
+                  />
+                  <span class="pager__total">/ ${formatCount(totalPages)}</span>
+                </label>
+                <button type="button" class="pager__button" data-action="achievement-page" data-page="next" ${
+                  page >= totalPages ? 'disabled' : ''
+                }>${esc(t('achievement.pageNext'))}</button>
+              </nav>`
+            : ''
+        }
         <div class="word-list__head"><span>${esc(
           t('achievement.total', { count: formatCount(listWords.length) }),
         )}</span><span>${esc(t('achievement.level'))}</span></div>
@@ -3933,33 +3960,6 @@ const renderAchievement = () => {
                   )
                   .join('')}
               </div>`
-        }
-        ${
-          totalPages > 1
-            ? `<nav class="pager" data-pages="${totalPages}" aria-label="${esc(
-                t('achievement.pagination'),
-              )}">
-                <button type="button" class="pager__button" data-action="achievement-page" data-page="prev" ${
-                  page <= 1 ? 'disabled' : ''
-                }>${esc(t('achievement.pagePrev'))}</button>
-                <label class="pager__jump">
-                  <input
-                    class="pager__input"
-                    type="number"
-                    inputmode="numeric"
-                    min="1"
-                    max="${totalPages}"
-                    value="${page}"
-                    data-role="achievement-page-input"
-                    aria-label="${esc(t('achievement.pageJump'))}"
-                  />
-                  <span class="pager__total">/ ${formatCount(totalPages)}</span>
-                </label>
-                <button type="button" class="pager__button" data-action="achievement-page" data-page="next" ${
-                  page >= totalPages ? 'disabled' : ''
-                }>${esc(t('achievement.pageNext'))}</button>
-              </nav>`
-            : ''
         }
       </div>
       ${

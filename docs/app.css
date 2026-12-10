@@ -9,7 +9,7 @@
 .page-header__subtitle{letter-spacing:.01em}
 .view-error{padding:48px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
 .view-error .button{margin-top:16px}
-.pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:16px 0 4px}
+.pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 0 12px}
 .pager__button{border:1px solid var(--border);background:var(--card);min-height:38px;border-radius:12px;padding:0 12px;color:var(--fg-soft);font-size:13px}
 .pager__button:active{background:var(--hover-strong)}
 .pager__button:disabled{opacity:.35}
