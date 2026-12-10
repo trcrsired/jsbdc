@@ -597,8 +597,8 @@ const STRINGS = {
     'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
     'settings.vibrateOnFail': '答错震动',
     'settings.vibrateOnFailDesc': '点“不认识”或“错误”时连续震动约 3.4 秒作为惩罚提醒（仅支持振动的设备）',
-    'settings.limitRetryRounds': '答错循环上限（10 轮）',
-    'settings.limitRetryRoundsDesc': '开启：同一个词答错最多重复 10 轮后停止循环，避免卡住；关闭：恢复原版算法，答错后立即插回队列，可能一直循环。只影响学习队列，不影响测验',
+    'settings.limitRetryRounds': '连续答错循环上限（10 轮）',
+    'settings.limitRetryRoundsDesc': '开启：同一个词在连续的小循环中最多重复 10 轮后暂停，避免卡住；间隔足够久或答对后重新计数。关闭：恢复原版算法，答错后立即插回队列，可能一直循环。只影响学习队列，不影响测验',
     'settings.failedWordsMode': '错题本收录',
     'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
     'settings.failedWordsModeOff': '关闭',
@@ -962,8 +962,8 @@ const STRINGS = {
     'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
     'settings.vibrateOnFail': 'Vibrate on mistakes',
     'settings.vibrateOnFailDesc': 'An unpleasant ~3.4-second vibration when you choose “Don’t know” or “Wrong” (supported devices only)',
-    'settings.limitRetryRounds': 'Missed-word loop cap (10 rounds)',
-    'settings.limitRetryRoundsDesc': 'On: a missed word stops looping after 10 rounds so it cannot trap the queue. Off: original Jsbdc algorithm — missed words are reinserted immediately and may loop forever. Affects the study queue only, never exams',
+    'settings.limitRetryRounds': 'Consecutive loop cap (10 rounds)',
+    'settings.limitRetryRoundsDesc': 'On: a word in a tight repeat loop pauses after 10 consecutive rounds; a long gap or a correct recall starts the count over. Off: original Jsbdc algorithm — missed words are reinserted immediately and may loop forever. Affects the study queue only, never exams',
     'settings.failedWordsMode': 'Failed Words collection',
     'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
     'settings.failedWordsModeOff': 'Off',
@@ -2368,8 +2368,7 @@ const ensureQueue = async () => {
       }
     } else {
       const retryReady = (word) => (word.retryAfter || 0) <= now;
-      const retryExhausted = (word) =>
-        (state.retryRounds.get(word.english) || 0) >= RETRY_ROUND_LIMIT;
+      const retryBlocked = (word) => (word.retryAfter || 0) > now;
 
       const reviewWords = allWords
         .filter(
@@ -2386,9 +2385,8 @@ const ensureQueue = async () => {
         .filter(
           (word) =>
             !word.isInTheWordBook &&
-            (word.retryAfter || 0) > 0 &&
+            retryBlocked(word) &&
             retryReady(word) &&
-            !retryExhausted(word) &&
             !queued.has(word.english),
         )
         .sort((left, right) => left.retryAfter - right.retryAfter);
@@ -2396,37 +2394,45 @@ const ensureQueue = async () => {
       const newWords = allWords.filter(
         (word) =>
           !word.isInTheWordBook &&
-          !((word.retryAfter || 0) > 0) &&
-          !retryExhausted(word) &&
+          !retryBlocked(word) &&
           !queued.has(word.english),
       );
 
-      const take = (words) => {
+      const addWord = (word) => {
+        if (queued.has(word.english)) return;
+        queue.push(word.english);
+        queued.add(word.english);
+      };
+      const take = (words, resetLoop = false) => {
         for (const word of words) {
           if (queue.length >= MIN_QUEUE_WORD_COUNT) break;
           if (queued.has(word.english)) continue;
-          queue.push(word.english);
-          queued.add(word.english);
+          if (resetLoop) state.retryRounds.delete(word.english);
+          addWord(word);
         }
       };
 
       take(reviewWords);
-      take(retryWords);
+      // A word that has waited out the cooldown is no longer in a tight
+      // three-word loop, so its consecutive-round count starts over.
+      take(retryWords, true);
       if (queue.length < MIN_QUEUE_WORD_COUNT) {
-        take(settings.orderType === 1 ? shuffle(newWords) : newWords);
+        take(settings.orderType === 1 ? shuffle(newWords) : newWords, true);
       }
-      // When nothing else is left, let cooled-down retry words return early.
+      // When nothing else is left, blocked words may return early. Only these
+      // early re-entries count toward the consecutive loop cap.
       if (queue.length < MIN_QUEUE_WORD_COUNT) {
-        take(
-          allWords
-            .filter(
-              (word) =>
-                !queued.has(word.english) &&
-                !retryExhausted(word) &&
-                (word.retryAfter || 0) > now,
-            )
-            .sort((left, right) => left.retryAfter - right.retryAfter),
-        );
+        const blocked = allWords
+          .filter((word) => !queued.has(word.english) && retryBlocked(word))
+          .sort((left, right) => left.retryAfter - right.retryAfter);
+        for (const word of blocked) {
+          if (queue.length >= MIN_QUEUE_WORD_COUNT) break;
+          if (queued.has(word.english)) continue;
+          const rounds = (state.retryRounds.get(word.english) || 0) + 1;
+          state.retryRounds.set(word.english, rounds);
+          if (rounds >= RETRY_ROUND_LIMIT) continue;
+          addWord(word);
+        }
       }
     }
   }
@@ -2508,10 +2514,6 @@ const forgetWord = async () => {
     record.notRememberCounter += 1;
     record.lastRememberingAt = Date.now();
     if (settings.limitRetryRounds) {
-      state.retryRounds.set(
-        record.english,
-        (state.retryRounds.get(record.english) || 0) + 1,
-      );
       record.retryAfter = Date.now() + RETRY_COOLDOWN;
     } else {
       record.retryAfter = 0;
