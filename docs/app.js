@@ -598,7 +598,7 @@ const STRINGS = {
     'settings.vibrateOnFail': '答错震动',
     'settings.vibrateOnFailDesc': '点“不认识”或“错误”时连续震动约 3.4 秒作为惩罚提醒（仅支持振动的设备）',
     'settings.limitRetryRounds': '连续答错循环上限（10 轮）',
-    'settings.limitRetryRoundsDesc': '开启：答错后照常插回队列，但同一个词连续循环最多 10 轮，之后暂停一段时间，避免一直卡住；答对后重新计数。关闭：恢复原版算法，没有轮数上限，可能一直循环。只影响学习队列，不影响测验',
+    'settings.limitRetryRoundsDesc': '开启：答错后照常插回队列，但同一个词连续循环最多 10 轮，之后暂停一段时间，避免一直卡住；答对后重新计数；词书单词不足时会忽略暂停，直接补回队列。关闭：恢复原版算法，没有轮数上限，可能一直循环。只影响学习队列，不影响测验',
     'settings.failedWordsMode': '错题本收录',
     'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
     'settings.failedWordsModeOff': '关闭',
@@ -963,7 +963,7 @@ const STRINGS = {
     'settings.vibrateOnFail': 'Vibrate on mistakes',
     'settings.vibrateOnFailDesc': 'An unpleasant ~3.4-second vibration when you choose “Don’t know” or “Wrong” (supported devices only)',
     'settings.limitRetryRounds': 'Consecutive loop cap (10 rounds)',
-    'settings.limitRetryRoundsDesc': 'On: missed words are still reinserted into the queue, but one word can loop at most 10 consecutive rounds before taking a break; a correct recall starts the count over. Off: original Jsbdc algorithm — no round cap, so a missed word can loop forever. Affects the study queue only, never exams',
+    'settings.limitRetryRoundsDesc': 'On: missed words are still reinserted into the queue, but one word can loop at most 10 consecutive rounds before taking a break; a correct recall starts the count over. If the book has too few words, the break is ignored and the word returns immediately. Off: original Jsbdc algorithm — no round cap, so a missed word can loop forever. Affects the study queue only, never exams',
     'settings.failedWordsMode': 'Failed Words collection',
     'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
     'settings.failedWordsModeOff': 'Off',
@@ -2419,8 +2419,8 @@ const ensureQueue = async () => {
       if (queue.length < MIN_QUEUE_WORD_COUNT) {
         take(settings.orderType === 1 ? shuffle(newWords) : newWords, true);
       }
-      // When nothing else is left, blocked words may return early. Only these
-      // early re-entries count toward the consecutive loop cap.
+      // Not enough other words: ignore the pause and refill. Otherwise a
+      // small book can leave the queue empty after a capped word.
       if (queue.length < MIN_QUEUE_WORD_COUNT) {
         const blocked = allWords
           .filter((word) => !queued.has(word.english) && retryBlocked(word))
@@ -2428,9 +2428,6 @@ const ensureQueue = async () => {
         for (const word of blocked) {
           if (queue.length >= MIN_QUEUE_WORD_COUNT) break;
           if (queued.has(word.english)) continue;
-          const rounds = (state.retryRounds.get(word.english) || 0) + 1;
-          state.retryRounds.set(word.english, rounds);
-          if (rounds >= RETRY_ROUND_LIMIT) continue;
           addWord(word);
         }
       }
