@@ -214,12 +214,12 @@ const saveSettings = () => {
 const vibrationSupported = () =>
   typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
 
-const PENALTY_VIBRATION = [1000, 200, 1000, 200, 1000];
+const PENALTY_VIBRATION_MS = 3400;
 
 const vibratePenalty = () => {
   if (!settings.vibrateOnFail || !vibrationSupported()) return;
   try {
-    navigator.vibrate(PENALTY_VIBRATION);
+    navigator.vibrate(PENALTY_VIBRATION_MS);
   } catch {
     // ignore devices that reject vibration
   }
