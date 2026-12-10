@@ -598,7 +598,7 @@ const STRINGS = {
     'settings.vibrateOnFail': '答错震动',
     'settings.vibrateOnFailDesc': '点“不认识”或“错误”时连续震动约 3.4 秒作为惩罚提醒（仅支持振动的设备）',
     'settings.limitRetryRounds': '连续答错循环上限（10 轮）',
-    'settings.limitRetryRoundsDesc': '开启：同一个词在连续的小循环中最多重复 10 轮后暂停，避免卡住；间隔足够久或答对后重新计数。关闭：恢复原版算法，答错后立即插回队列，可能一直循环。只影响学习队列，不影响测验',
+    'settings.limitRetryRoundsDesc': '开启：答错后照常插回队列，但同一个词连续循环最多 10 轮，之后暂停一段时间，避免一直卡住；答对后重新计数。关闭：恢复原版算法，没有轮数上限，可能一直循环。只影响学习队列，不影响测验',
     'settings.failedWordsMode': '错题本收录',
     'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
     'settings.failedWordsModeOff': '关闭',
@@ -963,7 +963,7 @@ const STRINGS = {
     'settings.vibrateOnFail': 'Vibrate on mistakes',
     'settings.vibrateOnFailDesc': 'An unpleasant ~3.4-second vibration when you choose “Don’t know” or “Wrong” (supported devices only)',
     'settings.limitRetryRounds': 'Consecutive loop cap (10 rounds)',
-    'settings.limitRetryRoundsDesc': 'On: a word in a tight repeat loop pauses after 10 consecutive rounds; a long gap or a correct recall starts the count over. Off: original Jsbdc algorithm — missed words are reinserted immediately and may loop forever. Affects the study queue only, never exams',
+    'settings.limitRetryRoundsDesc': 'On: missed words are still reinserted into the queue, but one word can loop at most 10 consecutive rounds before taking a break; a correct recall starts the count over. Off: original Jsbdc algorithm — no round cap, so a missed word can loop forever. Affects the study queue only, never exams',
     'settings.failedWordsMode': 'Failed Words collection',
     'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
     'settings.failedWordsModeOff': 'Off',
@@ -2513,10 +2513,19 @@ const forgetWord = async () => {
     record.isInTheWordBook = false;
     record.notRememberCounter += 1;
     record.lastRememberingAt = Date.now();
+    record.retryAfter = 0;
+    let repeat = true;
     if (settings.limitRetryRounds) {
-      record.retryAfter = Date.now() + RETRY_COOLDOWN;
-    } else {
-      record.retryAfter = 0;
+      const rounds = (state.retryRounds.get(record.english) || 0) + 1;
+      state.retryRounds.set(record.english, rounds);
+      if (rounds >= RETRY_ROUND_LIMIT) {
+        // Stop the tight three-word loop after ten consecutive rounds: skip
+        // this reinsertion and let the word return after a break.
+        repeat = false;
+        record.retryAfter = Date.now() + RETRY_COOLDOWN;
+      }
+    }
+    if (repeat) {
       insertAt(rest, 2, record.english);
     }
 
