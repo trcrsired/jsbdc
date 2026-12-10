@@ -12,7 +12,7 @@ if [ ! -f "$CONFIG" ]; then
 	exit 1
 fi
 
-"$CXX" -flto=thin -O3 -fherbceptions -lherbceptions \
+"$CXX" -flto=thin -O3 -s -fherbceptions -lherbceptions \
 	-fno-exceptions -fno-rtti \
 	-fno-unwind-tables -fno-asynchronous-unwind-tables -fno-ident \
 	--config="$CONFIG" \
