@@ -321,7 +321,10 @@ const STRINGS = {
     'achievement.scrollBottom': '跳到底部',
     'achievement.level': '记忆级别',
     'achievement.empty': '暂无单词',
-    'achievement.limit': '显示前 {shown} 个，共 {total} 个',
+    'achievement.pagination': '单词分页',
+    'achievement.pagePrev': '上一页',
+    'achievement.pageNext': '下一页',
+    'achievement.pageJump': '跳转到页码',
     'review.noWords': '目前没有需要记忆的单词',
     'review.addKnown': '加为熟词',
     'review.addKnownMessage':
@@ -678,7 +681,10 @@ const STRINGS = {
     'achievement.scrollBottom': 'Go to bottom',
     'achievement.level': 'Level',
     'achievement.empty': 'No words',
-    'achievement.limit': 'Showing first {shown} of {total}',
+    'achievement.pagination': 'Word list pagination',
+    'achievement.pagePrev': 'Previous',
+    'achievement.pageNext': 'Next',
+    'achievement.pageJump': 'Jump to page',
     'review.noWords': 'No words to study right now',
     'review.addKnown': 'Mark known',
     'review.addKnownMessage': 'This word will be removed from your review and study plan. Continue?',
@@ -1634,6 +1640,7 @@ const state = {
   installPrompt: null,
   achievementTab: 0,
   achievementQuery: '',
+  achievementPage: 1,
   previewReturnScroll: null,
   previewWord: null,
   wordLanguages: null,
@@ -2562,6 +2569,7 @@ const loadBook = async (bookId, options = {}) => {
       : null;
     state.words = words;
     state.wordOrder = relation;
+    state.achievementPage = 1;
     state.queue = queue;
     state.currentWord = queue[0] ?? null;
     state.scores = scores;
@@ -3759,7 +3767,11 @@ const renderAchievement = () => {
   const listWords = searching
     ? allWords.filter((word) => word.english.toLowerCase().includes(query))
     : active.words;
-  const shown = listWords.slice(0, 300);
+  const pageSize = 100;
+  const totalPages = Math.max(1, Math.ceil(listWords.length / pageSize));
+  const page = Math.min(Math.max(1, state.achievementPage || 1), totalPages);
+  const pageStart = (page - 1) * pageSize;
+  const shown = listWords.slice(pageStart, pageStart + pageSize);
   const knownBackups = readKnownBackups();
 
   return `
@@ -3833,13 +3845,30 @@ const renderAchievement = () => {
               </div>`
         }
         ${
-          listWords.length > shown.length
-            ? `<p class="achievement-limit">${esc(
-                t('achievement.limit', {
-                  shown: formatCount(shown.length),
-                  total: formatCount(listWords.length),
-                }),
-              )}</p>`
+          totalPages > 1
+            ? `<nav class="pager" data-pages="${totalPages}" aria-label="${esc(
+                t('achievement.pagination'),
+              )}">
+                <button type="button" class="pager__button" data-action="achievement-page" data-page="prev" ${
+                  page <= 1 ? 'disabled' : ''
+                }>${esc(t('achievement.pagePrev'))}</button>
+                <label class="pager__jump">
+                  <input
+                    class="pager__input"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="${totalPages}"
+                    value="${page}"
+                    data-role="achievement-page-input"
+                    aria-label="${esc(t('achievement.pageJump'))}"
+                  />
+                  <span class="pager__total">/ ${formatCount(totalPages)}</span>
+                </label>
+                <button type="button" class="pager__button" data-action="achievement-page" data-page="next" ${
+                  page >= totalPages ? 'disabled' : ''
+                }>${esc(t('achievement.pageNext'))}</button>
+              </nav>`
             : ''
         }
       </div>
@@ -5524,8 +5553,23 @@ const handleAction = (action, element, event) => {
     case 'achievement-tab':
       state.achievementTab = Number(element.dataset.tab) || 0;
       state.achievementQuery = '';
+      state.achievementPage = 1;
       render();
       break;
+    case 'achievement-page': {
+      const totalPages = Number(element.closest('.pager')?.dataset.pages) || 1;
+      const current = Number(state.achievementPage) || 1;
+      const mode = element.dataset.page;
+      let nextPage = current;
+      if (mode === 'first') nextPage = 1;
+      else if (mode === 'last') nextPage = totalPages;
+      else if (mode === 'prev') nextPage = current - 1;
+      else if (mode === 'next') nextPage = current + 1;
+      state.achievementPage = Math.min(Math.max(1, nextPage), totalPages);
+      render();
+      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      break;
+    }
     case 'failed-words-mode':
       settings.failedWordsMode = ['off', 'exam', 'all'].includes(
         element.dataset.mode,
@@ -5537,6 +5581,7 @@ const handleAction = (action, element, event) => {
       break;
     case 'clear-progress-search':
       state.achievementQuery = '';
+      state.achievementPage = 1;
       render();
       document.querySelector('[data-role="progress-search"]')?.focus();
       break;
@@ -5690,6 +5735,19 @@ document.addEventListener('change', (event) => {
   if (target instanceof HTMLInputElement && target.dataset.role === 'import-file') {
     const file = target.files?.[0];
     if (file) void handleImportFile(file);
+    return;
+  }
+  if (
+    target instanceof HTMLInputElement &&
+    target.dataset.role === 'achievement-page-input'
+  ) {
+    const totalPages = Number(target.closest('.pager')?.dataset.pages) || 1;
+    const page = Number(target.value);
+    state.achievementPage = Number.isFinite(page)
+      ? Math.min(Math.max(1, Math.round(page)), totalPages)
+      : 1;
+    render();
+    $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
   }
 });
 
@@ -5699,6 +5757,7 @@ document.addEventListener('input', (event) => {
     return;
   }
   state.achievementQuery = target.value;
+  state.achievementPage = 1;
   const caret = target.selectionStart ?? target.value.length;
   render();
   const next = document.querySelector('[data-role="progress-search"]');

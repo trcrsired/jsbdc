@@ -1,4 +1,4 @@
-const VERSION = '2026-12-10-14';
+const VERSION = '2026-12-11-1';
 const CORE_CACHE = `jsbdc-core-${VERSION}`;
 const DATA_CACHE = 'jsbdc-data-v2';
 let isUpdate = false;

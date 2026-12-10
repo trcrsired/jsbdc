@@ -9,7 +9,14 @@
 .page-header__subtitle{letter-spacing:.01em}
 .view-error{padding:48px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
 .view-error .button{margin-top:16px}
-.achievement-limit{padding:12px 0 0;color:var(--subtle);font-size:11px;text-align:center}
+.pager{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;padding:16px 0 4px}
+.pager__button{border:1px solid var(--border);background:var(--card);min-height:38px;border-radius:12px;padding:0 12px;color:var(--fg-soft);font-size:13px}
+.pager__button:active{background:var(--hover-strong)}
+.pager__button:disabled{opacity:.35}
+.pager__jump{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px}
+.pager__input{appearance:textfield;-moz-appearance:textfield;width:64px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--panel-soft);color:var(--fg);text-align:center;font:inherit;font-size:14px}
+.pager__input::-webkit-inner-spin-button,.pager__input::-webkit-outer-spin-button{appearance:none;margin:0}
+.pager__total{white-space:nowrap;font-variant-numeric:tabular-nums}
 .menu-item__glyph{width:22px;text-align:center;color:var(--muted);font-size:18px}
 .noscript{display:block;padding:32px;text-align:center}
 .page{animation:none}
