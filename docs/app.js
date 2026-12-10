@@ -161,6 +161,7 @@ const DEFAULT_SETTINGS = {
   showSynonym: true,
   showSentence: true,
   confirmMarkKnown: true,
+  vibrateOnFail: true,
   failedWordsMode: 'exam',
   language: detectLanguage(),
   learnerLanguage: 'zh',
@@ -176,6 +177,7 @@ const loadSettings = () => {
       ...saved,
       orderType: saved.orderType === 0 ? 0 : 1,
       autoPlayVoice: saved.autoPlayVoice !== false,
+      vibrateOnFail: saved.vibrateOnFail !== false,
       failedWordsMode:
         saved.failedWordsMode === 'off' ||
         saved.failedWordsMode === 'exam' ||
@@ -206,6 +208,18 @@ const saveSettings = () => {
     localStorage.setItem('jsbdc-settings', JSON.stringify({ state: settings, version: 3 }));
   } catch {
     // ignore
+  }
+};
+
+const vibrationSupported = () =>
+  typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+
+const vibratePenalty = () => {
+  if (!settings.vibrateOnFail || !vibrationSupported()) return;
+  try {
+    navigator.vibrate([40, 30, 60]);
+  } catch {
+    // ignore devices that reject vibration
   }
 };
 
@@ -515,6 +529,8 @@ const STRINGS = {
     'settings.autoPlayDesc': '显示新单词时自动朗读',
     'settings.markKnownConfirm': '加为熟词前确认',
     'settings.markKnownConfirmDesc': '关闭后，点击“加为熟词”会直接生效',
+    'settings.vibrateOnFail': '答错震动',
+    'settings.vibrateOnFailDesc': '点“不认识”或“错误”时震动一下作为惩罚提醒（仅支持振动的设备）',
     'settings.failedWordsMode': '错题本收录',
     'settings.failedWordsModeDesc': '关闭：不收录；仅测验：只收录测验错词；全部：测验和学习中的错词都收录',
     'settings.failedWordsModeOff': '关闭',
@@ -873,6 +889,8 @@ const STRINGS = {
     'settings.autoPlayDesc': 'Read new words aloud automatically',
     'settings.markKnownConfirm': 'Confirm before marking known',
     'settings.markKnownConfirmDesc': 'When off, marking known takes effect immediately',
+    'settings.vibrateOnFail': 'Vibrate on mistakes',
+    'settings.vibrateOnFailDesc': 'Vibrate as a penalty when you choose “Don’t know” or “Wrong” (supported devices only)',
     'settings.failedWordsMode': 'Failed Words collection',
     'settings.failedWordsModeDesc': 'Off: never; Exams only: exam wrong answers; All: exam and practice wrong answers',
     'settings.failedWordsModeOff': 'Off',
@@ -4169,6 +4187,7 @@ const renderOption = () => `
       <h2 class="section-title">${esc(t('settings.learning'))}</h2>
       ${toggleRow(t('settings.autoPlay'), t('settings.autoPlayDesc'), 'autoPlayVoice')}
       ${toggleRow(t('settings.markKnownConfirm'), t('settings.markKnownConfirmDesc'), 'confirmMarkKnown')}
+      ${toggleRow(t('settings.vibrateOnFail'), t('settings.vibrateOnFailDesc'), 'vibrateOnFail')}
       <div class="setting-row setting-row--stack">
         <div>
           <h3 class="setting-row__title">${esc(t('settings.failedWordsMode'))}</h3>
@@ -5342,6 +5361,7 @@ const handleKanaSubmit = async () => {
     showToast(t('kana.correct'), 'success');
     await rememberWord();
   } else {
+    vibratePenalty();
     showToast(t('kana.wrong', { answer: expected }), 'error');
     await forgetWord();
   }
@@ -5363,6 +5383,7 @@ const handleExamKanaSubmit = async () => {
     showToast(t('kana.correct'), 'success');
     await examAnswer(true);
   } else {
+    vibratePenalty();
     showToast(t('kana.wrong', { answer: expected }), 'error');
     await examAnswer(false);
   }
@@ -5418,12 +5439,16 @@ const handleAction = (action, element, event) => {
       render();
       break;
     case 'dont-know':
+      vibratePenalty();
       state.reviewMode = 'next';
       void ensureEntry(state.currentWord, currentLanguage(state.currentWord));
       render();
       break;
     case 'next':
+      void forgetWord();
+      break;
     case 'wrong':
+      vibratePenalty();
       void forgetWord();
       break;
     case 'right':
@@ -5466,6 +5491,7 @@ const handleAction = (action, element, event) => {
       }
       break;
     case 'exam-dont-know':
+      vibratePenalty();
       state.exam = { ...state.exam, revealed: true, dontKnow: true };
       void ensureEntry(state.exam.words[state.exam.index], currentLanguage(state.exam.words[state.exam.index]));
       markExamWordFailed(state.exam.words[state.exam.index]);
@@ -5480,6 +5506,7 @@ const handleAction = (action, element, event) => {
       void examAnswer(false);
       break;
     case 'exam-wrong':
+      vibratePenalty();
       markExamWordFailed(state.exam.words[state.exam.index]);
       void examAnswer(false);
       break;
