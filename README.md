@@ -52,12 +52,13 @@
 - **URL 始终是应用根路径**（`/` 或 `/jsbdc/`），所有页面都是应用内视图，不会产生新的 HTML 或路径
 - IndexedDB 保存学习记录与成绩，localStorage 保存设置、队列和测验结果
 - 原生 Service Worker 预缓存应用壳和全部词书 / 词典数据，保证完整离线使用；`docs/data/manifest.json` 记录每个数据文件的哈希，更新时只下载变化的文件
+- 乱序使用 `wasm/shuffle.cpp` 编译出的 `docs/shuffle.wasm`：fast_io 的 white-hole 熵源驱动 Fisher-Yates 排列，JS 只负责映射下标；WebAssembly 不可用时回退到 Web Crypto
 - OPFS 保存可选的逐词书离线语音包
 - 浏览器 Web Speech API 负责 WebTTS；英语可选有道在线发音
 
 ## 部署
 
-`docs/` 目录就是完整应用，不需要安装依赖或构建。
+`docs/` 目录就是完整应用，不需要安装依赖或构建。`docs/shuffle.wasm` 已经预编译；只有修改 `wasm/shuffle.cpp` 时才需要运行 `sh wasm/build.sh`，它使用本机的 wasm32-wasip1 clang 配置。
 
 - **Cloudflare Pages**：Build command 留空，Output directory 设为 `docs`；`_worker.js` 保证只有 `/` 返回应用，其他路径返回 404。
 - **GitHub Pages**：发布 `main` 分支的 `/docs` 目录；`.nojekyll` 保留。

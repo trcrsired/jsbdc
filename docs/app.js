@@ -26,8 +26,8 @@ const FORGET_TIME_POINTS = [
 ];
 const ACHIEVEMENT_LEVEL = FORGET_TIME_POINTS.length - 2;
 const NEW_WORD_REMEMBER_TIMES = 3;
+const RETRY_COOLDOWN = 30 * MINUTE;
 const MIN_QUEUE_WORD_COUNT = 7;
-const INCREASE_QUEUE_WORD_COUNT = 7;
 const EXAM_WORD_BLOCK = 2000;
 const EXAM_WORD_PER_BLOCK = 50;
 const examWordCount = (total) => {
@@ -119,25 +119,83 @@ const previousDateKey = (date = new Date()) => {
 };
 const scoreId = (bookId, date) => `${bookId}:${date}`;
 
-const stableOrderRandom = (value) => {
-  let hash = 0x811c9dc5;
-  for (let index = 0; index < value.length; index += 1) {
-    hash ^= value.charCodeAt(index);
-    hash = Math.imul(hash, 0x01000193);
-  }
-  const result = hash >>> 0;
-  return (result & 0xff) + ((result >>> 8) & 0xff);
-};
-
 const insertAt = (list, index, value) => {
   const safeIndex = Math.min(Math.max(index, 0), list.length);
   list.splice(safeIndex, 0, value);
 };
 
+// Shuffle permutations come from docs/shuffle.wasm: a fast_io Fisher-Yates
+// loop over fast_io's white-hole entropy engine (see wasm/shuffle.cpp). The
+// JS side only maps indices, like pwa-player. If Wasm is unavailable, fall
+// back to a Web Crypto Fisher-Yates loop.
+const shuffleWasm = { ready: false, exports: null };
+let shuffleWasmInstance = null;
+
+const loadShuffleWasm = async () => {
+  if (typeof WebAssembly === 'undefined') return null;
+  try {
+    const response = await fetch(url('shuffle.wasm'));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const imports = {
+      wasi_snapshot_preview1: {
+        random_get(pointer, length) {
+          const memory = shuffleWasmInstance?.exports?.memory;
+          if (!(memory instanceof WebAssembly.Memory)) return 1;
+          const view = new Uint8Array(memory.buffer, pointer, length);
+          for (let offset = 0; offset < view.length; offset += 65536) {
+            const chunk = view.subarray(offset, Math.min(offset + 65536, view.length));
+            if (globalThis.crypto?.getRandomValues) {
+              globalThis.crypto.getRandomValues(chunk);
+            } else {
+              for (let index = 0; index < chunk.length; index += 1) {
+                chunk[index] = Math.floor(Math.random() * 256);
+              }
+            }
+          }
+          return 0;
+        },
+      },
+    };
+    const bytes = await response.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, imports);
+    shuffleWasmInstance = instance;
+    instance.exports.__wasm_call_ctors?.();
+    shuffleWasm.exports = instance.exports;
+    shuffleWasm.ready = true;
+    return instance.exports;
+  } catch (error) {
+    console.warn('jsbdc: shuffle.wasm unavailable, using JS fallback', error);
+    return null;
+  }
+};
+
+const shuffleWasmReady = loadShuffleWasm();
+
 const shuffle = (input) => {
   const list = [...input];
+  if (list.length < 2) return list;
+  if (shuffleWasm.ready) {
+    const exports = shuffleWasm.exports;
+    const length = exports.shuffle_permutation(list.length);
+    if (length === list.length) {
+      const pointer = exports.shuffle_permutation_ptr();
+      const permutation = new Uint32Array(exports.memory.buffer, pointer, length).slice();
+      const result = new Array(length);
+      for (let index = 0; index < length; index += 1) {
+        result[index] = list[permutation[index]];
+      }
+      return result;
+    }
+  }
+  let randomValues = null;
+  try {
+    randomValues = crypto.getRandomValues(new Uint32Array(list.length));
+  } catch {
+    randomValues = null;
+  }
   for (let index = list.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(Math.random() * (index + 1));
+    const random = randomValues ? randomValues[index] / 0x100000000 : Math.random();
+    const swap = Math.floor(random * (index + 1));
     [list[index], list[swap]] = [list[swap], list[index]];
   }
   return list;
@@ -2129,6 +2187,7 @@ const createRecord = (english, now = Date.now()) => ({
   isInTheWordBook: false,
   rememberCounter: 0,
   notRememberCounter: 0,
+  retryAfter: 0,
 });
 
 const computeCurrentScore = (words) => {
@@ -2159,6 +2218,7 @@ const addToWordBook = (record) => {
   record.isInTheWordBook = true;
   record.startRememberingAt = Date.now();
   record.rememberLevel = 0;
+  record.retryAfter = 0;
 };
 
 const isBookFinished = () =>
@@ -2261,42 +2321,69 @@ const resetReviewState = () => {
 
 const ensureQueue = async () => {
   if (!state.currentBook) return;
+  await shuffleWasmReady;
   const queue = [...state.queue];
   const queued = new Set(queue);
   const now = Date.now();
+  const retryReady = (word) => (word.retryAfter || 0) <= now;
 
   if (queue.length < MIN_QUEUE_WORD_COUNT) {
-    const reviewWords = state.wordOrder
+    const allWords = state.wordOrder
       .map((word) => state.words[word])
+      .filter(Boolean);
+
+    const reviewWords = allWords
       .filter(
         (word) =>
-          word &&
           word.isInTheWordBook &&
           word.rememberLevel <= ACHIEVEMENT_LEVEL &&
           now - word.startRememberingAt > FORGET_TIME_POINTS[word.rememberLevel + 1] &&
-          !queued.has(word.english),
+          !queued.has(word.english) &&
+          retryReady(word),
       )
       .sort((left, right) => left.rememberLevel - right.rememberLevel);
 
-    if (reviewWords.length > 0) {
-      for (const word of reviewWords.slice(0, INCREASE_QUEUE_WORD_COUNT)) {
+    const retryWords = allWords
+      .filter(
+        (word) =>
+          !word.isInTheWordBook &&
+          (word.retryAfter || 0) > 0 &&
+          retryReady(word) &&
+          !queued.has(word.english),
+      )
+      .sort((left, right) => left.retryAfter - right.retryAfter);
+
+    const newWords = allWords.filter(
+      (word) =>
+        !word.isInTheWordBook &&
+        !((word.retryAfter || 0) > 0) &&
+        !queued.has(word.english),
+    );
+
+    const take = (words) => {
+      for (const word of words) {
+        if (queue.length >= MIN_QUEUE_WORD_COUNT) break;
+        if (queued.has(word.english)) continue;
         queue.push(word.english);
         queued.add(word.english);
       }
-    } else {
-      const newWords = state.wordOrder
-        .map((word) => state.words[word])
-        .filter((word) => word && !word.isInTheWordBook && !queued.has(word.english));
-      if (settings.orderType === 1) {
-        newWords.sort(
-          (left, right) =>
-            stableOrderRandom(left.english) - stableOrderRandom(right.english),
-        );
-      }
-      for (const word of newWords.slice(0, INCREASE_QUEUE_WORD_COUNT)) {
-        queue.push(word.english);
-        queued.add(word.english);
-      }
+    };
+
+    take(reviewWords);
+    take(retryWords);
+    if (queue.length < MIN_QUEUE_WORD_COUNT) {
+      take(settings.orderType === 1 ? shuffle(newWords) : newWords);
+    }
+    // When nothing else is left, let cooled-down retry words return early.
+    if (queue.length < MIN_QUEUE_WORD_COUNT) {
+      take(
+        allWords
+          .filter(
+            (word) =>
+              !queued.has(word.english) && (word.retryAfter || 0) > now,
+          )
+          .sort((left, right) => left.retryAfter - right.retryAfter),
+      );
     }
   }
 
@@ -2339,6 +2426,7 @@ const rememberWord = async () => {
 
     record.rememberCounter += 1;
     record.lastRememberingAt = Date.now();
+    record.retryAfter = 0;
     await storePut('userWords', record);
 
     state.words = { ...state.words, [record.english]: record };
@@ -2370,7 +2458,7 @@ const forgetWord = async () => {
     record.isInTheWordBook = false;
     record.notRememberCounter += 1;
     record.lastRememberingAt = Date.now();
-    insertAt(rest, 2, record.english);
+    record.retryAfter = Date.now() + RETRY_COOLDOWN;
 
     if (failedWordsModeAllows('practice')) {
       void persistFailedWord(record.english, {
@@ -2408,6 +2496,7 @@ const completeRememberWord = async () => {
   try {
     const record = { ...state.words[word] };
     const rest = state.queue.slice(1);
+    record.retryAfter = 0;
 
     if (record.rememberLevel !== ACHIEVEMENT_LEVEL) {
       saveKnownBackup(word, record);
@@ -2483,6 +2572,7 @@ const clearRecords = async () => {
       isInTheWordBook: false,
       rememberLevel: 0,
       rememberTimes: 0,
+      retryAfter: 0,
     }));
     await storeBulkPut('userWords', updated);
     writeKnownBackups({});
@@ -5008,6 +5098,7 @@ const normalizeImportedWord = (value) => {
     isInTheWordBook: inBook,
     rememberCounter: Math.max(0, Math.floor(importNumber(value.rememberCounter, 0))),
     notRememberCounter: Math.max(0, Math.floor(importNumber(value.notRememberCounter, 0))),
+    retryAfter: Math.max(0, importNumber(value.retryAfter, 0)),
   };
 };
 
@@ -5174,6 +5265,7 @@ const mergeWordRecord = (current, imported) => {
       current.notRememberCounter,
       imported.notRememberCounter,
     ),
+    retryAfter: Math.max(current.retryAfter || 0, imported.retryAfter || 0),
   };
 };
 

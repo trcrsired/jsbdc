@@ -1,4 +1,4 @@
-const VERSION = '2026-12-11-1';
+const VERSION = '2026-12-11-2';
 const CORE_CACHE = `jsbdc-core-${VERSION}`;
 const DATA_CACHE = 'jsbdc-data-v2';
 let isUpdate = false;
@@ -7,6 +7,7 @@ const CORE = [
   './',
   './app.js',
   './app.css',
+  './shuffle.wasm',
   './manifest.webmanifest',
   './favicon.ico',
   './data/books.json',
