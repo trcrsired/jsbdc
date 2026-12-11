@@ -7020,6 +7020,30 @@
     ]
   },
   {
+    "e": "Neutral",
+    "c": "A faction status that is neither Alliance nor Horde. Neutral pandaren, for example, do not belong to either faction unless they choose one.\n中立，既不属于联盟也不属于部落的阵营状态。例如中立熊猫人不属于任何一方，除非他们自行选择加入。",
+    "sents": [
+      [
+        "Neutral pandaren can choose to join the Alliance or the Horde.",
+        "中立熊猫人可以选择加入联盟或部落。"
+      ]
+    ],
+    "wg": [
+      [
+        "Pandaren",
+        "熊猫人"
+      ],
+      [
+        "Alliance",
+        "联盟"
+      ],
+      [
+        "Horde",
+        "部落"
+      ]
+    ]
+  },
+  {
     "e": "Night Elf",
     "c": "An ancient elf race aligned with the Alliance, tied to Elune and the Emerald Dream.\n暗夜精灵，与联盟结盟、信仰艾露恩并与翡翠梦境相连的古老精灵种族。",
     "sents": [
@@ -7396,6 +7420,30 @@
       [
         "Protection Paladin",
         "防护圣骑士"
+      ]
+    ]
+  },
+  {
+    "e": "Pandaren",
+    "c": "The panda-like race native to Pandaria. Playable pandaren choose the Alliance or the Horde, while many NPC pandaren remain neutral.\n熊猫人，潘达利亚原生的熊猫状种族。可玩熊猫人可以选择联盟或部落，而许多 NPC 熊猫人保持中立。",
+    "sents": [
+      [
+        "Pandaren were introduced as a playable race in Mists of Pandaria.",
+        "熊猫人在《熊猫人之谜》中作为可玩种族加入。"
+      ]
+    ],
+    "wg": [
+      [
+        "Pandaria",
+        "潘达利亚"
+      ],
+      [
+        "Neutral",
+        "中立"
+      ],
+      [
+        "monk",
+        "武僧"
       ]
     ]
   },
