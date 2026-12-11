@@ -1037,7 +1037,7 @@ const BOOK_NAMES = {
   4: { zh: '全国大学英语四级', en: 'CET-4' },
   6: { zh: '全国大学英语六级', en: 'CET-6' },
   7: { zh: '研究生入学考试', en: 'Postgraduate Entrance Exam' },
-  21: { zh: 'TOFEL', en: 'TOEFL' },
+  21: { zh: 'TOEFL', en: 'TOEFL' },
   22: { zh: 'IELTS', en: 'IELTS' },
   23: { zh: 'GRE', en: 'GRE' },
   31: { zh: '多邻国 CEFR A1–C2', en: 'Duolingo CEFR A1–C2' },
@@ -1070,6 +1070,7 @@ const BOOK_NAMES = {
   67: { zh: '阿拉伯语 综合词汇', en: 'Arabic Vocabulary' },
   71: { zh: '男性空间', en: 'Manosphere' },
   72: { zh: '错题本', en: 'Failed Words' },
+  73: { zh: '金融', en: 'Finance' },
 };
 
 const t = (key, params) => {
