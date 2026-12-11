@@ -415,6 +415,9 @@ const STRINGS = {
     'review.right': '正确',
     'preview.title': '单词预览',
     'preview.return': '返回',
+    'preview.prev': '上一个',
+    'preview.next': '下一个',
+    'preview.position': '{current} / {total}',
     'preview.restoreKnown': '恢复记忆等级',
     'preview.restoreKnownSuccess': '已恢复记忆等级',
     'preview.restoreKnownMessage': '将该单词恢复为之前的记忆等级？',
@@ -776,6 +779,9 @@ const STRINGS = {
     'review.right': 'Right',
     'preview.title': 'Word preview',
     'preview.return': 'Return',
+    'preview.prev': 'Previous',
+    'preview.next': 'Next',
+    'preview.position': '{current} / {total}',
     'preview.restoreKnown': 'Restore memory level',
     'preview.restoreKnownSuccess': 'Memory level restored',
     'preview.restoreKnownMessage': 'Restore this word to its previous memory level?',
@@ -1712,6 +1718,8 @@ const state = {
   achievementPage: 1,
   previewReturnScroll: null,
   previewWord: null,
+  previewList: [],
+  previewIndex: -1,
   wordLanguages: null,
   importing: false,
   audioPack: {
@@ -3744,6 +3752,10 @@ const renderWordPreview = () => {
     record.rememberLevel === ACHIEVEMENT_LEVEL
       ? readKnownBackups()[record.english]
       : null;
+  const list = state.previewList;
+  const index =
+    state.previewIndex >= 0 ? state.previewIndex : list.indexOf(record.english);
+  const hasNav = list.length > 1 && index >= 0;
   return `
     <div class="review-page">
       <header class="review-header">
@@ -3780,6 +3792,24 @@ const renderWordPreview = () => {
         </div>
       </div>
       <div class="review-actions preview-actions">
+        ${
+          hasNav
+            ? `<div class="preview-nav">
+                <button type="button" class="button button--ghost" data-action="preview-prev" ${
+                  index <= 0 ? 'disabled' : ''
+                }>‹ ${esc(t('preview.prev'))}</button>
+                <span class="preview-nav__count">${esc(
+                  t('preview.position', {
+                    current: formatCount(index + 1),
+                    total: formatCount(list.length),
+                  }),
+                )}</span>
+                <button type="button" class="button button--ghost" data-action="preview-next" ${
+                  index >= list.length - 1 ? 'disabled' : ''
+                }>${esc(t('preview.next'))} ›</button>
+              </div>`
+            : ''
+        }
         ${
           knownBackup
             ? `<button type="button" class="button button--ghost button--block" data-action="restore-known" data-word="${esc(
@@ -3892,9 +3922,7 @@ const renderScore = () => {
 
 /* ---------- 视图：学习成果 ---------- */
 
-const renderAchievement = () => {
-  const book = state.currentBook;
-  if (!book) return renderSelectBook();
+const achievementWords = () => {
   const now = Date.now();
   const all = Object.values(state.words);
   const allWords = state.wordOrder
@@ -3928,6 +3956,13 @@ const renderAchievement = () => {
   const listWords = searching
     ? allWords.filter((word) => word.english.toLowerCase().includes(query))
     : active.words;
+  return { tabs, active, allWords, listWords, searching };
+};
+
+const renderAchievement = () => {
+  const book = state.currentBook;
+  if (!book) return renderSelectBook();
+  const { tabs, listWords, searching } = achievementWords();
   const pageSize = 100;
   const totalPages = Math.max(1, Math.ceil(listWords.length / pageSize));
   const page = Math.min(Math.max(1, state.achievementPage || 1), totalPages);
@@ -5620,11 +5655,35 @@ const handleAction = (action, element, event) => {
       const word = element.dataset.word;
       if (word && state.words[word]) {
         state.previewReturnScroll = $('#view')?.scrollTop ?? 0;
+        const list = achievementWords().listWords.map((item) => item.english);
+        state.previewList = list;
+        state.previewIndex = list.indexOf(word);
+        if (state.previewIndex >= 0) {
+          state.achievementPage = Math.floor(state.previewIndex / 100) + 1;
+        }
         state.previewWord = word;
         go('preview');
         if (settings.autoPlayVoice) {
           speakWord(word, currentLanguage(word));
         }
+      }
+      break;
+    }
+    case 'preview-prev':
+    case 'preview-next': {
+      if (state.view !== 'preview') break;
+      const delta = element.dataset.action === 'preview-next' ? 1 : -1;
+      const nextIndex = state.previewIndex + delta;
+      const word = state.previewList[nextIndex];
+      if (!word || !state.words[word]) break;
+      state.previewIndex = nextIndex;
+      state.previewWord = word;
+      state.achievementPage = Math.floor(nextIndex / 100) + 1;
+      render();
+      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+      void ensureEntry(word, currentLanguage(word));
+      if (settings.autoPlayVoice) {
+        speakWord(word, currentLanguage(word));
       }
       break;
     }
