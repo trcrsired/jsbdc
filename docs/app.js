@@ -418,6 +418,7 @@ const STRINGS = {
     'preview.prev': '上一个',
     'preview.next': '下一个',
     'preview.position': '{current} / {total}',
+    'preview.jump': '跳转到单词',
     'preview.restoreKnown': '恢复记忆等级',
     'preview.restoreKnownSuccess': '已恢复记忆等级',
     'preview.restoreKnownMessage': '将该单词恢复为之前的记忆等级？',
@@ -782,6 +783,7 @@ const STRINGS = {
     'preview.prev': 'Previous',
     'preview.next': 'Next',
     'preview.position': '{current} / {total}',
+    'preview.jump': 'Go to word',
     'preview.restoreKnown': 'Restore memory level',
     'preview.restoreKnownSuccess': 'Memory level restored',
     'preview.restoreKnownMessage': 'Restore this word to its previous memory level?',
@@ -3810,12 +3812,19 @@ const renderWordPreview = () => {
                 <button type="button" class="button button--ghost" data-action="preview-prev" ${
                   index <= 0 ? 'disabled' : ''
                 }>‹ ${esc(t('preview.prev'))}</button>
-                <span class="preview-nav__count">${esc(
-                  t('preview.position', {
-                    current: formatCount(index + 1),
-                    total: formatCount(list.length),
-                  }),
-                )}</span>
+                <label class="pager__jump preview-nav__jump">
+                  <input
+                    class="pager__input preview-nav__input"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="${list.length}"
+                    value="${index + 1}"
+                    data-role="preview-index-input"
+                    aria-label="${esc(t('preview.jump'))}"
+                  />
+                  <span class="pager__total">/ ${formatCount(list.length)}</span>
+                </label>
                 <button type="button" class="button button--ghost" data-action="preview-next" ${
                   index >= list.length - 1 ? 'disabled' : ''
                 }>${esc(t('preview.next'))} ›</button>
@@ -3825,6 +3834,21 @@ const renderWordPreview = () => {
       </div>
     </div>
   `;
+};
+
+const previewGoto = (index) => {
+  const word = state.previewList[index];
+  if (!word || !state.words[word]) return false;
+  state.previewIndex = index;
+  state.previewWord = word;
+  state.achievementPage = Math.floor(index / 100) + 1;
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+  void ensureEntry(word, currentLanguage(word));
+  if (settings.autoPlayVoice) {
+    speakWord(word, currentLanguage(word));
+  }
+  return true;
 };
 
 /* ---------- 视图：成绩 ---------- */
@@ -5673,18 +5697,7 @@ const handleAction = (action, element, event) => {
     case 'preview-next': {
       if (state.view !== 'preview') break;
       const delta = element.dataset.action === 'preview-next' ? 1 : -1;
-      const nextIndex = state.previewIndex + delta;
-      const word = state.previewList[nextIndex];
-      if (!word || !state.words[word]) break;
-      state.previewIndex = nextIndex;
-      state.previewWord = word;
-      state.achievementPage = Math.floor(nextIndex / 100) + 1;
-      render();
-      $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
-      void ensureEntry(word, currentLanguage(word));
-      if (settings.autoPlayVoice) {
-        speakWord(word, currentLanguage(word));
-      }
+      previewGoto(state.previewIndex + delta);
       break;
     }
     case 'know':
@@ -5971,6 +5984,21 @@ document.addEventListener('change', (event) => {
       : 1;
     render();
     $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
+    return;
+  }
+  if (
+    target instanceof HTMLInputElement &&
+    target.dataset.role === 'preview-index-input' &&
+    state.view === 'preview'
+  ) {
+    const total = state.previewList.length;
+    const value = Number(target.value);
+    if (!Number.isFinite(value) || total === 0) {
+      render();
+      return;
+    }
+    const index = Math.min(Math.max(1, Math.round(value)), total) - 1;
+    if (!previewGoto(index)) render();
   }
 });
 
