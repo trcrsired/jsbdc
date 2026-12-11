@@ -2200,6 +2200,26 @@
     ]
   },
   {
+    "e": "Curse of the Worgen",
+    "c": "The curse that turns humans into worgen, tied to the Druids of the Scythe and the wolf ancient Goldrinn.\n狼人诅咒，把人类变成狼人的诅咒，与镰刀德鲁伊和狼族古神戈德林有关。",
+    "sents": [
+      [
+        "The Curse of the Worgen spread through Gilneas.",
+        "狼人诅咒在吉尔尼斯蔓延。"
+      ]
+    ],
+    "wg": [
+      [
+        "Worgen",
+        "狼人"
+      ],
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ]
+    ]
+  },
+  {
     "e": "Cutting Edge",
     "c": "An achievement for defeating the final Mythic boss before the next tier releases, often shortened to CE.\n引领潮流（史诗），在下一赛季开放前击败史诗最终首领的成就，常简称 CE。",
     "sents": [
@@ -2296,6 +2316,30 @@
       [
         "healer",
         "治疗"
+      ]
+    ]
+  },
+  {
+    "e": "Darius Crowley",
+    "c": "A Gilnean noble and rebel leader who opposed Genn's isolation and later commanded worgen forces.\n达利乌斯·克罗雷，反对吉恩孤立政策的吉尔尼斯贵族和叛军领袖，后来指挥狼人部队。",
+    "sents": [
+      [
+        "Darius Crowley became a worgen leader during the fall of Gilneas.",
+        "吉尔尼斯陷落期间，达利乌斯·克罗雷成为狼人领袖。"
+      ]
+    ],
+    "wg": [
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ],
+      [
+        "Worgen",
+        "狼人"
+      ],
+      [
+        "Genn Greymane",
+        "吉恩·格雷迈恩"
       ]
     ]
   },
@@ -4244,6 +4288,74 @@
     ]
   },
   {
+    "e": "Genn Greymane",
+    "c": "The king of Gilneas and leader of the worgen, later a prominent Alliance commander.\n吉恩·格雷迈恩，吉尔尼斯国王和狼人领袖，后来成为联盟的重要指挥官。",
+    "sents": [
+      [
+        "Genn Greymane led the Gilnean worgen into the Alliance.",
+        "吉恩·格雷迈恩带领吉尔尼斯狼人加入联盟。"
+      ]
+    ],
+    "wg": [
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ],
+      [
+        "Worgen",
+        "狼人"
+      ],
+      [
+        "Alliance",
+        "联盟"
+      ]
+    ]
+  },
+  {
+    "e": "Gilnean",
+    "c": "A person or thing from Gilneas; Gilnean humans became worgen after the curse spread.\n吉尔尼斯人，来自吉尔尼斯的人或事物；诅咒蔓延后吉尔尼斯人类变成了狼人。",
+    "sents": [
+      [
+        "Gilnean refugees rebuilt their lives in the Alliance.",
+        "吉尔尼斯难民在联盟中重建生活。"
+      ]
+    ],
+    "wg": [
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ],
+      [
+        "Worgen",
+        "狼人"
+      ]
+    ]
+  },
+  {
+    "e": "Gilneas",
+    "c": "The isolated human kingdom behind the Greymane Wall, whose people were transformed by the worgen curse and later joined the Alliance.\n吉尔尼斯，格雷迈恩之墙后与世隔绝的人类王国，其人民被狼人诅咒转化，后来加入联盟。",
+    "sents": [
+      [
+        "Gilneas was sealed off from the rest of the world for years.",
+        "吉尔尼斯多年来与世隔绝。"
+      ]
+    ],
+    "wg": [
+      [
+        "Worgen",
+        "狼人"
+      ],
+      [
+        "Genn Greymane",
+        "吉恩·格雷迈恩"
+      ],
+      [
+        "Greymane Wall",
+        "格雷迈恩之墙"
+      ]
+    ]
+  },
+  {
     "e": "Gladiator",
     "c": "A high PvP title awarded for finishing a season at a strong arena rating.\n角斗士，在赛季结束时以较高竞技场等级获得的 PvP 头衔。",
     "sents": [
@@ -4360,6 +4472,26 @@
       [
         "parse",
         "评分"
+      ]
+    ]
+  },
+  {
+    "e": "Greymane Wall",
+    "c": "The massive wall that isolated Gilneas from Lordaeron and the rest of the world.\n格雷迈恩之墙，将吉尔尼斯与洛丹伦及世界其他地方隔绝的巨大城墙。",
+    "sents": [
+      [
+        "The Greymane Wall kept Gilneas out of the Third War.",
+        "格雷迈恩之墙让吉尔尼斯置身第三次大战之外。"
+      ]
+    ],
+    "wg": [
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ],
+      [
+        "Genn Greymane",
+        "吉恩·格雷迈恩"
       ]
     ]
   },
@@ -11680,6 +11812,30 @@
       [
         "Holy Paladin",
         "神圣圣骑士"
+      ]
+    ]
+  },
+  {
+    "e": "Worgen",
+    "c": "The werewolf-like race born from the worgen curse. Playable worgen are Gilnean humans who joined the Alliance.\n狼人，由狼人诅咒产生的狼形种族。可玩狼人是加入联盟的吉尔尼斯人类。",
+    "sents": [
+      [
+        "Worgen can switch between human and wolf forms.",
+        "狼人可以在人形和狼形之间切换。"
+      ]
+    ],
+    "wg": [
+      [
+        "Gilneas",
+        "吉尔尼斯"
+      ],
+      [
+        "Genn Greymane",
+        "吉恩·格雷迈恩"
+      ],
+      [
+        "Curse of the Worgen",
+        "狼人诅咒"
       ]
     ]
   },
