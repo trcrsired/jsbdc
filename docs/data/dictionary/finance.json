@@ -881,6 +881,26 @@
     ]
   },
   {
+    "e": "Berkshire Hathaway",
+    "c": "Warren Buffett's conglomerate, owning insurance, railroads, utilities and a large stock portfolio.\n伯克希尔·哈撒韦，巴菲特旗下的综合企业集团，拥有保险、铁路、公用事业和大量股票投资。",
+    "sents": [
+      [
+        "Berkshire Hathaway's annual meeting draws tens of thousands of shareholders.",
+        "伯克希尔·哈撒韦的年度股东大会吸引数万名股东。"
+      ]
+    ],
+    "wg": [
+      [
+        "Warren Buffett",
+        "沃伦·巴菲特"
+      ],
+      [
+        "BRK.B",
+        "伯克希尔·哈撒韦 B 类股"
+      ]
+    ]
+  },
+  {
     "e": "beta",
     "c": "A measure of how much a stock or portfolio moves relative to the overall market.\n贝塔，衡量股票或投资组合相对整体市场波动程度的指标。",
     "sents": [
@@ -3111,6 +3131,26 @@
     ]
   },
   {
+    "e": "Donald Trump",
+    "c": "The 45th and 47th US president, known in markets for tax cuts, tariffs, deregulation, pressure on the Federal Reserve and a confrontational trade policy toward China.\n唐纳德·特朗普，美国第 45 任和第 47 任总统，在市场方面以减税、关税、放松监管、施压美联储以及对华强硬贸易政策著称。",
+    "sents": [
+      [
+        "Donald Trump's tariff announcements often moved stocks, bonds and the dollar.",
+        "特朗普的关税公告常常推动股票、债券和美元波动。"
+      ]
+    ],
+    "wg": [
+      [
+        "trade war",
+        "贸易战"
+      ],
+      [
+        "tariff",
+        "关税"
+      ]
+    ]
+  },
+  {
     "e": "Donchian Channels",
     "c": "Channels formed by the highest high and lowest low over a set period.\n唐奇安通道，由一定时期内最高价和最低价形成的通道。",
     "sents": [
@@ -3833,6 +3873,26 @@
       [
         "Silicon Valley Bank",
         "硅谷银行"
+      ]
+    ]
+  },
+  {
+    "e": "Fed chair",
+    "c": "The chair of the Federal Reserve Board, the most influential monetary-policy position in the world.\n美联储主席，美联储理事会主席，全球最具影响力的货币政策职位。",
+    "sents": [
+      [
+        "The Fed chair's speeches can move global markets within minutes.",
+        "美联储主席的讲话能在几分钟内推动全球市场。"
+      ]
+    ],
+    "wg": [
+      [
+        "the Fed",
+        "美联储"
+      ],
+      [
+        "Jerome Powell",
+        "杰罗姆·鲍威尔"
       ]
     ]
   },
@@ -5530,6 +5590,26 @@
     ]
   },
   {
+    "e": "Jack Bogle",
+    "c": "The founder of Vanguard and the leading popularizer of low-cost index funds.\n杰克·博格尔，先锋集团创始人、低成本指数基金的主要推广者。",
+    "sents": [
+      [
+        "Jack Bogle argued that most investors are better off owning the whole market at low cost.",
+        "杰克·博格尔认为，大多数投资者以低成本持有整个市场会更好。"
+      ]
+    ],
+    "wg": [
+      [
+        "index fund",
+        "指数基金"
+      ],
+      [
+        "Vanguard",
+        "先锋集团"
+      ]
+    ]
+  },
+  {
     "e": "JD",
     "c": "JD.com, a major Chinese e-commerce and logistics company.\n京东，中国主要的电商和物流公司。",
     "sents": [
@@ -5546,6 +5626,26 @@
       [
         "platform",
         "平台"
+      ]
+    ]
+  },
+  {
+    "e": "Jerome Powell",
+    "c": "An American lawyer and former investment banker who chaired the Federal Reserve from 2018 to 2026, leading it through the pandemic and the subsequent inflation surge. He was succeeded by Kevin Warsh.\n杰罗姆·鲍威尔，美国律师、前投资银行家，2018 至 2026 年担任美联储主席，带领美联储经历疫情和随后的通胀飙升，后由凯文·沃什接任。",
+    "sents": [
+      [
+        "Jerome Powell's Fed cut rates to zero in 2020 and later raised them sharply to fight inflation.",
+        "鲍威尔领导的美联储在 2020 年将利率降至零，后来又大幅加息以对抗通胀。"
+      ]
+    ],
+    "wg": [
+      [
+        "the Fed",
+        "美联储"
+      ],
+      [
+        "Kevin Warsh",
+        "凯文·沃什"
       ]
     ]
   },
@@ -5649,6 +5749,26 @@
       [
         "ATR",
         "平均真实波幅（ATR）"
+      ]
+    ]
+  },
+  {
+    "e": "Kevin Warsh",
+    "c": "An American economist, former Federal Reserve governor and former Morgan Stanley banker who became Chair of the Federal Reserve in 2026. He is often described as hawkish on inflation and skeptical of prolonged easy money.\n凯文·沃什，美国经济学家、前美联储理事、前摩根士丹利银行家，2026 年出任美联储主席。他常被描述为在通胀问题上偏鹰派、对长期宽松货币持怀疑态度。",
+    "sents": [
+      [
+        "Kevin Warsh took over the Fed amid debate over how fast to cut rates.",
+        "凯文·沃什在关于多快降息的争论中接掌美联储。"
+      ]
+    ],
+    "wg": [
+      [
+        "the Fed",
+        "美联储"
+      ],
+      [
+        "Jerome Powell",
+        "杰罗姆·鲍威尔"
       ]
     ]
   },
@@ -10914,6 +11034,26 @@
     ]
   },
   {
+    "e": "Tom Nash",
+    "c": "A markets commentator and YouTuber known for macro and stock-market analysis, often with a contrarian or bearish tone.\n汤姆·纳什，市场评论员和 YouTuber，以宏观经济和股市分析著称，观点常偏逆向或看跌。",
+    "sents": [
+      [
+        "Tom Nash often warns about bubbles and excessive leverage.",
+        "汤姆·纳什经常警告泡沫和过度杠杆。"
+      ]
+    ],
+    "wg": [
+      [
+        "bubble",
+        "泡沫"
+      ],
+      [
+        "leverage",
+        "杠杆"
+      ]
+    ]
+  },
+  {
     "e": "too big to fail",
     "c": "Describing institutions so important that governments are afraid to let them collapse.\n大到不能倒，指机构重要到政府不敢让其倒闭。",
     "sents": [
@@ -11943,6 +12083,26 @@
     ],
     "st": [
       "Frontline: Age of Easy Money"
+    ]
+  },
+  {
+    "e": "Warren Buffett",
+    "c": "The chairman and former CEO of Berkshire Hathaway, widely regarded as the most famous value investor.\n沃伦·巴菲特，伯克希尔·哈撒韦董事长兼前首席执行官，被普遍视为最著名的价值投资者。",
+    "sents": [
+      [
+        "Warren Buffett built Berkshire Hathaway into a giant through long-term value investing.",
+        "沃伦·巴菲特通过长期价值投资把伯克希尔·哈撒韦打造成巨头。"
+      ]
+    ],
+    "wg": [
+      [
+        "value investing",
+        "价值投资"
+      ],
+      [
+        "BRK.B",
+        "伯克希尔·哈撒韦 B 类股"
+      ]
     ]
   },
   {

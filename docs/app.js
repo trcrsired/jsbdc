@@ -1072,6 +1072,7 @@ const BOOK_NAMES = {
   72: { zh: '错题本', en: 'Failed Words' },
   73: { zh: '金融', en: 'Finance' },
   74: { zh: '魔兽世界', en: 'World of Warcraft' },
+  75: { zh: '医学', en: 'Medical' },
 };
 
 const t = (key, params) => {

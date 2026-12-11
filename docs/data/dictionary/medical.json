@@ -1,0 +1,7422 @@
+[
+  {
+    "e": "abdominal pain",
+    "c": "Pain anywhere in the abdomen, from mild cramps to a surgical emergency.\n腹痛，腹部任何部位的疼痛，从轻微绞痛到外科急症不等。",
+    "sents": [
+      [
+        "Severe abdominal pain with fever needs urgent assessment.",
+        "严重腹痛伴发热需要紧急评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "stomachache",
+        "胃痛或肚子痛"
+      ],
+      [
+        "appendicitis",
+        "阑尾炎"
+      ]
+    ]
+  },
+  {
+    "e": "abscess",
+    "c": "A pocket of pus caused by bacterial infection, often at a tooth root.\n脓肿，细菌感染引起的脓液积聚，常位于牙根。",
+    "sents": [
+      [
+        "A dental abscess needs prompt treatment.",
+        "牙脓肿需要及时治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "root canal",
+        "根管治疗"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "ACE inhibitor",
+    "c": "A blood pressure medicine that relaxes blood vessels.\nACE 抑制剂，放松血管的降压药。",
+    "sents": [
+      [
+        "ACE inhibitors are common first-line blood pressure medicines.",
+        "ACE 抑制剂是常见的首选降压药。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "hypertension",
+        "高血压"
+      ]
+    ]
+  },
+  {
+    "e": "acetaminophen",
+    "c": "A common pain and fever medicine, called paracetamol in many countries.\n对乙酰氨基酚，常见的止痛退热药，许多国家称为扑热息痛。",
+    "sents": [
+      [
+        "Acetaminophen is easier on the stomach than ibuprofen.",
+        "对乙酰氨基酚比布洛芬更不伤胃。"
+      ]
+    ],
+    "wg": [
+      [
+        "ibuprofen",
+        "布洛芬"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "acid reflux",
+    "c": "Stomach acid flowing back into the esophagus, causing heartburn.\n胃酸反流，胃酸回流到食管并引起烧心。",
+    "sents": [
+      [
+        "Acid reflux is worse after large meals or lying down.",
+        "胃酸反流在大餐后或躺下时更严重。"
+      ]
+    ],
+    "wg": [
+      [
+        "heartburn",
+        "烧心"
+      ],
+      [
+        "GERD",
+        "胃食管反流病"
+      ]
+    ]
+  },
+  {
+    "e": "acne",
+    "c": "A common skin condition involving blocked pores and inflammation.\n痤疮，涉及毛孔阻塞和炎症的常见皮肤病。",
+    "sents": [
+      [
+        "Acne is common during adolescence but can persist into adulthood.",
+        "痤疮常见于青春期，但可持续到成年。"
+      ]
+    ],
+    "wg": [
+      [
+        "skin",
+        "皮肤"
+      ],
+      [
+        "inflammation",
+        "炎症"
+      ]
+    ]
+  },
+  {
+    "e": "acute",
+    "c": "Beginning suddenly and usually lasting a short time.\n急性的，突然发生且通常持续时间较短。",
+    "sents": [
+      [
+        "Acute pain after an injury often improves within days.",
+        "受伤后的急性疼痛通常几天内改善。"
+      ]
+    ],
+    "wg": [
+      [
+        "chronic",
+        "慢性的"
+      ],
+      [
+        "severe",
+        "严重的"
+      ]
+    ]
+  },
+  {
+    "e": "ADHD",
+    "c": "Attention-deficit/hyperactivity disorder: a neurodevelopmental condition affecting attention and impulse control.\n注意缺陷多动障碍，影响注意力和冲动控制的神经发育疾病。",
+    "sents": [
+      [
+        "ADHD can affect school, work and relationships.",
+        "多动症会影响学习、工作和人际关系。"
+      ]
+    ],
+    "wg": [
+      [
+        "attention",
+        "注意力"
+      ],
+      [
+        "stimulant",
+        "兴奋剂"
+      ]
+    ]
+  },
+  {
+    "e": "aerosol",
+    "c": "Tiny airborne particles that can carry pathogens and travel long distances.\n气溶胶，可携带病原体并远距离传播的微小空气颗粒。",
+    "sents": [
+      [
+        "Good ventilation reduces aerosol transmission indoors.",
+        "良好通风可减少室内气溶胶传播。"
+      ]
+    ],
+    "wg": [
+      [
+        "N95 mask",
+        "N95 口罩"
+      ],
+      [
+        "ventilation",
+        "通风"
+      ]
+    ]
+  },
+  {
+    "e": "ageusia",
+    "c": "Loss of the sense of taste.\n味觉丧失，失去味觉。",
+    "sents": [
+      [
+        "Ageusia often accompanies anosmia in COVID-19.",
+        "新冠中味觉丧失常与嗅觉丧失同时出现。"
+      ]
+    ],
+    "wg": [
+      [
+        "anosmia",
+        "嗅觉丧失"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "albuterol",
+    "c": "A short-acting bronchodilator used as a rescue inhaler for asthma.\n沙丁胺醇，用作哮喘急救吸入剂的短效支气管扩张剂。",
+    "sents": [
+      [
+        "She used albuterol when her chest tightened.",
+        "胸口发紧时她使用了沙丁胺醇。"
+      ]
+    ],
+    "wg": [
+      [
+        "bronchodilator",
+        "支气管扩张剂"
+      ],
+      [
+        "asthma",
+        "哮喘"
+      ]
+    ]
+  },
+  {
+    "e": "allergy",
+    "c": "An immune reaction to a normally harmless substance such as pollen, food or medication.\n过敏，免疫系统对花粉、食物或药物等通常无害物质的反应。",
+    "sents": [
+      [
+        "Seasonal allergy causes sneezing, itchy eyes and a runny nose.",
+        "季节性过敏导致打喷嚏、眼睛痒和流鼻涕。"
+      ]
+    ],
+    "wg": [
+      [
+        "antihistamine",
+        "抗组胺药"
+      ],
+      [
+        "anaphylaxis",
+        "过敏性休克"
+      ]
+    ]
+  },
+  {
+    "e": "Alzheimer's disease",
+    "c": "The most common cause of dementia, involving progressive memory loss and brain changes.\n阿尔茨海默病，最常见的痴呆原因，涉及进行性记忆丧失和大脑改变。",
+    "sents": [
+      [
+        "Alzheimer's disease usually develops slowly over years.",
+        "阿尔茨海默病通常多年缓慢发展。"
+      ]
+    ],
+    "wg": [
+      [
+        "dementia",
+        "痴呆"
+      ],
+      [
+        "memory",
+        "记忆"
+      ]
+    ]
+  },
+  {
+    "e": "amalgam",
+    "c": "A silver-colored filling material made of mercury mixed with other metals.\n银汞合金，由汞与其他金属混合制成的银色补牙材料。",
+    "sents": [
+      [
+        "Amalgam fillings are strong but visible.",
+        "银汞合金充填坚固但比较显眼。"
+      ]
+    ],
+    "wg": [
+      [
+        "filling",
+        "补牙"
+      ],
+      [
+        "composite filling",
+        "复合树脂充填"
+      ]
+    ]
+  },
+  {
+    "e": "amoxicillin",
+    "c": "A common penicillin-type antibiotic used for ear, throat and chest infections.\n阿莫西林，用于耳、喉和胸部感染的常见青霉素类抗生素。",
+    "sents": [
+      [
+        "Amoxicillin is often used for strep throat.",
+        "阿莫西林常用于链球菌性咽炎。"
+      ]
+    ],
+    "wg": [
+      [
+        "penicillin",
+        "青霉素"
+      ],
+      [
+        "strep throat",
+        "链球菌性咽炎"
+      ]
+    ]
+  },
+  {
+    "e": "anaphylaxis",
+    "c": "A severe, life-threatening allergic reaction that can cause airway swelling and low blood pressure.\n过敏性休克，可能危及生命的严重过敏反应，可导致气道肿胀和低血压。",
+    "sents": [
+      [
+        "Anaphylaxis is treated immediately with epinephrine.",
+        "过敏性休克需立即使用肾上腺素治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "epinephrine",
+        "肾上腺素"
+      ],
+      [
+        "hives",
+        "荨麻疹"
+      ]
+    ]
+  },
+  {
+    "e": "anemia",
+    "c": "A condition with too few red blood cells or too little hemoglobin.\n贫血，红细胞过少或血红蛋白不足的疾病。",
+    "sents": [
+      [
+        "Anemia can cause fatigue, pale skin and shortness of breath.",
+        "贫血可引起疲劳、皮肤苍白和呼吸困难。"
+      ]
+    ],
+    "wg": [
+      [
+        "hemoglobin",
+        "血红蛋白"
+      ],
+      [
+        "fatigue",
+        "疲劳"
+      ]
+    ]
+  },
+  {
+    "e": "anesthesia",
+    "c": "Medicine that prevents pain during surgery or procedures.\n麻醉，在手术或操作中防止疼痛的药物。",
+    "sents": [
+      [
+        "Local anesthesia numbs only a small area.",
+        "局部麻醉只麻痹小范围区域。"
+      ]
+    ],
+    "wg": [
+      [
+        "surgery",
+        "手术"
+      ],
+      [
+        "pain",
+        "疼痛"
+      ]
+    ]
+  },
+  {
+    "e": "angina",
+    "c": "Chest pain caused by reduced blood flow to the heart muscle.\n心绞痛，心肌血流减少引起的胸痛。",
+    "sents": [
+      [
+        "Angina often feels like pressure and is triggered by exertion.",
+        "心绞痛常表现为压迫感，并由劳累诱发。"
+      ]
+    ],
+    "wg": [
+      [
+        "heart attack",
+        "心脏病发作"
+      ],
+      [
+        "nitroglycerin",
+        "硝酸甘油"
+      ]
+    ]
+  },
+  {
+    "e": "anosmia",
+    "c": "Loss of the sense of smell.\n嗅觉丧失，失去嗅觉。",
+    "sents": [
+      [
+        "Anosmia was a common early sign of COVID-19.",
+        "嗅觉丧失曾是新冠常见的早期信号。"
+      ]
+    ],
+    "wg": [
+      [
+        "ageusia",
+        "味觉丧失"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "antibiotic",
+    "c": "A medicine that kills or stops bacteria, but not viruses.\n抗生素，杀死或抑制细菌但不能对抗病毒的药物。",
+    "sents": [
+      [
+        "Antibiotics do not work for the common cold.",
+        "抗生素对普通感冒无效。"
+      ]
+    ],
+    "wg": [
+      [
+        "bacteria",
+        "细菌"
+      ],
+      [
+        "amoxicillin",
+        "阿莫西林"
+      ]
+    ]
+  },
+  {
+    "e": "antibody",
+    "c": "A protein made by the immune system that targets a specific antigen.\n抗体，免疫系统产生的针对特定抗原的蛋白。",
+    "sents": [
+      [
+        "Antibodies help neutralize viruses and bacteria.",
+        "抗体帮助中和病毒和细菌。"
+      ]
+    ],
+    "wg": [
+      [
+        "immune system",
+        "免疫系统"
+      ],
+      [
+        "vaccine",
+        "疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "anticoagulant",
+    "c": "A blood thinner that prevents or treats clots.\n抗凝药，预防或治疗血栓的血液稀释剂。",
+    "sents": [
+      [
+        "Anticoagulants reduce stroke risk in atrial fibrillation.",
+        "抗凝药降低房颤患者的中风风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "thrombosis",
+        "血栓形成"
+      ],
+      [
+        "warfarin",
+        "华法林"
+      ]
+    ]
+  },
+  {
+    "e": "antidepressant",
+    "c": "A medicine used to treat depression and some anxiety disorders.\n抗抑郁药，用于治疗抑郁症和部分焦虑障碍的药物。",
+    "sents": [
+      [
+        "Antidepressants are often combined with therapy.",
+        "抗抑郁药常与心理治疗结合使用。"
+      ]
+    ],
+    "wg": [
+      [
+        "SSRI",
+        "选择性 5-羟色胺再摄取抑制剂"
+      ],
+      [
+        "depression",
+        "抑郁症"
+      ]
+    ]
+  },
+  {
+    "e": "antiemetic",
+    "c": "A medicine that prevents or treats nausea and vomiting.\n止吐药，预防或治疗恶心和呕吐的药物。",
+    "sents": [
+      [
+        "An antiemetic helped control her nausea after surgery.",
+        "止吐药帮助控制了她术后的恶心。"
+      ]
+    ],
+    "wg": [
+      [
+        "nausea",
+        "恶心"
+      ],
+      [
+        "vomiting",
+        "呕吐"
+      ]
+    ]
+  },
+  {
+    "e": "antifungal",
+    "c": "A medicine that treats fungal infections.\n抗真菌药，治疗真菌感染的药物。",
+    "sents": [
+      [
+        "Antifungal cream cleared the athlete's foot.",
+        "抗真菌药膏治愈了脚气。"
+      ]
+    ],
+    "wg": [
+      [
+        "fungal infection",
+        "真菌感染"
+      ],
+      [
+        "antibiotic",
+        "抗生素"
+      ]
+    ]
+  },
+  {
+    "e": "antihistamine",
+    "c": "A medicine that blocks histamine and reduces allergy symptoms.\n抗组胺药，阻断组胺并减轻过敏症状的药物。",
+    "sents": [
+      [
+        "Antihistamines can make you drowsy.",
+        "抗组胺药可能让人犯困。"
+      ]
+    ],
+    "wg": [
+      [
+        "allergy",
+        "过敏"
+      ],
+      [
+        "itching",
+        "瘙痒"
+      ]
+    ]
+  },
+  {
+    "e": "antiviral",
+    "c": "A medicine that treats viral infections by slowing or stopping the virus.\n抗病毒药，通过减慢或阻止病毒来治疗病毒感染的药物。",
+    "sents": [
+      [
+        "Antivirals work best when started early.",
+        "抗病毒药尽早开始效果最好。"
+      ]
+    ],
+    "wg": [
+      [
+        "virus",
+        "病毒"
+      ],
+      [
+        "oseltamivir",
+        "奥司他韦"
+      ]
+    ]
+  },
+  {
+    "e": "anxiety",
+    "c": "A feeling of worry or fear that can become excessive and interfere with daily life.\n焦虑，担忧或恐惧感，可能过度并影响日常生活。",
+    "sents": [
+      [
+        "Anxiety disorders can cause physical symptoms such as palpitations.",
+        "焦虑障碍可引起心悸等身体症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "depression",
+        "抑郁症"
+      ],
+      [
+        "panic attack",
+        "惊恐发作"
+      ]
+    ]
+  },
+  {
+    "e": "appendicitis",
+    "c": "Inflammation of the appendix, a surgical emergency.\n阑尾炎，阑尾发炎，属于外科急症。",
+    "sents": [
+      [
+        "Appendicitis often causes pain that moves to the lower right abdomen.",
+        "阑尾炎常导致疼痛转移到右下腹。"
+      ]
+    ],
+    "wg": [
+      [
+        "abdominal pain",
+        "腹痛"
+      ],
+      [
+        "surgery",
+        "手术"
+      ]
+    ]
+  },
+  {
+    "e": "appendix",
+    "c": "A small pouch attached to the large intestine that can become inflamed.\n阑尾，附着在大肠上的小囊，可能发炎。",
+    "sents": [
+      [
+        "Appendicitis is inflammation of the appendix.",
+        "阑尾炎是阑尾发炎。"
+      ]
+    ],
+    "wg": [
+      [
+        "appendicitis",
+        "阑尾炎"
+      ],
+      [
+        "intestine",
+        "肠"
+      ]
+    ]
+  },
+  {
+    "e": "appointment",
+    "c": "A scheduled time to see a doctor or other clinician.\n预约，与医生或其他医务人员约定的就诊时间。",
+    "sents": [
+      [
+        "I made an appointment for next Tuesday.",
+        "我预约了下周二就诊。"
+      ]
+    ],
+    "wg": [
+      [
+        "referral",
+        "转诊"
+      ],
+      [
+        "follow-up",
+        "复诊"
+      ]
+    ]
+  },
+  {
+    "e": "arrhythmia",
+    "c": "An abnormal heart rhythm.\n心律失常，异常的心跳节律。",
+    "sents": [
+      [
+        "Atrial fibrillation is a common arrhythmia.",
+        "心房颤动是常见的心律失常。"
+      ]
+    ],
+    "wg": [
+      [
+        "atrial fibrillation",
+        "心房颤动"
+      ],
+      [
+        "palpitations",
+        "心悸"
+      ]
+    ]
+  },
+  {
+    "e": "artery",
+    "c": "A blood vessel that carries blood away from the heart.\n动脉，把血液从心脏输送出去的血管。",
+    "sents": [
+      [
+        "Arteries can narrow with cholesterol buildup.",
+        "动脉会因胆固醇堆积而变窄。"
+      ]
+    ],
+    "wg": [
+      [
+        "vein",
+        "静脉"
+      ],
+      [
+        "blood pressure",
+        "血压"
+      ]
+    ]
+  },
+  {
+    "e": "arthritis",
+    "c": "Inflammation of one or more joints, causing pain and stiffness.\n关节炎，一个或多个关节发炎，导致疼痛和僵硬。",
+    "sents": [
+      [
+        "Arthritis can be degenerative or autoimmune.",
+        "关节炎可以是退行性或自身免疫性。"
+      ]
+    ],
+    "wg": [
+      [
+        "osteoarthritis",
+        "骨关节炎"
+      ],
+      [
+        "rheumatoid arthritis",
+        "类风湿关节炎"
+      ]
+    ]
+  },
+  {
+    "e": "aspirin",
+    "c": "A medicine used for pain, fever and preventing blood clots.\n阿司匹林，用于止痛、退热和预防血栓的药物。",
+    "sents": [
+      [
+        "Low-dose aspirin is sometimes used to prevent heart attacks.",
+        "低剂量阿司匹林有时用于预防心脏病发作。"
+      ]
+    ],
+    "wg": [
+      [
+        "NSAID",
+        "非甾体抗炎药"
+      ],
+      [
+        "anticoagulant",
+        "抗凝药"
+      ]
+    ]
+  },
+  {
+    "e": "asthma",
+    "c": "A chronic condition in which the airways narrow and become inflamed, causing wheezing and shortness of breath.\n哮喘，气道变窄并发炎的慢性疾病，导致喘鸣和呼吸困难。",
+    "sents": [
+      [
+        "Asthma is often treated with inhaled bronchodilators and steroids.",
+        "哮喘通常用吸入支气管扩张剂和激素治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "wheezing",
+        "喘鸣"
+      ],
+      [
+        "albuterol",
+        "沙丁胺醇"
+      ]
+    ]
+  },
+  {
+    "e": "atrial fibrillation",
+    "c": "An irregular, often rapid heart rhythm that increases stroke risk.\n心房颤动，不规则且常较快的心律，增加中风风险。",
+    "sents": [
+      [
+        "Atrial fibrillation is often treated with rate control and blood thinners.",
+        "房颤通常用控制心率和抗凝治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "arrhythmia",
+        "心律失常"
+      ],
+      [
+        "anticoagulant",
+        "抗凝药"
+      ]
+    ]
+  },
+  {
+    "e": "attention",
+    "c": "The ability to focus on a task or stimulus.\n注意力，专注于任务或刺激的能力。",
+    "sents": [
+      [
+        "ADHD affects attention and impulse control.",
+        "多动症影响注意力和冲动控制。"
+      ]
+    ],
+    "wg": [
+      [
+        "ADHD",
+        "注意缺陷多动障碍"
+      ],
+      [
+        "brain",
+        "大脑"
+      ]
+    ]
+  },
+  {
+    "e": "aura",
+    "c": "A warning sensation or visual change before a migraine or seizure.\n先兆，偏头痛或癫痫发作前的预警感觉或视觉变化。",
+    "sents": [
+      [
+        "She sees flashing lights as a migraine aura.",
+        "她看到闪光作为偏头痛先兆。"
+      ]
+    ],
+    "wg": [
+      [
+        "migraine",
+        "偏头痛"
+      ],
+      [
+        "seizure",
+        "癫痫发作"
+      ]
+    ]
+  },
+  {
+    "e": "autoimmune",
+    "c": "Describing a condition in which the immune system attacks the body's own tissues.\n自身免疫的，指免疫系统攻击自身组织的疾病。",
+    "sents": [
+      [
+        "Rheumatoid arthritis and psoriasis are autoimmune conditions.",
+        "类风湿关节炎和银屑病是自身免疫疾病。"
+      ]
+    ],
+    "wg": [
+      [
+        "immune system",
+        "免疫系统"
+      ],
+      [
+        "rheumatoid arthritis",
+        "类风湿关节炎"
+      ]
+    ]
+  },
+  {
+    "e": "back pain",
+    "c": "Pain in the lower, middle or upper back, often from muscles, discs or joints.\n背痛，下背、中背或上背疼痛，常来自肌肉、椎间盘或关节。",
+    "sents": [
+      [
+        "Most back pain improves with activity and time.",
+        "大多数背痛会随活动和时间改善。"
+      ]
+    ],
+    "wg": [
+      [
+        "sciatica",
+        "坐骨神经痛"
+      ],
+      [
+        "sprain",
+        "扭伤"
+      ]
+    ]
+  },
+  {
+    "e": "bacteria",
+    "c": "Single-celled microorganisms, some of which cause infection.\n细菌，单细胞微生物，其中一些会引起感染。",
+    "sents": [
+      [
+        "Bacteria can be treated with antibiotics, unlike viruses.",
+        "与病毒不同，细菌可以用抗生素治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "virus",
+        "病毒"
+      ],
+      [
+        "antibiotic",
+        "抗生素"
+      ]
+    ]
+  },
+  {
+    "e": "benzodiazepine",
+    "c": "A sedative medicine used for anxiety, seizures or procedures, with dependence risk.\n苯二氮䓬类，用于焦虑、癫痫或操作的镇静药，有依赖风险。",
+    "sents": [
+      [
+        "Benzodiazepines are usually prescribed short-term.",
+        "苯二氮䓬类通常短期处方。"
+      ]
+    ],
+    "wg": [
+      [
+        "anxiety",
+        "焦虑"
+      ],
+      [
+        "seizure",
+        "癫痫发作"
+      ]
+    ]
+  },
+  {
+    "e": "beta blocker",
+    "c": "A medicine that slows the heart and lowers blood pressure.\nβ 受体阻滞剂，减慢心率并降低血压的药物。",
+    "sents": [
+      [
+        "Beta blockers are used for high blood pressure and arrhythmias.",
+        "β 受体阻滞剂用于高血压和心律失常。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "arrhythmia",
+        "心律失常"
+      ]
+    ]
+  },
+  {
+    "e": "biopsy",
+    "c": "Removal of a small tissue sample for laboratory examination.\n活检，取少量组织样本进行实验室检查。",
+    "sents": [
+      [
+        "A biopsy is needed to confirm whether a growth is cancer.",
+        "需要活检来确认肿块是否为癌症。"
+      ]
+    ],
+    "wg": [
+      [
+        "culture",
+        "培养"
+      ],
+      [
+        "diagnosis",
+        "诊断"
+      ]
+    ]
+  },
+  {
+    "e": "bitewing",
+    "c": "A type of dental X-ray that shows the crowns of upper and lower teeth.\n咬翼片，显示上下牙冠的牙科 X 光类型。",
+    "sents": [
+      [
+        "Bitewings are taken during routine checkups.",
+        "常规检查时会拍摄咬翼片。"
+      ]
+    ],
+    "wg": [
+      [
+        "dental X-ray",
+        "牙科 X 光"
+      ],
+      [
+        "cavity",
+        "蛀牙洞"
+      ]
+    ]
+  },
+  {
+    "e": "bladder",
+    "c": "The organ that stores urine before it leaves the body.\n膀胱，在尿液排出前储存尿液的器官。",
+    "sents": [
+      [
+        "A bladder infection causes burning when urinating.",
+        "膀胱感染会导致排尿灼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "urinary tract infection",
+        "尿路感染"
+      ],
+      [
+        "kidney",
+        "肾脏"
+      ]
+    ]
+  },
+  {
+    "e": "bleaching",
+    "c": "The chemical process used in teeth whitening.\n漂白，牙齿美白中使用的化学过程。",
+    "sents": [
+      [
+        "Bleaching can temporarily increase tooth sensitivity.",
+        "漂白可能暂时增加牙齿敏感。"
+      ]
+    ],
+    "wg": [
+      [
+        "whitening",
+        "牙齿美白"
+      ],
+      [
+        "sensitivity",
+        "牙齿敏感"
+      ]
+    ]
+  },
+  {
+    "e": "bleeding",
+    "c": "Loss of blood from vessels, which can be external or internal.\n出血，血液从血管流失，可为外出血或内出血。",
+    "sents": [
+      [
+        "Severe bleeding requires direct pressure and emergency help.",
+        "严重出血需要直接压迫并呼叫急救。"
+      ]
+    ],
+    "wg": [
+      [
+        "hemorrhage",
+        "大出血"
+      ],
+      [
+        "bruising",
+        "瘀伤"
+      ]
+    ]
+  },
+  {
+    "e": "blood glucose",
+    "c": "The amount of sugar in the blood.\n血糖，血液中的糖含量。",
+    "sents": [
+      [
+        "Blood glucose is checked in diabetes care.",
+        "糖尿病管理中会检查血糖。"
+      ]
+    ],
+    "wg": [
+      [
+        "diabetes",
+        "糖尿病"
+      ],
+      [
+        "insulin",
+        "胰岛素"
+      ]
+    ]
+  },
+  {
+    "e": "blood pressure",
+    "c": "The force of blood pushing against artery walls, written as systolic over diastolic.\n血压，血液对动脉壁的压力，以收缩压/舒张压表示。",
+    "sents": [
+      [
+        "High blood pressure often has no symptoms.",
+        "高血压通常没有症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "hypertension",
+        "高血压"
+      ],
+      [
+        "artery",
+        "动脉"
+      ]
+    ]
+  },
+  {
+    "e": "blood test",
+    "c": "A laboratory test on a sample of blood.\n血液检查，对血液样本进行的实验室检查。",
+    "sents": [
+      [
+        "A blood test can check infection, anemia and organ function.",
+        "血液检查可以检查感染、贫血和器官功能。"
+      ]
+    ],
+    "wg": [
+      [
+        "CBC",
+        "全血细胞计数"
+      ],
+      [
+        "blood glucose",
+        "血糖"
+      ]
+    ]
+  },
+  {
+    "e": "blood vessel",
+    "c": "A tube that carries blood through the body, including arteries and veins.\n血管，在全身输送血液的管道，包括动脉和静脉。",
+    "sents": [
+      [
+        "Blood vessels can be damaged by high blood pressure.",
+        "血管可能被高血压损伤。"
+      ]
+    ],
+    "wg": [
+      [
+        "artery",
+        "动脉"
+      ],
+      [
+        "vein",
+        "静脉"
+      ]
+    ]
+  },
+  {
+    "e": "bonding",
+    "c": "Applying tooth-colored resin to repair chips or improve appearance.\n树脂粘接，用牙色树脂修复缺损或改善外观。",
+    "sents": [
+      [
+        "Bonding is a cheap way to fix a small chip.",
+        "粘接是修复小缺损的便宜方法。"
+      ]
+    ],
+    "wg": [
+      [
+        "veneers",
+        "瓷贴面"
+      ],
+      [
+        "filling",
+        "补牙"
+      ]
+    ]
+  },
+  {
+    "e": "bone",
+    "c": "Hard tissue that supports the body and protects organs.\n骨，支撑身体并保护器官的坚硬组织。",
+    "sents": [
+      [
+        "Bones store calcium and make blood cells.",
+        "骨储存钙并制造血细胞。"
+      ]
+    ],
+    "wg": [
+      [
+        "fracture",
+        "骨折"
+      ],
+      [
+        "calcium",
+        "钙"
+      ]
+    ]
+  },
+  {
+    "e": "booster",
+    "c": "An additional vaccine dose that strengthens or restores immunity over time.\n加强针，随时间增强或恢复免疫力的额外疫苗剂量。",
+    "sents": [
+      [
+        "Older adults are often advised to get a booster.",
+        "老年人通常被建议接种加强针。"
+      ]
+    ],
+    "wg": [
+      [
+        "vaccine",
+        "疫苗"
+      ],
+      [
+        "immunity",
+        "免疫力"
+      ]
+    ]
+  },
+  {
+    "e": "braces",
+    "c": "Metal brackets and wires that gradually straighten teeth.\n牙套，逐渐矫正牙齿的金属托槽和钢丝。",
+    "sents": [
+      [
+        "She wore braces for two years.",
+        "她戴了两年牙套。"
+      ]
+    ],
+    "wg": [
+      [
+        "orthodontist",
+        "正畸医生"
+      ],
+      [
+        "clear aligners",
+        "隐形矫治器"
+      ]
+    ]
+  },
+  {
+    "e": "brain",
+    "c": "The organ that controls thought, movement, sensation and body functions.\n大脑，控制思维、运动、感觉和身体功能的器官。",
+    "sents": [
+      [
+        "A stroke can damage part of the brain.",
+        "中风可能损伤部分大脑。"
+      ]
+    ],
+    "wg": [
+      [
+        "nerve",
+        "神经"
+      ],
+      [
+        "stroke",
+        "中风"
+      ]
+    ]
+  },
+  {
+    "e": "brand name",
+    "c": "The trademarked name under which a medicine is sold.\n商品名，药物销售时使用的商标名称。",
+    "sents": [
+      [
+        "The brand name may cost more than the generic.",
+        "商品名药可能比仿制药贵。"
+      ]
+    ],
+    "wg": [
+      [
+        "generic drug",
+        "仿制药"
+      ],
+      [
+        "prescription",
+        "处方"
+      ]
+    ]
+  },
+  {
+    "e": "bridge",
+    "c": "A fixed dental prosthesis that replaces one or more missing teeth.\n牙桥，替代一颗或多颗缺失牙齿的固定修复体。",
+    "sents": [
+      [
+        "A bridge is anchored to the teeth on either side of the gap.",
+        "牙桥固定在缺牙两侧的牙齿上。"
+      ]
+    ],
+    "wg": [
+      [
+        "crown",
+        "牙冠"
+      ],
+      [
+        "implant",
+        "种植体"
+      ]
+    ]
+  },
+  {
+    "e": "bronchitis",
+    "c": "Inflammation of the bronchi, usually causing a persistent cough.\n支气管炎，支气管发炎，通常导致持续咳嗽。",
+    "sents": [
+      [
+        "Acute bronchitis is usually viral and does not need antibiotics.",
+        "急性支气管炎通常为病毒性，不需要抗生素。"
+      ]
+    ],
+    "wg": [
+      [
+        "cough",
+        "咳嗽"
+      ],
+      [
+        "pneumonia",
+        "肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "bronchodilator",
+    "c": "A medicine that opens the airways by relaxing muscles around them.\n支气管扩张剂，通过放松气道周围肌肉来打开气道的药物。",
+    "sents": [
+      [
+        "Bronchodilators relieve asthma wheezing.",
+        "支气管扩张剂缓解哮喘喘鸣。"
+      ]
+    ],
+    "wg": [
+      [
+        "asthma",
+        "哮喘"
+      ],
+      [
+        "albuterol",
+        "沙丁胺醇"
+      ]
+    ]
+  },
+  {
+    "e": "bruising",
+    "c": "Discoloration from blood under the skin after injury.\n瘀伤，受伤后皮下积血导致的变色。",
+    "sents": [
+      [
+        "Easy bruising can be a sign of a bleeding disorder.",
+        "容易瘀伤可能是出血性疾病的迹象。"
+      ]
+    ],
+    "wg": [
+      [
+        "bleeding",
+        "出血"
+      ],
+      [
+        "platelet",
+        "血小板"
+      ]
+    ]
+  },
+  {
+    "e": "brushing",
+    "c": "Cleaning teeth with a toothbrush and toothpaste.\n刷牙，用牙刷和牙膏清洁牙齿。",
+    "sents": [
+      [
+        "Brushing twice a day is the basis of oral hygiene.",
+        "每天刷两次牙是口腔卫生的基础。"
+      ]
+    ],
+    "wg": [
+      [
+        "flossing",
+        "使用牙线"
+      ],
+      [
+        "fluoride",
+        "氟化物"
+      ]
+    ]
+  },
+  {
+    "e": "bruxism",
+    "c": "Grinding or clenching teeth, often during sleep.\n磨牙症，常在睡眠中磨牙或紧咬牙关。",
+    "sents": [
+      [
+        "Bruxism can wear down enamel and cause jaw pain.",
+        "磨牙症会磨损牙釉质并引起颌痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "night guard",
+        "夜磨牙垫"
+      ],
+      [
+        "enamel",
+        "牙釉质"
+      ]
+    ]
+  },
+  {
+    "e": "burn",
+    "c": "Damage to skin or tissue from heat, chemicals, electricity or radiation.\n烧伤，由热、化学物质、电或辐射造成的皮肤或组织损伤。",
+    "sents": [
+      [
+        "Deep burns need professional wound care.",
+        "深度烧伤需要专业伤口护理。"
+      ]
+    ],
+    "wg": [
+      [
+        "wound",
+        "伤口"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "calcium",
+    "c": "A mineral important for bones, muscles and nerve function.\n钙，对骨骼、肌肉和神经功能重要的矿物质。",
+    "sents": [
+      [
+        "Calcium and vitamin D help prevent osteoporosis.",
+        "钙和维生素 D 有助于预防骨质疏松。"
+      ]
+    ],
+    "wg": [
+      [
+        "bone",
+        "骨"
+      ],
+      [
+        "osteoporosis",
+        "骨质疏松"
+      ]
+    ]
+  },
+  {
+    "e": "calculus",
+    "c": "The technical term for tartar.\n牙石，牙结石的专业术语。",
+    "sents": [
+      [
+        "Dental calculus irritates the gums.",
+        "牙石会刺激牙龈。"
+      ]
+    ],
+    "wg": [
+      [
+        "tartar",
+        "牙结石"
+      ],
+      [
+        "plaque",
+        "牙菌斑"
+      ]
+    ]
+  },
+  {
+    "e": "canker sore",
+    "c": "A small painful ulcer inside the mouth.\n口腔溃疡，口腔内的小而疼痛的溃疡。",
+    "sents": [
+      [
+        "Canker sores usually heal within two weeks.",
+        "口腔溃疡通常两周内愈合。"
+      ]
+    ],
+    "wg": [
+      [
+        "cold sore",
+        "唇疱疹"
+      ],
+      [
+        "oral health",
+        "口腔健康"
+      ]
+    ]
+  },
+  {
+    "e": "caries",
+    "c": "The medical term for tooth decay.\n龋，蛀牙的医学术语。",
+    "sents": [
+      [
+        "Dental caries is one of the most common chronic diseases.",
+        "龋齿是最常见的慢性病之一。"
+      ]
+    ],
+    "wg": [
+      [
+        "tooth decay",
+        "龋齿"
+      ],
+      [
+        "cavity",
+        "蛀牙洞"
+      ]
+    ]
+  },
+  {
+    "e": "cavity",
+    "c": "A hole in a tooth caused by decay.\n蛀牙洞，由龋坏造成的牙齿孔洞。",
+    "sents": [
+      [
+        "The dentist found a small cavity on the back molar.",
+        "牙医在后磨牙上发现了一个小蛀洞。"
+      ]
+    ],
+    "wg": [
+      [
+        "tooth decay",
+        "龋齿"
+      ],
+      [
+        "filling",
+        "补牙"
+      ]
+    ]
+  },
+  {
+    "e": "CBC",
+    "c": "Complete blood count: a test measuring red cells, white cells and platelets.\n全血细胞计数，测量红细胞、白细胞和血小板的检查。",
+    "sents": [
+      [
+        "The CBC showed a high white cell count.",
+        "全血细胞计数显示白细胞升高。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood test",
+        "血液检查"
+      ],
+      [
+        "platelet",
+        "血小板"
+      ]
+    ]
+  },
+  {
+    "e": "chest pain",
+    "c": "Pain or pressure in the chest, which can be cardiac, lung-related or muscular.\n胸痛，胸部疼痛或压迫感，可能来自心脏、肺部或肌肉。",
+    "sents": [
+      [
+        "Chest pain with shortness of breath should be treated as an emergency.",
+        "胸痛伴呼吸困难应按急症处理。"
+      ]
+    ],
+    "wg": [
+      [
+        "angina",
+        "心绞痛"
+      ],
+      [
+        "heart attack",
+        "心脏病发作"
+      ]
+    ]
+  },
+  {
+    "e": "chickenpox",
+    "c": "A highly contagious viral infection causing an itchy blister rash.\n水痘，高度传染的病毒感染，导致瘙痒的水疱皮疹。",
+    "sents": [
+      [
+        "Chickenpox is usually mild in children but can be severe in adults.",
+        "水痘在儿童中通常较轻，但在成人中可能严重。"
+      ]
+    ],
+    "wg": [
+      [
+        "shingles",
+        "带状疱疹"
+      ],
+      [
+        "rash",
+        "皮疹"
+      ]
+    ]
+  },
+  {
+    "e": "chief complaint",
+    "c": "The primary symptom or concern that led a patient to seek care, usually stated briefly.\n主诉，促使患者就医的主要症状或担忧，通常简短陈述。",
+    "sents": [
+      [
+        "The doctor wrote the chief complaint at the top of the chart.",
+        "医生把主诉写在病历最上方。"
+      ]
+    ],
+    "wg": [
+      [
+        "complaint",
+        "主诉"
+      ],
+      [
+        "medical history",
+        "病史"
+      ]
+    ]
+  },
+  {
+    "e": "chills",
+    "c": "Feeling cold and shivering, often accompanying fever.\n寒战，感到发冷并颤抖，常伴随发热。",
+    "sents": [
+      [
+        "He had chills and sweats before the fever spiked.",
+        "体温飙升前，他出现寒战和出汗。"
+      ]
+    ],
+    "wg": [
+      [
+        "fever",
+        "发热"
+      ],
+      [
+        "sweating",
+        "出汗"
+      ]
+    ]
+  },
+  {
+    "e": "cholesterol",
+    "c": "A waxy fat in the blood that can build up in arteries.\n胆固醇，血液中可在动脉堆积的蜡状脂肪。",
+    "sents": [
+      [
+        "High cholesterol increases the risk of heart disease.",
+        "高胆固醇会增加心脏病风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "statin",
+        "他汀类药物"
+      ],
+      [
+        "artery",
+        "动脉"
+      ]
+    ]
+  },
+  {
+    "e": "chronic",
+    "c": "Lasting a long time or recurring over months or years.\n慢性的，持续很长时间或在数月至数年内反复。",
+    "sents": [
+      [
+        "Chronic pain needs a long-term management plan.",
+        "慢性疼痛需要长期管理计划。"
+      ]
+    ],
+    "wg": [
+      [
+        "acute",
+        "急性的"
+      ],
+      [
+        "pain",
+        "疼痛"
+      ]
+    ]
+  },
+  {
+    "e": "cirrhosis",
+    "c": "Permanent scarring of the liver that impairs its function.\n肝硬化，肝脏永久性瘢痕化并损害其功能。",
+    "sents": [
+      [
+        "Cirrhosis can cause jaundice, fluid retention and confusion.",
+        "肝硬化可引起黄疸、体液潴留和意识混乱。"
+      ]
+    ],
+    "wg": [
+      [
+        "hepatitis",
+        "肝炎"
+      ],
+      [
+        "liver",
+        "肝脏"
+      ]
+    ]
+  },
+  {
+    "e": "clear aligners",
+    "c": "Removable transparent trays that straighten teeth, often called Invisalign.\n隐形矫治器，可摘除的透明牙套，常称为隐适美。",
+    "sents": [
+      [
+        "Clear aligners are less visible than metal braces.",
+        "隐形矫治器比金属牙套更不显眼。"
+      ]
+    ],
+    "wg": [
+      [
+        "braces",
+        "牙套"
+      ],
+      [
+        "retainer",
+        "保持器"
+      ]
+    ]
+  },
+  {
+    "e": "cold sore",
+    "c": "A blister caused by herpes simplex virus, usually around the lips.\n唇疱疹，通常由单纯疱疹病毒引起、出现在嘴唇周围的疱疹。",
+    "sents": [
+      [
+        "Cold sores are contagious.",
+        "唇疱疹具有传染性。"
+      ]
+    ],
+    "wg": [
+      [
+        "canker sore",
+        "口腔溃疡"
+      ],
+      [
+        "virus",
+        "病毒"
+      ]
+    ]
+  },
+  {
+    "e": "common cold",
+    "c": "A mild viral infection of the nose and throat, usually caused by rhinoviruses.\n普通感冒，鼻和咽喉的轻度病毒感染，通常由鼻病毒引起。",
+    "sents": [
+      [
+        "The common cold usually improves within a week without antibiotics.",
+        "普通感冒通常一周内好转，不需要抗生素。"
+      ]
+    ],
+    "wg": [
+      [
+        "influenza",
+        "流感"
+      ],
+      [
+        "rhinovirus",
+        "鼻病毒"
+      ]
+    ]
+  },
+  {
+    "e": "complaint",
+    "c": "The main problem a patient reports when seeking medical care.\n主诉，患者就医时报告的主要问题。",
+    "sents": [
+      [
+        "Her chief complaint was chest pain that started an hour ago.",
+        "她的主诉是一小时前开始的胸痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "symptom",
+        "症状"
+      ],
+      [
+        "chief complaint",
+        "主诉"
+      ]
+    ]
+  },
+  {
+    "e": "composite filling",
+    "c": "A tooth-colored filling made of resin used to repair cavities.\n复合树脂充填，用树脂制成的牙色补牙材料。",
+    "sents": [
+      [
+        "Composite fillings match the natural tooth color.",
+        "复合树脂充填与自然牙色相近。"
+      ]
+    ],
+    "wg": [
+      [
+        "filling",
+        "补牙"
+      ],
+      [
+        "amalgam",
+        "银汞合金"
+      ]
+    ]
+  },
+  {
+    "e": "congestion",
+    "c": "Blockage or fullness in the nose or sinuses.\n鼻塞，鼻子或鼻窦的阻塞或胀满感。",
+    "sents": [
+      [
+        "Nasal congestion can make it hard to sleep.",
+        "鼻塞会让人难以入睡。"
+      ]
+    ],
+    "wg": [
+      [
+        "runny nose",
+        "流鼻涕"
+      ],
+      [
+        "sinusitis",
+        "鼻窦炎"
+      ]
+    ]
+  },
+  {
+    "e": "constipation",
+    "c": "Infrequent or difficult bowel movements with hard stool.\n便秘，排便次数少或困难，粪便干硬。",
+    "sents": [
+      [
+        "Constipation is often helped by fiber, fluids and activity.",
+        "便秘通常可通过纤维、饮水和活动改善。"
+      ]
+    ],
+    "wg": [
+      [
+        "diarrhea",
+        "腹泻"
+      ],
+      [
+        "laxative",
+        "泻药"
+      ]
+    ]
+  },
+  {
+    "e": "COPD",
+    "c": "Chronic obstructive pulmonary disease: progressive lung disease often caused by smoking.\n慢性阻塞性肺疾病，常由吸烟引起的进行性肺病。",
+    "sents": [
+      [
+        "COPD causes long-term breathlessness and cough.",
+        "慢阻肺导致长期气短和咳嗽。"
+      ]
+    ],
+    "wg": [
+      [
+        "smoking",
+        "吸烟"
+      ],
+      [
+        "bronchitis",
+        "支气管炎"
+      ]
+    ]
+  },
+  {
+    "e": "coronavirus",
+    "c": "A family of viruses that includes SARS-CoV-2 and several common-cold viruses.\n冠状病毒，包括 SARS-CoV-2 和多种普通感冒病毒的病毒家族。",
+    "sents": [
+      [
+        "Not all coronaviruses cause severe disease.",
+        "并非所有冠状病毒都会导致严重疾病。"
+      ]
+    ],
+    "wg": [
+      [
+        "SARS-CoV-2",
+        "SARS-CoV-2"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "corticosteroid",
+    "c": "A medicine that reduces inflammation by mimicking adrenal hormones.\n糖皮质激素，通过模拟肾上腺激素来减轻炎症的药物。",
+    "sents": [
+      [
+        "Corticosteroids can be taken by mouth, injection or inhaler.",
+        "糖皮质激素可口服、注射或吸入。"
+      ]
+    ],
+    "wg": [
+      [
+        "inflammation",
+        "炎症"
+      ],
+      [
+        "hydrocortisone",
+        "氢化可的松"
+      ]
+    ]
+  },
+  {
+    "e": "cough",
+    "c": "A reflex that clears the airways, or the act of expelling air sharply from the lungs.\n咳嗽，清理气道的反射，或从肺部急速排出空气的动作。",
+    "sents": [
+      [
+        "A cough lasting more than three weeks should be checked.",
+        "持续超过三周的咳嗽应该检查。"
+      ]
+    ],
+    "wg": [
+      [
+        "dry cough",
+        "干咳"
+      ],
+      [
+        "productive cough",
+        "湿咳"
+      ]
+    ]
+  },
+  {
+    "e": "cough suppressant",
+    "c": "A medicine that reduces the urge to cough.\n止咳药，减少咳嗽冲动的药物。",
+    "sents": [
+      [
+        "Cough suppressants are used for dry, irritating coughs.",
+        "止咳药用于干性刺激性咳嗽。"
+      ]
+    ],
+    "wg": [
+      [
+        "dry cough",
+        "干咳"
+      ],
+      [
+        "expectorant",
+        "祛痰药"
+      ]
+    ]
+  },
+  {
+    "e": "COVID-19",
+    "c": "A respiratory illness caused by the SARS-CoV-2 virus.\n新冠肺炎，由 SARS-CoV-2 病毒引起的呼吸道疾病。",
+    "sents": [
+      [
+        "COVID-19 can range from mild cold-like symptoms to severe pneumonia.",
+        "新冠肺炎可从轻微感冒样症状到严重肺炎不等。"
+      ]
+    ],
+    "wg": [
+      [
+        "coronavirus",
+        "冠状病毒"
+      ],
+      [
+        "pneumonia",
+        "肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "creatinine",
+    "c": "A waste product measured to assess kidney function.\n肌酐，用于评估肾功能的废物。",
+    "sents": [
+      [
+        "Rising creatinine can mean the kidneys are struggling.",
+        "肌酐升高可能意味着肾脏功能受损。"
+      ]
+    ],
+    "wg": [
+      [
+        "kidney",
+        "肾脏"
+      ],
+      [
+        "blood test",
+        "血液检查"
+      ]
+    ]
+  },
+  {
+    "e": "Crohn's disease",
+    "c": "A type of inflammatory bowel disease that can affect any part of the digestive tract.\n克罗恩病，可影响消化道任何部位的炎症性肠病。",
+    "sents": [
+      [
+        "Crohn's disease often causes abdominal pain, diarrhea and weight loss.",
+        "克罗恩病常导致腹痛、腹泻和体重下降。"
+      ]
+    ],
+    "wg": [
+      [
+        "IBD",
+        "炎症性肠病"
+      ],
+      [
+        "ulcerative colitis",
+        "溃疡性结肠炎"
+      ]
+    ]
+  },
+  {
+    "e": "crown",
+    "c": "A cap that covers a damaged tooth to restore its shape and strength.\n牙冠，覆盖受损牙齿以恢复形状和强度的牙套。",
+    "sents": [
+      [
+        "She needed a crown after the root canal.",
+        "根管治疗后她需要做牙冠。"
+      ]
+    ],
+    "wg": [
+      [
+        "root canal",
+        "根管治疗"
+      ],
+      [
+        "bridge",
+        "牙桥"
+      ]
+    ]
+  },
+  {
+    "e": "CT scan",
+    "c": "A detailed imaging test that combines many X-ray images into cross-sections.\nCT 扫描，把多张 X 光图像合成横断面的详细影像检查。",
+    "sents": [
+      [
+        "A CT scan can detect internal bleeding.",
+        "CT 扫描可以检测内出血。"
+      ]
+    ],
+    "wg": [
+      [
+        "X-ray",
+        "X 光"
+      ],
+      [
+        "MRI",
+        "磁共振成像"
+      ]
+    ]
+  },
+  {
+    "e": "culture",
+    "c": "A lab test that grows microorganisms to identify an infection.\n培养，培养微生物以确定感染的实验室检查。",
+    "sents": [
+      [
+        "A throat culture can confirm strep infection.",
+        "咽拭子培养可以确认链球菌感染。"
+      ]
+    ],
+    "wg": [
+      [
+        "bacteria",
+        "细菌"
+      ],
+      [
+        "antibiotic",
+        "抗生素"
+      ]
+    ]
+  },
+  {
+    "e": "cytokine storm",
+    "c": "An excessive immune response that can cause widespread inflammation and organ damage.\n细胞因子风暴，可导致广泛炎症和器官损伤的过度免疫反应。",
+    "sents": [
+      [
+        "Cytokine storms can occur in severe infections.",
+        "细胞因子风暴可发生在严重感染中。"
+      ]
+    ],
+    "wg": [
+      [
+        "inflammation",
+        "炎症"
+      ],
+      [
+        "immune system",
+        "免疫系统"
+      ]
+    ]
+  },
+  {
+    "e": "decongestant",
+    "c": "A medicine that reduces nasal swelling and congestion.\n减充血剂，减轻鼻腔肿胀和鼻塞的药物。",
+    "sents": [
+      [
+        "Decongestant sprays should not be used for too many days.",
+        "减充血喷剂不宜连续使用太多天。"
+      ]
+    ],
+    "wg": [
+      [
+        "congestion",
+        "鼻塞"
+      ],
+      [
+        "antihistamine",
+        "抗组胺药"
+      ]
+    ]
+  },
+  {
+    "e": "deep cleaning",
+    "c": "A periodontal treatment that cleans below the gum line, also called root planing.\n深度清洁，清洁牙龈以下的牙周治疗，也称根面平整。",
+    "sents": [
+      [
+        "Deep cleaning is used for periodontitis.",
+        "深度清洁用于治疗牙周炎。"
+      ]
+    ],
+    "wg": [
+      [
+        "scaling",
+        "洁治"
+      ],
+      [
+        "periodontitis",
+        "牙周炎"
+      ]
+    ]
+  },
+  {
+    "e": "dehydration",
+    "c": "A harmful loss of body water and salts.\n脱水，身体水分和盐分的有害流失。",
+    "sents": [
+      [
+        "Vomiting and diarrhea can cause rapid dehydration.",
+        "呕吐和腹泻可导致迅速脱水。"
+      ]
+    ],
+    "wg": [
+      [
+        "diarrhea",
+        "腹泻"
+      ],
+      [
+        "vomiting",
+        "呕吐"
+      ]
+    ]
+  },
+  {
+    "e": "dementia",
+    "c": "A decline in memory and thinking that interferes with daily life.\n痴呆，记忆和思维衰退并影响日常生活。",
+    "sents": [
+      [
+        "Dementia has many causes, including Alzheimer's disease.",
+        "痴呆有多种原因，包括阿尔茨海默病。"
+      ]
+    ],
+    "wg": [
+      [
+        "Alzheimer's disease",
+        "阿尔茨海默病"
+      ],
+      [
+        "memory",
+        "记忆"
+      ]
+    ]
+  },
+  {
+    "e": "dengue",
+    "c": "A mosquito-borne viral infection causing high fever, headache and body aches.\n登革热，蚊媒病毒感染，导致高热、头痛和全身酸痛。",
+    "sents": [
+      [
+        "Dengue can cause severe bleeding in its severe form.",
+        "重型登革热可导致严重出血。"
+      ]
+    ],
+    "wg": [
+      [
+        "malaria",
+        "疟疾"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "dental hygienist",
+    "c": "A licensed professional who cleans teeth and teaches oral hygiene.\n洁牙师，负责清洁牙齿并指导口腔卫生的专业人员。",
+    "sents": [
+      [
+        "The dental hygienist removed the tartar and polished my teeth.",
+        "洁牙师清除了牙结石并给我的牙齿抛光。"
+      ]
+    ],
+    "wg": [
+      [
+        "dentist",
+        "牙医"
+      ],
+      [
+        "tartar",
+        "牙结石"
+      ]
+    ]
+  },
+  {
+    "e": "dental X-ray",
+    "c": "An image of teeth and jaw used to detect cavities and other problems.\n牙科 X 光，用于发现蛀牙和其他问题的牙齿和颌骨影像。",
+    "sents": [
+      [
+        "A bitewing X-ray shows cavities between teeth.",
+        "咬翼片 X 光可以显示牙缝间的蛀牙。"
+      ]
+    ],
+    "wg": [
+      [
+        "cavity",
+        "蛀牙洞"
+      ],
+      [
+        "dentist",
+        "牙医"
+      ]
+    ]
+  },
+  {
+    "e": "dentin",
+    "c": "The layer under the enamel that makes up most of the tooth.\n牙本质，牙釉质下方构成大部分牙齿的层。",
+    "sents": [
+      [
+        "When enamel wears thin, dentin can become sensitive.",
+        "牙釉质变薄时，牙本质会变得敏感。"
+      ]
+    ],
+    "wg": [
+      [
+        "enamel",
+        "牙釉质"
+      ],
+      [
+        "pulp",
+        "牙髓"
+      ]
+    ]
+  },
+  {
+    "e": "dentist",
+    "c": "A doctor who diagnoses and treats problems with teeth, gums and the mouth.\n牙医，诊断和治疗牙齿、牙龈及口腔问题的医生。",
+    "sents": [
+      [
+        "You should see a dentist every six to twelve months.",
+        "你应该每六到十二个月看一次牙医。"
+      ]
+    ],
+    "wg": [
+      [
+        "dental hygienist",
+        "洁牙师"
+      ],
+      [
+        "oral health",
+        "口腔健康"
+      ]
+    ]
+  },
+  {
+    "e": "depression",
+    "c": "A mood disorder causing persistent sadness, loss of interest and low energy.\n抑郁症，导致持续悲伤、兴趣丧失和精力低下的心境障碍。",
+    "sents": [
+      [
+        "Depression is treatable with therapy, medication or both.",
+        "抑郁症可通过心理治疗、药物或两者结合治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "anxiety",
+        "焦虑"
+      ],
+      [
+        "antidepressant",
+        "抗抑郁药"
+      ]
+    ]
+  },
+  {
+    "e": "dermatitis",
+    "c": "Inflammation of the skin, causing redness, itching and sometimes scaling.\n皮炎，皮肤发炎，导致发红、瘙痒，有时脱屑。",
+    "sents": [
+      [
+        "Contact dermatitis appears where the skin touched an irritant.",
+        "接触性皮炎出现在皮肤接触刺激物的部位。"
+      ]
+    ],
+    "wg": [
+      [
+        "eczema",
+        "湿疹"
+      ],
+      [
+        "rash",
+        "皮疹"
+      ]
+    ]
+  },
+  {
+    "e": "diabetes",
+    "c": "A chronic condition in which blood glucose is too high because of insulin problems.\n糖尿病，因胰岛素问题导致血糖过高的慢性疾病。",
+    "sents": [
+      [
+        "Diabetes can damage the heart, kidneys, eyes and nerves over time.",
+        "糖尿病会随时间损害心脏、肾脏、眼睛和神经。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood glucose",
+        "血糖"
+      ],
+      [
+        "metformin",
+        "二甲双胍"
+      ]
+    ]
+  },
+  {
+    "e": "diagnosis",
+    "c": "The identification of a disease from symptoms, tests and examination.\n诊断，根据症状、检查和体检确定疾病。",
+    "sents": [
+      [
+        "An accurate diagnosis guides the right treatment.",
+        "准确的诊断指导正确的治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "prognosis",
+        "预后"
+      ],
+      [
+        "treatment",
+        "治疗"
+      ]
+    ]
+  },
+  {
+    "e": "diarrhea",
+    "c": "Frequent loose or watery bowel movements.\n腹泻，频繁的稀便或水样便。",
+    "sents": [
+      [
+        "Diarrhea can quickly cause dehydration in children.",
+        "儿童腹泻可能迅速导致脱水。"
+      ]
+    ],
+    "wg": [
+      [
+        "constipation",
+        "便秘"
+      ],
+      [
+        "dehydration",
+        "脱水"
+      ]
+    ]
+  },
+  {
+    "e": "diuretic",
+    "c": "A medicine that increases urine output and lowers fluid buildup.\n利尿剂，增加尿量并减少体液潴留的药物。",
+    "sents": [
+      [
+        "Diuretics help relieve swelling in heart failure.",
+        "利尿剂有助于缓解心力衰竭中的水肿。"
+      ]
+    ],
+    "wg": [
+      [
+        "edema",
+        "水肿"
+      ],
+      [
+        "blood pressure",
+        "血压"
+      ]
+    ]
+  },
+  {
+    "e": "dizziness",
+    "c": "A sensation of unsteadiness, lightheadedness or spinning.\n头晕，不稳、头昏或旋转的感觉。",
+    "sents": [
+      [
+        "Dizziness can be caused by dehydration, low blood pressure or inner-ear problems.",
+        "头晕可能由脱水、低血压或内耳问题引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "vertigo",
+        "眩晕"
+      ],
+      [
+        "lightheadedness",
+        "头昏眼花"
+      ]
+    ]
+  },
+  {
+    "e": "dosage",
+    "c": "The amount and schedule of a medicine.\n用法用量，药物的剂量和用药时间安排。",
+    "sents": [
+      [
+        "The dosage is printed on the label.",
+        "用法用量印在标签上。"
+      ]
+    ],
+    "wg": [
+      [
+        "dose",
+        "剂量"
+      ],
+      [
+        "prescription",
+        "处方"
+      ]
+    ]
+  },
+  {
+    "e": "dose",
+    "c": "The amount of a medicine taken at one time.\n剂量，一次服用的药量。",
+    "sents": [
+      [
+        "Do not exceed the recommended dose.",
+        "不要超过推荐剂量。"
+      ]
+    ],
+    "wg": [
+      [
+        "dosage",
+        "用法用量"
+      ],
+      [
+        "prescription",
+        "处方"
+      ]
+    ]
+  },
+  {
+    "e": "drug interaction",
+    "c": "A harmful or unexpected effect when two drugs or a drug and food are combined.\n药物相互作用，两种药物或药物与食物同用时的有害或意外效应。",
+    "sents": [
+      [
+        "Check for drug interactions before combining medicines.",
+        "合并用药前要检查药物相互作用。"
+      ]
+    ],
+    "wg": [
+      [
+        "side effect",
+        "副作用"
+      ],
+      [
+        "warfarin",
+        "华法林"
+      ]
+    ]
+  },
+  {
+    "e": "dry cough",
+    "c": "A cough that does not produce mucus.\n干咳，不产生痰液的咳嗽。",
+    "sents": [
+      [
+        "A dry cough is common in viral infections and asthma.",
+        "干咳常见于病毒感染和哮喘。"
+      ]
+    ],
+    "wg": [
+      [
+        "cough",
+        "咳嗽"
+      ],
+      [
+        "productive cough",
+        "湿咳"
+      ]
+    ]
+  },
+  {
+    "e": "dry socket",
+    "c": "Painful inflammation after a tooth extraction when the blood clot is lost.\n干槽症，拔牙后血凝块脱落引起的疼痛性炎症。",
+    "sents": [
+      [
+        "Smoking increases the risk of dry socket.",
+        "吸烟会增加干槽症风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "extraction",
+        "拔牙"
+      ],
+      [
+        "wisdom tooth",
+        "智齿"
+      ]
+    ]
+  },
+  {
+    "e": "DVT",
+    "c": "Deep vein thrombosis: a blood clot in a deep vein, usually in the leg.\n深静脉血栓，通常发生在腿部深静脉的血凝块。",
+    "sents": [
+      [
+        "DVT can cause leg swelling and pain.",
+        "深静脉血栓可引起腿肿和疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "thrombosis",
+        "血栓形成"
+      ],
+      [
+        "pulmonary embolism",
+        "肺栓塞"
+      ]
+    ]
+  },
+  {
+    "e": "dyspnea",
+    "c": "The medical term for shortness of breath.\n呼吸困难，气短的医学术语。",
+    "sents": [
+      [
+        "Dyspnea can be caused by heart, lung or blood problems.",
+        "呼吸困难可能由心脏、肺部或血液问题引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "shortness of breath",
+        "呼吸困难"
+      ],
+      [
+        "oxygen saturation",
+        "血氧饱和度"
+      ]
+    ]
+  },
+  {
+    "e": "ECG",
+    "c": "Electrocardiogram: a test that records the heart's electrical activity.\n心电图，记录心脏电活动的检查。",
+    "sents": [
+      [
+        "An ECG can detect arrhythmias and heart attacks.",
+        "心电图可以检测心律失常和心脏病发作。"
+      ]
+    ],
+    "wg": [
+      [
+        "arrhythmia",
+        "心律失常"
+      ],
+      [
+        "heart attack",
+        "心脏病发作"
+      ]
+    ]
+  },
+  {
+    "e": "eczema",
+    "c": "A chronic skin condition causing dry, itchy and inflamed patches.\n湿疹，导致皮肤干燥、瘙痒和发炎的慢性皮肤病。",
+    "sents": [
+      [
+        "Eczema often flares with dry weather or irritants.",
+        "湿疹常在干燥天气或刺激物作用下加重。"
+      ]
+    ],
+    "wg": [
+      [
+        "dermatitis",
+        "皮炎"
+      ],
+      [
+        "hydrocortisone",
+        "氢化可的松"
+      ]
+    ]
+  },
+  {
+    "e": "edema",
+    "c": "Fluid buildup in body tissues, often causing puffiness in the legs or ankles.\n水肿，体液在组织中积聚，常导致腿或脚踝浮肿。",
+    "sents": [
+      [
+        "Edema can be caused by heart, kidney or liver problems.",
+        "水肿可能由心脏、肾脏或肝脏问题引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "swelling",
+        "肿胀"
+      ],
+      [
+        "heart failure",
+        "心力衰竭"
+      ]
+    ]
+  },
+  {
+    "e": "emergency room",
+    "c": "The hospital department that treats sudden serious illness or injury, often shortened to ER.\n急诊室，治疗突发重病或损伤的医院部门，常简称 ER。",
+    "sents": [
+      [
+        "Go to the emergency room for chest pain or severe bleeding.",
+        "胸痛或严重出血应去急诊室。"
+      ]
+    ],
+    "wg": [
+      [
+        "appointment",
+        "预约"
+      ],
+      [
+        "surgery",
+        "手术"
+      ]
+    ]
+  },
+  {
+    "e": "enamel",
+    "c": "The hard outer layer of a tooth that protects it from wear and acid.\n牙釉质，牙齿坚硬的外层，保护牙齿免受磨损和酸蚀。",
+    "sents": [
+      [
+        "Enamel cannot grow back once it is worn away.",
+        "牙釉质一旦磨损就无法再生。"
+      ]
+    ],
+    "wg": [
+      [
+        "dentin",
+        "牙本质"
+      ],
+      [
+        "tooth decay",
+        "龋齿"
+      ]
+    ]
+  },
+  {
+    "e": "endodontist",
+    "c": "A dentist who specializes in root canal treatment.\n牙髓医生，专门进行根管治疗的牙医。",
+    "sents": [
+      [
+        "The endodontist saved the tooth with a root canal.",
+        "牙髓医生通过根管治疗保住了牙齿。"
+      ]
+    ],
+    "wg": [
+      [
+        "root canal",
+        "根管治疗"
+      ],
+      [
+        "pulp",
+        "牙髓"
+      ]
+    ]
+  },
+  {
+    "e": "epilepsy",
+    "c": "A neurological disorder characterized by recurrent seizures.\n癫痫，以反复发作为特征的神经系统疾病。",
+    "sents": [
+      [
+        "Epilepsy is often managed with anti-seizure medication.",
+        "癫痫通常用抗癫痫药物控制。"
+      ]
+    ],
+    "wg": [
+      [
+        "seizure",
+        "癫痫发作"
+      ],
+      [
+        "neurology",
+        "神经内科"
+      ]
+    ]
+  },
+  {
+    "e": "epinephrine",
+    "c": "A hormone and emergency medicine used for severe allergic reactions.\n肾上腺素，用于严重过敏反应的激素和急救药物。",
+    "sents": [
+      [
+        "Epinephrine auto-injectors can save a life during anaphylaxis.",
+        "肾上腺素自动注射器可以在过敏性休克时救命。"
+      ]
+    ],
+    "wg": [
+      [
+        "anaphylaxis",
+        "过敏性休克"
+      ],
+      [
+        "antihistamine",
+        "抗组胺药"
+      ]
+    ]
+  },
+  {
+    "e": "esophagus",
+    "c": "The tube that carries food from the throat to the stomach.\n食管，把食物从咽喉运送到胃的管道。",
+    "sents": [
+      [
+        "Acid reflux irritates the esophagus.",
+        "胃酸反流会刺激食管。"
+      ]
+    ],
+    "wg": [
+      [
+        "stomach",
+        "胃"
+      ],
+      [
+        "acid reflux",
+        "胃酸反流"
+      ]
+    ]
+  },
+  {
+    "e": "expectorant",
+    "c": "A medicine that helps loosen mucus so it can be coughed up.\n祛痰药，帮助稀释黏液以便咳出的药物。",
+    "sents": [
+      [
+        "An expectorant can help a productive cough.",
+        "祛痰药有助于湿咳。"
+      ]
+    ],
+    "wg": [
+      [
+        "phlegm",
+        "痰液"
+      ],
+      [
+        "cough suppressant",
+        "止咳药"
+      ]
+    ]
+  },
+  {
+    "e": "extraction",
+    "c": "Removal of a tooth, usually because it is damaged or impacted.\n拔牙，通常因牙齿受损或阻生而将其移除。",
+    "sents": [
+      [
+        "The wisdom tooth required a surgical extraction.",
+        "那颗智齿需要手术拔除。"
+      ]
+    ],
+    "wg": [
+      [
+        "wisdom tooth",
+        "智齿"
+      ],
+      [
+        "oral surgeon",
+        "口腔外科医生"
+      ]
+    ]
+  },
+  {
+    "e": "fainting",
+    "c": "A brief loss of consciousness caused by reduced blood flow to the brain.\n晕厥，因脑部血流减少导致的短暂意识丧失。",
+    "sents": [
+      [
+        "Fainting with chest pain or palpitations requires emergency care.",
+        "晕厥伴胸痛或心悸需要紧急救治。"
+      ]
+    ],
+    "wg": [
+      [
+        "lightheadedness",
+        "头昏眼花"
+      ],
+      [
+        "syncope",
+        "晕厥"
+      ]
+    ]
+  },
+  {
+    "e": "fatigue",
+    "c": "Persistent tiredness or lack of energy.\n疲劳，持续疲倦或缺乏精力。",
+    "sents": [
+      [
+        "Fatigue can be a symptom of anemia, infection or depression.",
+        "疲劳可能是贫血、感染或抑郁的症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "weakness",
+        "乏力或无力"
+      ],
+      [
+        "malaise",
+        "不适"
+      ]
+    ]
+  },
+  {
+    "e": "fever",
+    "c": "A body temperature above the normal range, usually caused by infection or inflammation.\n发热，体温高于正常范围，通常由感染或炎症引起。",
+    "sents": [
+      [
+        "A fever above 39°C in an adult should be evaluated.",
+        "成人发热超过 39°C 应接受评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "chills",
+        "寒战"
+      ],
+      [
+        "temperature",
+        "体温"
+      ]
+    ]
+  },
+  {
+    "e": "filling",
+    "c": "Material used to repair a cavity and restore a tooth.\n补牙，用于修复蛀洞并恢复牙齿的材料。",
+    "sents": [
+      [
+        "The dentist placed a composite filling in the tooth.",
+        "牙医在牙齿上补了复合树脂。"
+      ]
+    ],
+    "wg": [
+      [
+        "cavity",
+        "蛀牙洞"
+      ],
+      [
+        "crown",
+        "牙冠"
+      ]
+    ]
+  },
+  {
+    "e": "flossing",
+    "c": "Cleaning between teeth with dental floss.\n使用牙线，用牙线清洁牙缝。",
+    "sents": [
+      [
+        "Flossing removes plaque between teeth.",
+        "使用牙线可以清除牙缝间的牙菌斑。"
+      ]
+    ],
+    "wg": [
+      [
+        "brushing",
+        "刷牙"
+      ],
+      [
+        "plaque",
+        "牙菌斑"
+      ]
+    ]
+  },
+  {
+    "e": "fluoride",
+    "c": "A mineral that strengthens enamel and helps prevent cavities.\n氟化物，强化牙釉质并帮助预防蛀牙的矿物质。",
+    "sents": [
+      [
+        "Fluoride toothpaste reduces tooth decay.",
+        "含氟牙膏可减少龋齿。"
+      ]
+    ],
+    "wg": [
+      [
+        "enamel",
+        "牙釉质"
+      ],
+      [
+        "cavity",
+        "蛀牙洞"
+      ]
+    ]
+  },
+  {
+    "e": "follow-up",
+    "c": "A later visit to check progress after treatment.\n复诊，治疗后检查进展的后续就诊。",
+    "sents": [
+      [
+        "The follow-up is scheduled for two weeks later.",
+        "复诊安排在两周后。"
+      ]
+    ],
+    "wg": [
+      [
+        "appointment",
+        "预约"
+      ],
+      [
+        "treatment",
+        "治疗"
+      ]
+    ]
+  },
+  {
+    "e": "fracture",
+    "c": "A break or crack in a bone.\n骨折，骨头的断裂或裂缝。",
+    "sents": [
+      [
+        "A suspected fracture should be immobilized and imaged.",
+        "疑似骨折应固定并做影像检查。"
+      ]
+    ],
+    "wg": [
+      [
+        "sprain",
+        "扭伤"
+      ],
+      [
+        "X-ray",
+        "X 光"
+      ]
+    ]
+  },
+  {
+    "e": "fungal infection",
+    "c": "An infection caused by fungi, such as athlete's foot or ringworm.\n真菌感染，由真菌引起的感染，如脚气或癣。",
+    "sents": [
+      [
+        "Fungal infections are often treated with topical antifungals.",
+        "真菌感染通常用外用抗真菌药治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "antifungal",
+        "抗真菌药"
+      ],
+      [
+        "rash",
+        "皮疹"
+      ]
+    ]
+  },
+  {
+    "e": "gallbladder",
+    "c": "The small organ that stores bile and releases it to digest fat.\n胆囊，储存胆汁并在消化脂肪时释放的小器官。",
+    "sents": [
+      [
+        "Gallstones often form in the gallbladder.",
+        "胆结石常在胆囊中形成。"
+      ]
+    ],
+    "wg": [
+      [
+        "gallstone",
+        "胆结石"
+      ],
+      [
+        "liver",
+        "肝脏"
+      ]
+    ]
+  },
+  {
+    "e": "gallstone",
+    "c": "A hard deposit in the gallbladder that can block bile flow and cause pain.\n胆结石，胆囊中的坚硬沉积物，可阻塞胆汁并引起疼痛。",
+    "sents": [
+      [
+        "Gallstones can cause pain after fatty meals.",
+        "胆结石可在油腻饮食后引起疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "pancreatitis",
+        "胰腺炎"
+      ],
+      [
+        "abdominal pain",
+        "腹痛"
+      ]
+    ]
+  },
+  {
+    "e": "gastritis",
+    "c": "Inflammation of the stomach lining, often causing upper abdominal pain and nausea.\n胃炎，胃黏膜发炎，常导致上腹痛和恶心。",
+    "sents": [
+      [
+        "Gastritis can be caused by alcohol, NSAIDs or infection.",
+        "胃炎可由酒精、非甾体抗炎药或感染引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "ulcer",
+        "溃疡"
+      ],
+      [
+        "stomachache",
+        "胃痛或肚子痛"
+      ]
+    ]
+  },
+  {
+    "e": "generic drug",
+    "c": "A medicine with the same active ingredient as a brand-name drug, usually cheaper.\n仿制药，活性成分与原研药相同、通常更便宜的药物。",
+    "sents": [
+      [
+        "Generic drugs are tested for equivalence to brand-name products.",
+        "仿制药经过与原研药等效性检验。"
+      ]
+    ],
+    "wg": [
+      [
+        "brand name",
+        "商品名"
+      ],
+      [
+        "pharmacy",
+        "药房"
+      ]
+    ]
+  },
+  {
+    "e": "GERD",
+    "c": "Gastroesophageal reflux disease: chronic acid reflux that irritates the esophagus.\n胃食管反流病，慢性胃酸反流刺激食管的疾病。",
+    "sents": [
+      [
+        "GERD often causes heartburn and a sour taste in the mouth.",
+        "胃食管反流病常引起烧心和口中有酸味。"
+      ]
+    ],
+    "wg": [
+      [
+        "heartburn",
+        "烧心"
+      ],
+      [
+        "omeprazole",
+        "奥美拉唑"
+      ]
+    ]
+  },
+  {
+    "e": "gingivitis",
+    "c": "Inflammation of the gums, usually caused by plaque.\n牙龈炎，通常由牙菌斑引起的牙龈发炎。",
+    "sents": [
+      [
+        "Gingivitis can be reversed with good brushing and flossing.",
+        "牙龈炎可通过认真刷牙和使用牙线逆转。"
+      ]
+    ],
+    "wg": [
+      [
+        "periodontitis",
+        "牙周炎"
+      ],
+      [
+        "plaque",
+        "牙菌斑"
+      ]
+    ]
+  },
+  {
+    "e": "gout",
+    "c": "A painful arthritis caused by uric acid crystals in a joint.\n痛风，尿酸盐结晶在关节中引起的疼痛性关节炎。",
+    "sents": [
+      [
+        "Gout often attacks the big toe suddenly at night.",
+        "痛风常在夜间突然袭击大脚趾。"
+      ]
+    ],
+    "wg": [
+      [
+        "arthritis",
+        "关节炎"
+      ],
+      [
+        "uric acid",
+        "尿酸"
+      ]
+    ]
+  },
+  {
+    "e": "gum disease",
+    "c": "Infection or inflammation of the gums, including gingivitis and periodontitis.\n牙龈疾病，包括牙龈炎和牙周炎的牙龈感染或炎症。",
+    "sents": [
+      [
+        "Gum disease is often painless in its early stages.",
+        "牙龈疾病早期通常无痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "gingivitis",
+        "牙龈炎"
+      ],
+      [
+        "periodontitis",
+        "牙周炎"
+      ]
+    ]
+  },
+  {
+    "e": "halitosis",
+    "c": "Persistent bad breath.\n口臭，持续性的难闻口气。",
+    "sents": [
+      [
+        "Halitosis can be caused by gum disease or dry mouth.",
+        "口臭可能由牙龈疾病或口干引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "mouthwash",
+        "漱口水"
+      ],
+      [
+        "gum disease",
+        "牙龈疾病"
+      ]
+    ]
+  },
+  {
+    "e": "headache",
+    "c": "Pain in the head, which can be primary or caused by another condition.\n头痛，头部疼痛，可为原发性或由其他疾病引起。",
+    "sents": [
+      [
+        "A sudden severe headache needs urgent evaluation.",
+        "突然的剧烈头痛需要紧急评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "migraine",
+        "偏头痛"
+      ],
+      [
+        "tension headache",
+        "紧张性头痛"
+      ]
+    ]
+  },
+  {
+    "e": "heart",
+    "c": "The muscular organ that pumps blood around the body.\n心脏，把血液泵向全身的肌肉器官。",
+    "sents": [
+      [
+        "The heart has four chambers and valves.",
+        "心脏有四个腔室和瓣膜。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "heart rate",
+        "心率"
+      ]
+    ]
+  },
+  {
+    "e": "heart attack",
+    "c": "Death of heart muscle caused by blocked blood flow, also called myocardial infarction.\n心脏病发作，血流受阻导致心肌坏死，也称心肌梗死。",
+    "sents": [
+      [
+        "A heart attack can cause chest pain, sweating and shortness of breath.",
+        "心脏病发作可引起胸痛、出汗和呼吸困难。"
+      ]
+    ],
+    "wg": [
+      [
+        "angina",
+        "心绞痛"
+      ],
+      [
+        "troponin",
+        "肌钙蛋白"
+      ]
+    ]
+  },
+  {
+    "e": "heart failure",
+    "c": "A condition in which the heart cannot pump enough blood for the body's needs.\n心力衰竭，心脏无法泵出足够血液满足身体需要。",
+    "sents": [
+      [
+        "Heart failure can cause shortness of breath, fatigue and leg swelling.",
+        "心力衰竭可引起呼吸困难、疲劳和腿肿。"
+      ]
+    ],
+    "wg": [
+      [
+        "edema",
+        "水肿"
+      ],
+      [
+        "shortness of breath",
+        "呼吸困难"
+      ]
+    ]
+  },
+  {
+    "e": "heart rate",
+    "c": "The number of heartbeats per minute.\n心率，每分钟心跳次数。",
+    "sents": [
+      [
+        "A normal resting heart rate is often between 60 and 100 beats per minute.",
+        "正常静息心率通常在每分钟 60 到 100 次之间。"
+      ]
+    ],
+    "wg": [
+      [
+        "pulse",
+        "脉搏"
+      ],
+      [
+        "palpitations",
+        "心悸"
+      ]
+    ]
+  },
+  {
+    "e": "heartburn",
+    "c": "A burning feeling behind the breastbone caused by stomach acid reflux.\n烧心，胃酸反流引起的胸骨后烧灼感。",
+    "sents": [
+      [
+        "Heartburn is often worse after large meals or lying down.",
+        "烧心常在大餐后或躺下时加重。"
+      ]
+    ],
+    "wg": [
+      [
+        "acid reflux",
+        "胃酸反流"
+      ],
+      [
+        "GERD",
+        "胃食管反流病"
+      ]
+    ]
+  },
+  {
+    "e": "hemoglobin",
+    "c": "The iron-containing protein in red blood cells that carries oxygen.\n血红蛋白，红细胞中含铁并携带氧气的蛋白。",
+    "sents": [
+      [
+        "Low hemoglobin is a sign of anemia.",
+        "血红蛋白低是贫血的迹象。"
+      ]
+    ],
+    "wg": [
+      [
+        "anemia",
+        "贫血"
+      ],
+      [
+        "CBC",
+        "全血细胞计数"
+      ]
+    ]
+  },
+  {
+    "e": "hemorrhage",
+    "c": "Severe or uncontrolled bleeding.\n大出血，严重或无法控制的出血。",
+    "sents": [
+      [
+        "A brain hemorrhage is a medical emergency.",
+        "脑出血是医疗急症。"
+      ]
+    ],
+    "wg": [
+      [
+        "bleeding",
+        "出血"
+      ],
+      [
+        "stroke",
+        "中风"
+      ]
+    ]
+  },
+  {
+    "e": "heparin",
+    "c": "A fast-acting injectable anticoagulant used in hospitals.\n肝素，医院使用的快速起效注射抗凝药。",
+    "sents": [
+      [
+        "Heparin is often started during a hospital stay.",
+        "住院期间常开始使用肝素。"
+      ]
+    ],
+    "wg": [
+      [
+        "anticoagulant",
+        "抗凝药"
+      ],
+      [
+        "thrombosis",
+        "血栓形成"
+      ]
+    ]
+  },
+  {
+    "e": "hepatitis",
+    "c": "Inflammation of the liver, often caused by viruses, alcohol or drugs.\n肝炎，肝脏发炎，常由病毒、酒精或药物引起。",
+    "sents": [
+      [
+        "Hepatitis B and C can become chronic and damage the liver.",
+        "乙型和丙型肝炎可能转为慢性并损害肝脏。"
+      ]
+    ],
+    "wg": [
+      [
+        "cirrhosis",
+        "肝硬化"
+      ],
+      [
+        "liver",
+        "肝脏"
+      ]
+    ]
+  },
+  {
+    "e": "herd immunity",
+    "c": "Indirect protection when enough people are immune that a pathogen struggles to spread.\n群体免疫，足够多的人具有免疫力、使病原体难以传播时的间接保护。",
+    "sents": [
+      [
+        "Herd immunity is harder to reach when a virus mutates quickly.",
+        "病毒快速变异时，群体免疫更难实现。"
+      ]
+    ],
+    "wg": [
+      [
+        "vaccine",
+        "疫苗"
+      ],
+      [
+        "variant",
+        "变异株"
+      ]
+    ]
+  },
+  {
+    "e": "HIV",
+    "c": "Human immunodeficiency virus, which attacks the immune system and can lead to AIDS if untreated.\n人类免疫缺陷病毒，攻击免疫系统，若不治疗可发展为艾滋病。",
+    "sents": [
+      [
+        "HIV is treated with antiretroviral therapy.",
+        "HIV 用抗逆转录病毒治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "immune system",
+        "免疫系统"
+      ],
+      [
+        "antiviral",
+        "抗病毒药"
+      ]
+    ]
+  },
+  {
+    "e": "hives",
+    "c": "Raised, itchy welts on the skin, often from an allergic reaction.\n荨麻疹，皮肤上隆起、瘙痒的风团，常由过敏反应引起。",
+    "sents": [
+      [
+        "Hives can be the first sign of anaphylaxis.",
+        "荨麻疹可能是过敏性休克的首个信号。"
+      ]
+    ],
+    "wg": [
+      [
+        "rash",
+        "皮疹"
+      ],
+      [
+        "allergy",
+        "过敏"
+      ]
+    ]
+  },
+  {
+    "e": "hormone",
+    "c": "A chemical messenger that controls body functions.\n激素，控制身体功能的化学信使。",
+    "sents": [
+      [
+        "Insulin is a hormone that lowers blood glucose.",
+        "胰岛素是降低血糖的激素。"
+      ]
+    ],
+    "wg": [
+      [
+        "insulin",
+        "胰岛素"
+      ],
+      [
+        "metabolism",
+        "代谢"
+      ]
+    ]
+  },
+  {
+    "e": "hydrocortisone",
+    "c": "A mild corticosteroid used in creams for itching and inflammation.\n氢化可的松，用于止痒和抗炎药膏的温和糖皮质激素。",
+    "sents": [
+      [
+        "Hydrocortisone cream can calm eczema flares.",
+        "氢化可的松药膏可以缓解湿疹发作。"
+      ]
+    ],
+    "wg": [
+      [
+        "corticosteroid",
+        "糖皮质激素"
+      ],
+      [
+        "eczema",
+        "湿疹"
+      ]
+    ]
+  },
+  {
+    "e": "hypertension",
+    "c": "Persistently high blood pressure, which increases the risk of heart attack and stroke.\n高血压，持续血压升高，增加心脏病发作和中风风险。",
+    "sents": [
+      [
+        "Hypertension is often called the silent killer because it may cause no symptoms.",
+        "高血压常被称为无声杀手，因为可能没有症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "stroke",
+        "中风"
+      ]
+    ]
+  },
+  {
+    "e": "hypotension",
+    "c": "Abnormally low blood pressure that can cause dizziness or fainting.\n低血压，血压异常偏低，可导致头晕或晕厥。",
+    "sents": [
+      [
+        "Hypotension after standing up is called orthostatic hypotension.",
+        "站起后的低血压称为体位性低血压。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "dizziness",
+        "头晕"
+      ]
+    ]
+  },
+  {
+    "e": "IBD",
+    "c": "Inflammatory bowel disease: chronic immune inflammation of the gut, including Crohn's disease and ulcerative colitis.\n炎症性肠病，包括克罗恩病和溃疡性结肠炎的慢性肠道免疫炎症。",
+    "sents": [
+      [
+        "IBD needs long-term medical treatment and monitoring.",
+        "炎症性肠病需要长期药物治疗和监测。"
+      ]
+    ],
+    "wg": [
+      [
+        "Crohn's disease",
+        "克罗恩病"
+      ],
+      [
+        "ulcerative colitis",
+        "溃疡性结肠炎"
+      ]
+    ]
+  },
+  {
+    "e": "IBS",
+    "c": "Irritable bowel syndrome: a common functional gut disorder causing cramps, bloating and changed bowel habits.\n肠易激综合征，常见的功能性肠道疾病，导致绞痛、腹胀和排便习惯改变。",
+    "sents": [
+      [
+        "IBS does not damage the bowel but can seriously affect quality of life.",
+        "肠易激综合征不会损伤肠道，但会严重影响生活质量。"
+      ]
+    ],
+    "wg": [
+      [
+        "IBD",
+        "炎症性肠病"
+      ],
+      [
+        "diarrhea",
+        "腹泻"
+      ]
+    ]
+  },
+  {
+    "e": "ibuprofen",
+    "c": "A common NSAID used for pain, fever and inflammation.\n布洛芬，用于疼痛、发热和炎症的常见非甾体抗炎药。",
+    "sents": [
+      [
+        "Take ibuprofen with food to reduce stomach upset.",
+        "随餐服用布洛芬以减少胃部不适。"
+      ]
+    ],
+    "wg": [
+      [
+        "NSAID",
+        "非甾体抗炎药"
+      ],
+      [
+        "acetaminophen",
+        "对乙酰氨基酚"
+      ]
+    ]
+  },
+  {
+    "e": "immune system",
+    "c": "The body's defense network against infection and abnormal cells.\n免疫系统，身体对抗感染和异常细胞的防御网络。",
+    "sents": [
+      [
+        "The immune system remembers past infections.",
+        "免疫系统会记住过去的感染。"
+      ]
+    ],
+    "wg": [
+      [
+        "antibody",
+        "抗体"
+      ],
+      [
+        "vaccine",
+        "疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "immunity",
+    "c": "The body's ability to resist a specific infection.\n免疫力，身体抵抗特定感染的能力。",
+    "sents": [
+      [
+        "Vaccination builds immunity without causing the disease.",
+        "接种疫苗能在不患病的情况下建立免疫力。"
+      ]
+    ],
+    "wg": [
+      [
+        "immune system",
+        "免疫系统"
+      ],
+      [
+        "vaccine",
+        "疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "impacted tooth",
+    "c": "A tooth that cannot erupt normally because it is blocked by bone or other teeth.\n阻生牙，因被骨或其他牙齿阻挡而无法正常萌出的牙齿。",
+    "sents": [
+      [
+        "An impacted wisdom tooth can cause pain and infection.",
+        "阻生智齿可引起疼痛和感染。"
+      ]
+    ],
+    "wg": [
+      [
+        "wisdom tooth",
+        "智齿"
+      ],
+      [
+        "extraction",
+        "拔牙"
+      ]
+    ]
+  },
+  {
+    "e": "implant",
+    "c": "A metal post placed in the jaw to support an artificial tooth.\n种植体，植入颌骨以支撑人工牙的金属桩。",
+    "sents": [
+      [
+        "A dental implant can replace a missing tooth without affecting neighbors.",
+        "种植牙可以在不影响邻牙的情况下替代缺失牙。"
+      ]
+    ],
+    "wg": [
+      [
+        "bridge",
+        "牙桥"
+      ],
+      [
+        "crown",
+        "牙冠"
+      ]
+    ]
+  },
+  {
+    "e": "inactivated vaccine",
+    "c": "A vaccine made from pathogens that have been killed so they cannot cause disease.\n灭活疫苗，用已被杀死、不会致病的病原体制成的疫苗。",
+    "sents": [
+      [
+        "Inactivated vaccines have a long safety record.",
+        "灭活疫苗有长期的安全记录。"
+      ]
+    ],
+    "wg": [
+      [
+        "vaccine",
+        "疫苗"
+      ],
+      [
+        "viral vector vaccine",
+        "病毒载体疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "incubation period",
+    "c": "The time between exposure to a pathogen and the first symptoms.\n潜伏期，从接触病原体到出现首批症状的时间。",
+    "sents": [
+      [
+        "The incubation period of influenza is usually short.",
+        "流感潜伏期通常较短。"
+      ]
+    ],
+    "wg": [
+      [
+        "quarantine",
+        "隔离观察"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "indigestion",
+    "c": "Discomfort in the upper abdomen after eating, such as fullness or burning.\n消化不良，进食后上腹部不适，如饱胀或烧灼感。",
+    "sents": [
+      [
+        "Indigestion can be worsened by fatty or spicy food.",
+        "消化不良可因油腻或辛辣食物加重。"
+      ]
+    ],
+    "wg": [
+      [
+        "heartburn",
+        "烧心"
+      ],
+      [
+        "stomachache",
+        "胃痛或肚子痛"
+      ]
+    ]
+  },
+  {
+    "e": "infection",
+    "c": "Invasion of the body by harmful microorganisms.\n感染，有害微生物侵入人体。",
+    "sents": [
+      [
+        "Bacterial infections may need antibiotics, but viral infections do not.",
+        "细菌感染可能需要抗生素，但病毒感染不需要。"
+      ]
+    ],
+    "wg": [
+      [
+        "bacteria",
+        "细菌"
+      ],
+      [
+        "virus",
+        "病毒"
+      ]
+    ]
+  },
+  {
+    "e": "inflammation",
+    "c": "The body's response to injury or infection, causing redness, heat, swelling and pain.\n炎症，身体对损伤或感染的反应，导致红、热、肿、痛。",
+    "sents": [
+      [
+        "Inflammation is a normal part of healing but can become chronic.",
+        "炎症是愈合的正常部分，但也可能转为慢性。"
+      ]
+    ],
+    "wg": [
+      [
+        "infection",
+        "感染"
+      ],
+      [
+        "pain",
+        "疼痛"
+      ]
+    ]
+  },
+  {
+    "e": "influenza",
+    "c": "A viral respiratory infection that is usually more severe than the common cold, often called the flu.\n流感，通常比普通感冒更严重的病毒性呼吸道感染，常简称 flu。",
+    "sents": [
+      [
+        "Influenza can cause high fever, body aches and exhaustion.",
+        "流感可引起高热、全身酸痛和极度疲惫。"
+      ]
+    ],
+    "wg": [
+      [
+        "common cold",
+        "普通感冒"
+      ],
+      [
+        "oseltamivir",
+        "奥司他韦"
+      ]
+    ]
+  },
+  {
+    "e": "inner ear",
+    "c": "The part of the ear that controls hearing and balance.\n内耳，控制听力和平衡的耳部结构。",
+    "sents": [
+      [
+        "Inner ear problems can cause vertigo.",
+        "内耳问题可引起眩晕。"
+      ]
+    ],
+    "wg": [
+      [
+        "vertigo",
+        "眩晕"
+      ],
+      [
+        "dizziness",
+        "头晕"
+      ]
+    ]
+  },
+  {
+    "e": "insomnia",
+    "c": "Difficulty falling asleep, staying asleep or getting restful sleep.\n失眠，入睡困难、易醒或睡眠质量差。",
+    "sents": [
+      [
+        "Insomnia can be short-term or chronic.",
+        "失眠可以是短期的，也可以是慢性的。"
+      ]
+    ],
+    "wg": [
+      [
+        "sleep hygiene",
+        "睡眠卫生"
+      ],
+      [
+        "melatonin",
+        "褪黑素"
+      ]
+    ]
+  },
+  {
+    "e": "insulin",
+    "c": "A hormone medicine that lowers blood glucose, essential in type 1 diabetes.\n胰岛素，降低血糖的激素类药物，1 型糖尿病必需。",
+    "sents": [
+      [
+        "Insulin is injected because it would be digested if swallowed.",
+        "胰岛素需要注射，因为口服会被消化。"
+      ]
+    ],
+    "wg": [
+      [
+        "diabetes",
+        "糖尿病"
+      ],
+      [
+        "blood glucose",
+        "血糖"
+      ]
+    ]
+  },
+  {
+    "e": "insurance",
+    "c": "A plan that helps pay for medical care.\n保险，帮助支付医疗费用的计划。",
+    "sents": [
+      [
+        "Check whether your insurance covers the test.",
+        "确认你的保险是否覆盖这项检查。"
+      ]
+    ],
+    "wg": [
+      [
+        "appointment",
+        "预约"
+      ],
+      [
+        "prescription",
+        "处方"
+      ]
+    ]
+  },
+  {
+    "e": "intestine",
+    "c": "The long tube where most digestion and nutrient absorption happen.\n肠，大部分消化和营养吸收发生的长管状器官。",
+    "sents": [
+      [
+        "The small intestine absorbs most nutrients.",
+        "小肠吸收大部分营养。"
+      ]
+    ],
+    "wg": [
+      [
+        "stomach",
+        "胃"
+      ],
+      [
+        "diarrhea",
+        "腹泻"
+      ]
+    ]
+  },
+  {
+    "e": "Invisalign",
+    "c": "A popular brand of clear aligners.\n隐适美，流行的隐形矫治器品牌。",
+    "sents": [
+      [
+        "Invisalign trays must be worn most of the day.",
+        "隐适美牙套需要每天佩戴大部分时间。"
+      ]
+    ],
+    "wg": [
+      [
+        "clear aligners",
+        "隐形矫治器"
+      ],
+      [
+        "retainer",
+        "保持器"
+      ]
+    ]
+  },
+  {
+    "e": "isolation",
+    "c": "Separating a person known to be infected from others.\n隔离，将已知感染者与他人分开。",
+    "sents": [
+      [
+        "Isolation prevents an infected person from spreading the virus.",
+        "隔离防止感染者传播病毒。"
+      ]
+    ],
+    "wg": [
+      [
+        "quarantine",
+        "隔离观察"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "itching",
+    "c": "An uncomfortable sensation that makes you want to scratch.\n瘙痒，让人想抓挠的不适感。",
+    "sents": [
+      [
+        "Itching can be caused by dryness, allergy or infection.",
+        "瘙痒可能由干燥、过敏或感染引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "rash",
+        "皮疹"
+      ],
+      [
+        "antihistamine",
+        "抗组胺药"
+      ]
+    ]
+  },
+  {
+    "e": "joint",
+    "c": "The place where two bones meet, such as the knee or shoulder.\n关节，两块骨相接的部位，如膝或肩。",
+    "sents": [
+      [
+        "Joints allow movement and absorb shock.",
+        "关节允许运动并缓冲冲击。"
+      ]
+    ],
+    "wg": [
+      [
+        "arthritis",
+        "关节炎"
+      ],
+      [
+        "bone",
+        "骨"
+      ]
+    ]
+  },
+  {
+    "e": "kidney",
+    "c": "One of the paired organs that filter waste and balance fluids.\n肾脏，过滤废物并平衡体液的成对器官之一。",
+    "sents": [
+      [
+        "The kidneys filter blood and produce urine.",
+        "肾脏过滤血液并产生尿液。"
+      ]
+    ],
+    "wg": [
+      [
+        "bladder",
+        "膀胱"
+      ],
+      [
+        "creatinine",
+        "肌酐"
+      ]
+    ]
+  },
+  {
+    "e": "kidney stone",
+    "c": "A hard deposit formed in the kidney that can cause severe flank pain.\n肾结石，在肾脏形成的坚硬沉积物，可引起严重腰痛。",
+    "sents": [
+      [
+        "A kidney stone often causes waves of severe pain and blood in the urine.",
+        "肾结石常引起阵发性剧痛和血尿。"
+      ]
+    ],
+    "wg": [
+      [
+        "kidney",
+        "肾脏"
+      ],
+      [
+        "urinary tract infection",
+        "尿路感染"
+      ]
+    ]
+  },
+  {
+    "e": "laxative",
+    "c": "A medicine that treats constipation by softening stool or stimulating the bowel.\n泻药，通过软化粪便或刺激肠道来治疗便秘的药物。",
+    "sents": [
+      [
+        "Laxatives should not be used long-term without advice.",
+        "未经建议不应长期使用泻药。"
+      ]
+    ],
+    "wg": [
+      [
+        "constipation",
+        "便秘"
+      ],
+      [
+        "diarrhea",
+        "腹泻"
+      ]
+    ]
+  },
+  {
+    "e": "lightheadedness",
+    "c": "A feeling that you might faint, often from low blood pressure or low blood sugar.\n头昏眼花，感觉可能晕倒，常由低血压或低血糖引起。",
+    "sents": [
+      [
+        "She felt lightheaded after standing up quickly.",
+        "她快速站起后感到头昏。"
+      ]
+    ],
+    "wg": [
+      [
+        "dizziness",
+        "头晕"
+      ],
+      [
+        "fainting",
+        "晕厥"
+      ]
+    ]
+  },
+  {
+    "e": "liver",
+    "c": "The large organ that processes nutrients, filters blood and makes bile.\n肝脏，处理营养、过滤血液并制造胆汁的大型器官。",
+    "sents": [
+      [
+        "The liver can be damaged by alcohol, viruses and some drugs.",
+        "肝脏可能被酒精、病毒和某些药物损伤。"
+      ]
+    ],
+    "wg": [
+      [
+        "hepatitis",
+        "肝炎"
+      ],
+      [
+        "gallbladder",
+        "胆囊"
+      ]
+    ]
+  },
+  {
+    "e": "long COVID",
+    "c": "Persistent symptoms after a COVID-19 infection, such as fatigue, brain fog and breathlessness.\n长新冠，新冠感染后持续存在的症状，如疲劳、脑雾和呼吸困难。",
+    "sents": [
+      [
+        "Long COVID can affect people who had only mild initial illness.",
+        "长新冠可能影响最初症状轻微的人。"
+      ]
+    ],
+    "wg": [
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ],
+      [
+        "fatigue",
+        "疲劳"
+      ]
+    ]
+  },
+  {
+    "e": "lung",
+    "c": "One of the paired organs used for breathing and gas exchange.\n肺，用于呼吸和气体交换的成对器官之一。",
+    "sents": [
+      [
+        "The lungs take in oxygen and release carbon dioxide.",
+        "肺吸入氧气并排出二氧化碳。"
+      ]
+    ],
+    "wg": [
+      [
+        "oxygen saturation",
+        "血氧饱和度"
+      ],
+      [
+        "respiratory rate",
+        "呼吸频率"
+      ]
+    ]
+  },
+  {
+    "e": "malaise",
+    "c": "A general feeling of being unwell.\n不适，整体感觉不舒服。",
+    "sents": [
+      [
+        "Fever and malaise often precede other infection symptoms.",
+        "发热和不适常先于其他感染症状出现。"
+      ]
+    ],
+    "wg": [
+      [
+        "fatigue",
+        "疲劳"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "malaria",
+    "c": "A parasitic disease spread by mosquito bites, causing fever and chills.\n疟疾，由蚊虫叮咬传播的寄生虫病，导致发热和寒战。",
+    "sents": [
+      [
+        "Malaria is a medical emergency in travelers returning from endemic areas.",
+        "从疟疾流行区返回的旅行者出现疟疾属于医疗急症。"
+      ]
+    ],
+    "wg": [
+      [
+        "parasite",
+        "寄生虫"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "malocclusion",
+    "c": "An incorrect alignment of the teeth or jaws, such as an overbite or underbite.\n错颌畸形，牙齿或颌骨排列不正确，如深覆合或反颌。",
+    "sents": [
+      [
+        "Malocclusion can cause chewing problems and jaw pain.",
+        "错颌畸形可导致咀嚼问题和颌痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "overbite",
+        "深覆合"
+      ],
+      [
+        "underbite",
+        "反颌"
+      ]
+    ]
+  },
+  {
+    "e": "mask",
+    "c": "A covering worn over the nose and mouth to reduce transmission.\n口罩，戴在口鼻上以减少传播的遮盖物。",
+    "sents": [
+      [
+        "A well-fitted mask reduces spread of respiratory infections.",
+        "贴合良好的口罩可减少呼吸道感染传播。"
+      ]
+    ],
+    "wg": [
+      [
+        "N95 mask",
+        "N95 口罩"
+      ],
+      [
+        "aerosol",
+        "气溶胶"
+      ]
+    ]
+  },
+  {
+    "e": "measles",
+    "c": "A highly contagious viral infection causing fever, cough and a widespread rash.\n麻疹，高度传染的病毒感染，导致发热、咳嗽和全身皮疹。",
+    "sents": [
+      [
+        "Measles is prevented by vaccination.",
+        "麻疹可通过疫苗预防。"
+      ]
+    ],
+    "wg": [
+      [
+        "vaccine",
+        "疫苗"
+      ],
+      [
+        "rash",
+        "皮疹"
+      ]
+    ]
+  },
+  {
+    "e": "medical history",
+    "c": "A record of past illnesses, medicines, surgeries and family health.\n病史，过去疾病、用药、手术和家族健康的记录。",
+    "sents": [
+      [
+        "The doctor took a detailed medical history.",
+        "医生采集了详细病史。"
+      ]
+    ],
+    "wg": [
+      [
+        "physical examination",
+        "体格检查"
+      ],
+      [
+        "diagnosis",
+        "诊断"
+      ]
+    ]
+  },
+  {
+    "e": "medication",
+    "c": "A drug used to treat or prevent illness.\n药物，用于治疗或预防疾病的药品。",
+    "sents": [
+      [
+        "Bring a list of your medications to every appointment.",
+        "每次就诊都带上你的用药清单。"
+      ]
+    ],
+    "wg": [
+      [
+        "prescription",
+        "处方"
+      ],
+      [
+        "dose",
+        "剂量"
+      ]
+    ]
+  },
+  {
+    "e": "melatonin",
+    "c": "A hormone supplement used to help with sleep timing.\n褪黑素，用于帮助调整睡眠时间的激素补充剂。",
+    "sents": [
+      [
+        "Melatonin may help with jet lag.",
+        "褪黑素可能有助于倒时差。"
+      ]
+    ],
+    "wg": [
+      [
+        "insomnia",
+        "失眠"
+      ],
+      [
+        "sleep hygiene",
+        "睡眠卫生"
+      ]
+    ]
+  },
+  {
+    "e": "memory",
+    "c": "The ability to store and recall information.\n记忆，储存和回忆信息的能力。",
+    "sents": [
+      [
+        "Memory problems can have many causes.",
+        "记忆问题可能有很多原因。"
+      ]
+    ],
+    "wg": [
+      [
+        "dementia",
+        "痴呆"
+      ],
+      [
+        "brain",
+        "大脑"
+      ]
+    ]
+  },
+  {
+    "e": "metabolism",
+    "c": "The chemical processes that turn food into energy and build body tissues.\n代谢，把食物转化为能量并构建身体组织的化学过程。",
+    "sents": [
+      [
+        "Thyroid problems can slow metabolism.",
+        "甲状腺问题会减慢代谢。"
+      ]
+    ],
+    "wg": [
+      [
+        "hormone",
+        "激素"
+      ],
+      [
+        "blood glucose",
+        "血糖"
+      ]
+    ]
+  },
+  {
+    "e": "metformin",
+    "c": "A first-line oral medicine for type 2 diabetes that lowers blood glucose.\n二甲双胍，降低血糖的 2 型糖尿病一线口服药。",
+    "sents": [
+      [
+        "Metformin is usually started before other diabetes medicines.",
+        "二甲双胍通常先于其他降糖药使用。"
+      ]
+    ],
+    "wg": [
+      [
+        "type 2 diabetes",
+        "2 型糖尿病"
+      ],
+      [
+        "blood glucose",
+        "血糖"
+      ]
+    ]
+  },
+  {
+    "e": "migraine",
+    "c": "A neurological condition causing recurrent headaches, often with nausea and light sensitivity.\n偏头痛，导致反复头痛的神经系统疾病，常伴恶心和畏光。",
+    "sents": [
+      [
+        "Migraine attacks can last from hours to days.",
+        "偏头痛发作可持续数小时到数天。"
+      ]
+    ],
+    "wg": [
+      [
+        "headache",
+        "头痛"
+      ],
+      [
+        "aura",
+        "先兆"
+      ]
+    ]
+  },
+  {
+    "e": "mild",
+    "c": "Not severe; slight in intensity.\n轻微的，不严重、强度较小的。",
+    "sents": [
+      [
+        "Mild side effects often improve after a few days.",
+        "轻微副作用通常在几天后改善。"
+      ]
+    ],
+    "wg": [
+      [
+        "severe",
+        "严重的"
+      ],
+      [
+        "moderate",
+        "中度的"
+      ]
+    ]
+  },
+  {
+    "e": "moderate",
+    "c": "Medium in severity, between mild and severe.\n中度的，严重程度介于轻微和严重之间。",
+    "sents": [
+      [
+        "Moderate pain may need a stronger pain reliever.",
+        "中度疼痛可能需要更强的止痛药。"
+      ]
+    ],
+    "wg": [
+      [
+        "mild",
+        "轻微的"
+      ],
+      [
+        "severe",
+        "严重的"
+      ]
+    ]
+  },
+  {
+    "e": "Moderna",
+    "c": "The US biotechnology company that developed a widely used mRNA COVID-19 vaccine.\nModerna，开发广泛使用的 mRNA 新冠疫苗的美国生物技术公司。",
+    "sents": [
+      [
+        "Moderna's vaccine uses the same mRNA technology as Pfizer-BioNTech's.",
+        "Moderna 的疫苗使用与辉瑞-BioNTech 相同的 mRNA 技术。"
+      ]
+    ],
+    "wg": [
+      [
+        "mRNA vaccine",
+        "mRNA 疫苗"
+      ],
+      [
+        "Pfizer-BioNTech",
+        "辉瑞-BioNTech"
+      ]
+    ]
+  },
+  {
+    "e": "monoclonal antibody",
+    "c": "A laboratory-made antibody that targets a specific protein, used for some infections and cancers.\n单克隆抗体，实验室制造、针对特定蛋白的抗体，用于某些感染和癌症。",
+    "sents": [
+      [
+        "Some monoclonal antibodies lost effectiveness as SARS-CoV-2 mutated.",
+        "随着 SARS-CoV-2 变异，一些单克隆抗体失去了效果。"
+      ]
+    ],
+    "wg": [
+      [
+        "antibody",
+        "抗体"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "mouthwash",
+    "c": "A liquid rinse used to freshen breath and reduce bacteria.\n漱口水，用于清新口气和减少细菌的液体。",
+    "sents": [
+      [
+        "Mouthwash is not a substitute for brushing.",
+        "漱口水不能替代刷牙。"
+      ]
+    ],
+    "wg": [
+      [
+        "brushing",
+        "刷牙"
+      ],
+      [
+        "halitosis",
+        "口臭"
+      ]
+    ]
+  },
+  {
+    "e": "MRI",
+    "c": "An imaging test that uses magnetic fields to show soft tissues in detail.\n磁共振成像，利用磁场详细显示软组织的影像检查。",
+    "sents": [
+      [
+        "MRI is useful for brain and joint problems.",
+        "磁共振对大脑和关节问题很有用。"
+      ]
+    ],
+    "wg": [
+      [
+        "CT scan",
+        "CT 扫描"
+      ],
+      [
+        "ultrasound",
+        "超声"
+      ]
+    ]
+  },
+  {
+    "e": "mRNA vaccine",
+    "c": "A vaccine that delivers genetic instructions for making a viral protein, teaching the immune system to respond. Many experts consider mRNA vaccines the most effective COVID-19 vaccines, especially against severe disease; other vaccine types also reduced severe outcomes.\nmRNA 疫苗，递送制造病毒蛋白的遗传指令、训练免疫系统反应的疫苗。许多专家认为 mRNA 疫苗是对抗新冠最有效的疫苗，尤其针对重症；其他类型疫苗也降低了重症风险。",
+    "sents": [
+      [
+        "The Pfizer-BioNTech and Moderna COVID-19 vaccines are mRNA vaccines.",
+        "辉瑞-BioNTech 和 Moderna 的新冠疫苗都是 mRNA 疫苗。"
+      ]
+    ],
+    "wg": [
+      [
+        "Pfizer-BioNTech",
+        "辉瑞-BioNTech"
+      ],
+      [
+        "Moderna",
+        "Moderna"
+      ]
+    ]
+  },
+  {
+    "e": "mumps",
+    "c": "A viral infection causing swollen salivary glands and fever.\n流行性腮腺炎，导致唾液腺肿胀和发热的病毒感染。",
+    "sents": [
+      [
+        "Mumps is prevented by the MMR vaccine.",
+        "腮腺炎可通过 MMR 疫苗预防。"
+      ]
+    ],
+    "wg": [
+      [
+        "measles",
+        "麻疹"
+      ],
+      [
+        "vaccine",
+        "疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "muscle",
+    "c": "Tissue that contracts to produce movement and maintain posture.\n肌肉，收缩以产生运动并维持姿势的组织。",
+    "sents": [
+      [
+        "Muscles need blood flow and nutrients to work.",
+        "肌肉需要血流和营养才能工作。"
+      ]
+    ],
+    "wg": [
+      [
+        "muscle pain",
+        "肌肉疼痛"
+      ],
+      [
+        "sprain",
+        "扭伤"
+      ]
+    ]
+  },
+  {
+    "e": "muscle pain",
+    "c": "Pain in muscles, often from strain, tension or infection.\n肌肉疼痛，常由拉伤、紧张或感染引起。",
+    "sents": [
+      [
+        "Muscle pain with fever can be a sign of viral illness.",
+        "肌肉疼痛伴发热可能是病毒性疾病的迹象。"
+      ]
+    ],
+    "wg": [
+      [
+        "strain",
+        "拉伤"
+      ],
+      [
+        "fatigue",
+        "疲劳"
+      ]
+    ]
+  },
+  {
+    "e": "N95 mask",
+    "c": "A respirator that filters at least 95% of airborne particles when fitted properly.\nN95 口罩，正确佩戴时可过滤至少 95% 空气颗粒的呼吸防护用品。",
+    "sents": [
+      [
+        "An N95 mask offers better protection than a cloth mask.",
+        "N95 口罩比布口罩提供更好的保护。"
+      ]
+    ],
+    "wg": [
+      [
+        "mask",
+        "口罩"
+      ],
+      [
+        "aerosol",
+        "气溶胶"
+      ]
+    ]
+  },
+  {
+    "e": "nausea",
+    "c": "The feeling that you may vomit.\n恶心，想呕吐的感觉。",
+    "sents": [
+      [
+        "Nausea and vomiting can cause dehydration.",
+        "恶心和呕吐可能导致脱水。"
+      ]
+    ],
+    "wg": [
+      [
+        "vomiting",
+        "呕吐"
+      ],
+      [
+        "antiemetic",
+        "止吐药"
+      ]
+    ]
+  },
+  {
+    "e": "nerve",
+    "c": "A bundle of fibers that carries signals between the brain and body.\n神经，在大脑和身体之间传递信号的纤维束。",
+    "sents": [
+      [
+        "A pinched nerve can cause numbness and pain.",
+        "神经受压可引起麻木和疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "neuropathy",
+        "神经病变"
+      ],
+      [
+        "brain",
+        "大脑"
+      ]
+    ]
+  },
+  {
+    "e": "neurology",
+    "c": "The medical specialty that treats brain, spinal cord and nerve disorders.\n神经内科，治疗大脑、脊髓和神经疾病的医学专科。",
+    "sents": [
+      [
+        "Neurology evaluates seizures and nerve damage.",
+        "神经内科评估癫痫发作和神经损伤。"
+      ]
+    ],
+    "wg": [
+      [
+        "nerve",
+        "神经"
+      ],
+      [
+        "seizure",
+        "癫痫发作"
+      ]
+    ]
+  },
+  {
+    "e": "neuropathy",
+    "c": "Nerve damage that can cause numbness, tingling or pain.\n神经病变，可导致麻木、刺痛或疼痛的神经损伤。",
+    "sents": [
+      [
+        "Diabetic neuropathy often affects the feet.",
+        "糖尿病神经病变常影响双脚。"
+      ]
+    ],
+    "wg": [
+      [
+        "nerve",
+        "神经"
+      ],
+      [
+        "diabetes",
+        "糖尿病"
+      ]
+    ]
+  },
+  {
+    "e": "night guard",
+    "c": "A removable mouthguard worn at night to protect teeth from grinding.\n夜磨牙垫，夜间佩戴以保护牙齿免受磨损的可摘牙套。",
+    "sents": [
+      [
+        "A night guard reduces damage from bruxism.",
+        "夜磨牙垫可减少磨牙造成的损伤。"
+      ]
+    ],
+    "wg": [
+      [
+        "bruxism",
+        "磨牙症"
+      ],
+      [
+        "TMJ",
+        "颞下颌关节"
+      ]
+    ]
+  },
+  {
+    "e": "night sweats",
+    "c": "Excessive sweating at night, often soaking sleepwear or sheets.\n盗汗，夜间过度出汗，常浸湿睡衣或床单。",
+    "sents": [
+      [
+        "Night sweats and weight loss warrant medical evaluation.",
+        "盗汗和体重下降需要就医评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "sweating",
+        "出汗"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "nitrofurantoin",
+    "c": "An antibiotic commonly used for bladder infections.\n呋喃妥因，常用于膀胱感染的抗生素。",
+    "sents": [
+      [
+        "Nitrofurantoin is taken with food to improve absorption.",
+        "呋喃妥因随餐服用以提高吸收。"
+      ]
+    ],
+    "wg": [
+      [
+        "UTI",
+        "尿路感染"
+      ],
+      [
+        "antibiotic",
+        "抗生素"
+      ]
+    ]
+  },
+  {
+    "e": "nitroglycerin",
+    "c": "A medicine that relaxes blood vessels and relieves angina.\n硝酸甘油，放松血管并缓解心绞痛的药物。",
+    "sents": [
+      [
+        "Nitroglycerin is taken under the tongue for angina.",
+        "硝酸甘油舌下含服用于心绞痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "angina",
+        "心绞痛"
+      ],
+      [
+        "heart attack",
+        "心脏病发作"
+      ]
+    ]
+  },
+  {
+    "e": "NSAID",
+    "c": "Nonsteroidal anti-inflammatory drug: a pain and inflammation medicine such as ibuprofen.\n非甾体抗炎药，如布洛芬等止痛抗炎药。",
+    "sents": [
+      [
+        "NSAIDs can irritate the stomach.",
+        "非甾体抗炎药可能刺激胃。"
+      ]
+    ],
+    "wg": [
+      [
+        "ibuprofen",
+        "布洛芬"
+      ],
+      [
+        "aspirin",
+        "阿司匹林"
+      ]
+    ]
+  },
+  {
+    "e": "numbness",
+    "c": "Loss of normal sensation in part of the body.\n麻木，身体某部分失去正常感觉。",
+    "sents": [
+      [
+        "Numbness in the hands can be caused by nerve compression.",
+        "手部麻木可能由神经受压引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "tingling",
+        "刺痛或针刺感"
+      ],
+      [
+        "neuropathy",
+        "神经病变"
+      ]
+    ]
+  },
+  {
+    "e": "omeprazole",
+    "c": "A common proton pump inhibitor used for acid reflux and ulcers.\n奥美拉唑，用于胃酸反流和溃疡的常见质子泵抑制剂。",
+    "sents": [
+      [
+        "Omeprazole is usually taken before breakfast.",
+        "奥美拉唑通常在早餐前服用。"
+      ]
+    ],
+    "wg": [
+      [
+        "PPI",
+        "质子泵抑制剂"
+      ],
+      [
+        "GERD",
+        "胃食管反流病"
+      ]
+    ]
+  },
+  {
+    "e": "Omicron",
+    "c": "A highly transmissible SARS-CoV-2 variant that spread globally in late 2021.\n奥密克戎，2021 年底在全球传播的高传播力 SARS-CoV-2 变异株。",
+    "sents": [
+      [
+        "Omicron caused widespread infections even in vaccinated populations.",
+        "奥密克戎即使在接种疫苗的人群中也造成广泛感染。"
+      ]
+    ],
+    "wg": [
+      [
+        "variant",
+        "变异株"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "opioid",
+    "c": "A strong pain medicine that carries a risk of dependence.\n阿片类药物，有依赖风险的强效止痛药。",
+    "sents": [
+      [
+        "Opioids are reserved for severe pain.",
+        "阿片类药物用于严重疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "pain",
+        "疼痛"
+      ],
+      [
+        "side effect",
+        "副作用"
+      ]
+    ]
+  },
+  {
+    "e": "oral health",
+    "c": "The condition of the mouth, teeth and gums and how they affect overall health.\n口腔健康，口腔、牙齿和牙龈的状况及其对整体健康的影响。",
+    "sents": [
+      [
+        "Oral health is linked to heart and lung health.",
+        "口腔健康与心脏和肺部健康相关。"
+      ]
+    ],
+    "wg": [
+      [
+        "dentist",
+        "牙医"
+      ],
+      [
+        "gum disease",
+        "牙龈疾病"
+      ]
+    ]
+  },
+  {
+    "e": "oral surgeon",
+    "c": "A dentist who performs surgery on the mouth and jaw.\n口腔外科医生，对口腔和颌骨进行手术的牙医。",
+    "sents": [
+      [
+        "An oral surgeon removed the impacted wisdom teeth.",
+        "口腔外科医生拔除了阻生智齿。"
+      ]
+    ],
+    "wg": [
+      [
+        "extraction",
+        "拔牙"
+      ],
+      [
+        "wisdom tooth",
+        "智齿"
+      ]
+    ]
+  },
+  {
+    "e": "orthodontist",
+    "c": "A dentist who specializes in aligning teeth and correcting bites.\n正畸医生，专门矫正牙齿排列和咬合的牙医。",
+    "sents": [
+      [
+        "The orthodontist planned her treatment with aligners.",
+        "正畸医生为她制定了隐形矫治方案。"
+      ]
+    ],
+    "wg": [
+      [
+        "braces",
+        "牙套"
+      ],
+      [
+        "malocclusion",
+        "错颌畸形"
+      ]
+    ]
+  },
+  {
+    "e": "oseltamivir",
+    "c": "An antiviral medicine used for influenza, often called Tamiflu.\n奥司他韦，用于流感的抗病毒药，常称达菲。",
+    "sents": [
+      [
+        "Oseltamivir works best within two days of symptoms.",
+        "奥司他韦在症状出现两天内使用效果最好。"
+      ]
+    ],
+    "wg": [
+      [
+        "influenza",
+        "流感"
+      ],
+      [
+        "antiviral",
+        "抗病毒药"
+      ]
+    ]
+  },
+  {
+    "e": "osteoarthritis",
+    "c": "Wear-and-tear arthritis caused by cartilage breakdown.\n骨关节炎，软骨磨损导致的退行性关节炎。",
+    "sents": [
+      [
+        "Osteoarthritis commonly affects knees, hips and hands.",
+        "骨关节炎常影响膝、髋和手。"
+      ]
+    ],
+    "wg": [
+      [
+        "arthritis",
+        "关节炎"
+      ],
+      [
+        "joint",
+        "关节"
+      ]
+    ]
+  },
+  {
+    "e": "osteoporosis",
+    "c": "Weak, brittle bones caused by low bone density.\n骨质疏松，骨密度降低导致骨骼脆弱。",
+    "sents": [
+      [
+        "Osteoporosis increases the risk of fractures in older adults.",
+        "骨质疏松增加老年人骨折风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "fracture",
+        "骨折"
+      ],
+      [
+        "calcium",
+        "钙"
+      ]
+    ]
+  },
+  {
+    "e": "over-the-counter",
+    "c": "Available without a prescription, often shortened to OTC.\n非处方，无需处方即可购买，常简称 OTC。",
+    "sents": [
+      [
+        "Over-the-counter pain relievers are available at any pharmacy.",
+        "非处方止痛药在任何药房都能买到。"
+      ]
+    ],
+    "wg": [
+      [
+        "prescription",
+        "处方"
+      ],
+      [
+        "pharmacy",
+        "药房"
+      ]
+    ]
+  },
+  {
+    "e": "overbite",
+    "c": "A bite where the upper front teeth overlap the lower front teeth too much.\n深覆合，上前牙过度覆盖下前牙的咬合。",
+    "sents": [
+      [
+        "A severe overbite may need orthodontic treatment.",
+        "严重的深覆合可能需要正畸治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "underbite",
+        "反颌"
+      ],
+      [
+        "malocclusion",
+        "错颌畸形"
+      ]
+    ]
+  },
+  {
+    "e": "oxygen saturation",
+    "c": "The percentage of hemoglobin carrying oxygen in the blood.\n血氧饱和度，血液中携带氧气的血红蛋白百分比。",
+    "sents": [
+      [
+        "Oxygen saturation below 90% needs urgent attention.",
+        "血氧饱和度低于 90% 需要紧急处理。"
+      ]
+    ],
+    "wg": [
+      [
+        "lung",
+        "肺"
+      ],
+      [
+        "ventilator",
+        "呼吸机"
+      ]
+    ]
+  },
+  {
+    "e": "pain",
+    "c": "An unpleasant sensory and emotional experience associated with tissue damage.\n疼痛，与组织损伤相关的不愉快感觉和情绪体验。",
+    "sents": [
+      [
+        "The doctor asked him to rate the pain from zero to ten.",
+        "医生让他把疼痛从零到十评分。"
+      ]
+    ],
+    "wg": [
+      [
+        "acute",
+        "急性的"
+      ],
+      [
+        "chronic",
+        "慢性的"
+      ]
+    ]
+  },
+  {
+    "e": "palpitations",
+    "c": "Awareness of your heartbeat, which may feel fast, strong or irregular.\n心悸，能感觉到自己的心跳，可能觉得快、强或不规则。",
+    "sents": [
+      [
+        "Palpitations with fainting need urgent evaluation.",
+        "心悸伴晕厥需要紧急评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "arrhythmia",
+        "心律失常"
+      ],
+      [
+        "heart rate",
+        "心率"
+      ]
+    ]
+  },
+  {
+    "e": "pancreas",
+    "c": "The organ that makes digestive enzymes and hormones such as insulin.\n胰腺，产生消化酶和胰岛素等激素的器官。",
+    "sents": [
+      [
+        "The pancreas produces insulin and digestive enzymes.",
+        "胰腺产生胰岛素和消化酶。"
+      ]
+    ],
+    "wg": [
+      [
+        "insulin",
+        "胰岛素"
+      ],
+      [
+        "pancreatitis",
+        "胰腺炎"
+      ]
+    ]
+  },
+  {
+    "e": "pancreatitis",
+    "c": "Inflammation of the pancreas, often causing severe upper abdominal pain.\n胰腺炎，胰腺发炎，常导致严重上腹痛。",
+    "sents": [
+      [
+        "Pancreatitis can be caused by gallstones or heavy alcohol use.",
+        "胰腺炎可由胆结石或大量饮酒引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "gallstone",
+        "胆结石"
+      ],
+      [
+        "abdominal pain",
+        "腹痛"
+      ]
+    ]
+  },
+  {
+    "e": "panic attack",
+    "c": "A sudden episode of intense fear with physical symptoms such as a racing heart and shortness of breath.\n惊恐发作，突然的强烈恐惧，伴有心跳加速和呼吸困难等身体症状。",
+    "sents": [
+      [
+        "A panic attack can feel like a heart attack.",
+        "惊恐发作的感觉可能像心脏病发作。"
+      ]
+    ],
+    "wg": [
+      [
+        "anxiety",
+        "焦虑"
+      ],
+      [
+        "palpitations",
+        "心悸"
+      ]
+    ]
+  },
+  {
+    "e": "parasite",
+    "c": "An organism that lives on or in another organism and harms it.\n寄生虫，寄生在另一生物体上或体内并对其造成伤害的生物。",
+    "sents": [
+      [
+        "Malaria is caused by a parasite spread by mosquitoes.",
+        "疟疾由蚊子传播的寄生虫引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "malaria",
+        "疟疾"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "Parkinson's disease",
+    "c": "A neurological disorder causing tremor, stiffness and slow movement.\n帕金森病，导致震颤、僵硬和动作缓慢的神经系统疾病。",
+    "sents": [
+      [
+        "Parkinson's disease affects dopamine-producing brain cells.",
+        "帕金森病影响产生多巴胺的脑细胞。"
+      ]
+    ],
+    "wg": [
+      [
+        "tremor",
+        "震颤"
+      ],
+      [
+        "neurology",
+        "神经内科"
+      ]
+    ]
+  },
+  {
+    "e": "Paxlovid",
+    "c": "An oral antiviral combination (nirmatrelvir/ritonavir) used to treat high-risk COVID-19 patients.\nPaxlovid，用于治疗高风险新冠患者的口服抗病毒复方药物（奈玛特韦/利托那韦）。",
+    "sents": [
+      [
+        "Paxlovid should be started soon after symptoms appear.",
+        "Paxlovid 应在症状出现后尽快开始使用。"
+      ]
+    ],
+    "wg": [
+      [
+        "antiviral",
+        "抗病毒药"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "PCR test",
+    "c": "A molecular test that detects genetic material from a pathogen, highly sensitive but slower than rapid tests.\n核酸检测，检测病原体遗传物质的分子检测，灵敏度高但比快速检测慢。",
+    "sents": [
+      [
+        "A PCR test is often required before travel or surgery.",
+        "旅行或手术前通常需要核酸检测。"
+      ]
+    ],
+    "wg": [
+      [
+        "rapid antigen test",
+        "快速抗原检测"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "penicillin",
+    "c": "A widely used antibiotic class discovered by Alexander Fleming.\n青霉素，亚历山大·弗莱明发现的广泛使用的抗生素类别。",
+    "sents": [
+      [
+        "Penicillin is effective against many streptococcal infections.",
+        "青霉素对许多链球菌感染有效。"
+      ]
+    ],
+    "wg": [
+      [
+        "antibiotic",
+        "抗生素"
+      ],
+      [
+        "amoxicillin",
+        "阿莫西林"
+      ]
+    ]
+  },
+  {
+    "e": "periodontist",
+    "c": "A dentist who specializes in gums and supporting bone.\n牙周医生，专门治疗牙龈和支撑骨的牙医。",
+    "sents": [
+      [
+        "The periodontist treated her advanced gum disease.",
+        "牙周医生治疗了她的晚期牙龈疾病。"
+      ]
+    ],
+    "wg": [
+      [
+        "periodontitis",
+        "牙周炎"
+      ],
+      [
+        "gum disease",
+        "牙龈疾病"
+      ]
+    ]
+  },
+  {
+    "e": "periodontitis",
+    "c": "A severe gum infection that damages the bone supporting the teeth.\n牙周炎，损害支撑牙齿的骨的严重牙龈感染。",
+    "sents": [
+      [
+        "Untreated periodontitis can lead to tooth loss.",
+        "未经治疗的牙周炎可导致牙齿脱落。"
+      ]
+    ],
+    "wg": [
+      [
+        "gingivitis",
+        "牙龈炎"
+      ],
+      [
+        "scaling",
+        "洁治"
+      ]
+    ]
+  },
+  {
+    "e": "Pfizer-BioNTech",
+    "c": "The pharmaceutical partnership that developed one of the first widely used mRNA COVID-19 vaccines.\n辉瑞-BioNTech，开发最早广泛使用的 mRNA 新冠疫苗之一的制药合作组合。",
+    "sents": [
+      [
+        "The Pfizer-BioNTech vaccine was authorized for emergency use in many countries.",
+        "辉瑞-BioNTech 疫苗在许多国家获得紧急使用授权。"
+      ]
+    ],
+    "wg": [
+      [
+        "mRNA vaccine",
+        "mRNA 疫苗"
+      ],
+      [
+        "booster",
+        "加强针"
+      ]
+    ]
+  },
+  {
+    "e": "pharmacy",
+    "c": "A shop or department that prepares and sells medicines.\n药房，配制和销售药物的商店或部门。",
+    "sents": [
+      [
+        "The pharmacy can answer questions about your prescription.",
+        "药房可以回答关于你处方的问题。"
+      ]
+    ],
+    "wg": [
+      [
+        "prescription",
+        "处方"
+      ],
+      [
+        "refill",
+        "续配"
+      ]
+    ]
+  },
+  {
+    "e": "pharyngitis",
+    "c": "Inflammation of the throat, causing sore throat.\n咽炎，咽喉发炎并导致咽痛。",
+    "sents": [
+      [
+        "Pharyngitis can be viral or bacterial.",
+        "咽炎可以是病毒性或细菌性。"
+      ]
+    ],
+    "wg": [
+      [
+        "sore throat",
+        "咽喉痛"
+      ],
+      [
+        "strep throat",
+        "链球菌性咽炎"
+      ]
+    ]
+  },
+  {
+    "e": "phlegm",
+    "c": "Thick mucus from the airways, especially when coughed up.\n痰液，气道中的黏稠黏液，尤指咳出的痰。",
+    "sents": [
+      [
+        "Drinking water can make phlegm easier to clear.",
+        "喝水可以让痰更容易咳出。"
+      ]
+    ],
+    "wg": [
+      [
+        "sputum",
+        "痰"
+      ],
+      [
+        "cough",
+        "咳嗽"
+      ]
+    ]
+  },
+  {
+    "e": "physical examination",
+    "c": "A hands-on check of the body by a clinician.\n体格检查，医生对身体进行的实际检查。",
+    "sents": [
+      [
+        "The physical examination included listening to the heart and lungs.",
+        "体格检查包括听心音和肺音。"
+      ]
+    ],
+    "wg": [
+      [
+        "vital signs",
+        "生命体征"
+      ],
+      [
+        "medical history",
+        "病史"
+      ]
+    ]
+  },
+  {
+    "e": "plaque",
+    "c": "A sticky film of bacteria that forms on teeth.\n牙菌斑，在牙齿上形成的黏性细菌膜。",
+    "sents": [
+      [
+        "Brush twice a day to remove plaque.",
+        "每天刷两次牙以清除牙菌斑。"
+      ]
+    ],
+    "wg": [
+      [
+        "tartar",
+        "牙结石"
+      ],
+      [
+        "gingivitis",
+        "牙龈炎"
+      ]
+    ]
+  },
+  {
+    "e": "platelet",
+    "c": "A blood cell fragment that helps clotting.\n血小板，帮助凝血的血液细胞碎片。",
+    "sents": [
+      [
+        "Low platelets increase the risk of bleeding.",
+        "血小板低会增加出血风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "bleeding",
+        "出血"
+      ],
+      [
+        "CBC",
+        "全血细胞计数"
+      ]
+    ]
+  },
+  {
+    "e": "pneumonia",
+    "c": "An infection of the lung tissue that can cause fever, cough and difficulty breathing.\n肺炎，肺部组织感染，可引起发热、咳嗽和呼吸困难。",
+    "sents": [
+      [
+        "Pneumonia may require antibiotics and sometimes hospital care.",
+        "肺炎可能需要抗生素，有时需要住院。"
+      ]
+    ],
+    "wg": [
+      [
+        "bronchitis",
+        "支气管炎"
+      ],
+      [
+        "shortness of breath",
+        "呼吸困难"
+      ]
+    ]
+  },
+  {
+    "e": "potassium",
+    "c": "An electrolyte important for heart and muscle function.\n钾，对心脏和肌肉功能重要的电解质。",
+    "sents": [
+      [
+        "Both high and low potassium can cause heart rhythm problems.",
+        "钾过高或过低都可能引起心律问题。"
+      ]
+    ],
+    "wg": [
+      [
+        "sodium",
+        "钠"
+      ],
+      [
+        "heart rate",
+        "心率"
+      ]
+    ]
+  },
+  {
+    "e": "PPI",
+    "c": "Proton pump inhibitor: a medicine that strongly reduces stomach acid.\n质子泵抑制剂，强力减少胃酸的药物。",
+    "sents": [
+      [
+        "PPIs are used for GERD and ulcers.",
+        "质子泵抑制剂用于胃食管反流病和溃疡。"
+      ]
+    ],
+    "wg": [
+      [
+        "omeprazole",
+        "奥美拉唑"
+      ],
+      [
+        "GERD",
+        "胃食管反流病"
+      ]
+    ]
+  },
+  {
+    "e": "pregnancy",
+    "c": "The period when a fetus develops in the uterus.\n妊娠，胎儿在子宫内发育的时期。",
+    "sents": [
+      [
+        "Some medicines are unsafe during pregnancy.",
+        "某些药物在孕期不安全。"
+      ]
+    ],
+    "wg": [
+      [
+        "ultrasound",
+        "超声"
+      ],
+      [
+        "hormone",
+        "激素"
+      ]
+    ]
+  },
+  {
+    "e": "prescription",
+    "c": "A clinician's written order for a medicine.\n处方，医生开具的用药指令。",
+    "sents": [
+      [
+        "This medicine requires a prescription.",
+        "这种药需要处方。"
+      ]
+    ],
+    "wg": [
+      [
+        "dose",
+        "剂量"
+      ],
+      [
+        "pharmacy",
+        "药房"
+      ]
+    ]
+  },
+  {
+    "e": "productive cough",
+    "c": "A cough that brings up mucus or phlegm.\n湿咳，咳出黏液或痰的咳嗽。",
+    "sents": [
+      [
+        "A productive cough with green sputum may suggest bacterial infection.",
+        "咳出绿色痰的湿咳可能提示细菌感染。"
+      ]
+    ],
+    "wg": [
+      [
+        "cough",
+        "咳嗽"
+      ],
+      [
+        "sputum",
+        "痰"
+      ]
+    ]
+  },
+  {
+    "e": "prognosis",
+    "c": "The expected course and outcome of a disease.\n预后，疾病的预期病程和结果。",
+    "sents": [
+      [
+        "Early treatment usually improves the prognosis.",
+        "早期治疗通常改善预后。"
+      ]
+    ],
+    "wg": [
+      [
+        "diagnosis",
+        "诊断"
+      ],
+      [
+        "treatment",
+        "治疗"
+      ]
+    ]
+  },
+  {
+    "e": "prophylaxis",
+    "c": "A routine dental cleaning to prevent disease.\n预防性洁牙，预防疾病的常规洗牙。",
+    "sents": [
+      [
+        "Insurance often covers prophylaxis twice a year.",
+        "保险通常每年覆盖两次预防性洁牙。"
+      ]
+    ],
+    "wg": [
+      [
+        "scaling",
+        "洁治"
+      ],
+      [
+        "dental hygienist",
+        "洁牙师"
+      ]
+    ]
+  },
+  {
+    "e": "psoriasis",
+    "c": "An autoimmune skin condition causing thick, scaly patches.\n银屑病，导致厚重鳞屑斑块的自身免疫性皮肤病。",
+    "sents": [
+      [
+        "Psoriasis can also affect joints.",
+        "银屑病也可能影响关节。"
+      ]
+    ],
+    "wg": [
+      [
+        "dermatitis",
+        "皮炎"
+      ],
+      [
+        "autoimmune",
+        "自身免疫的"
+      ]
+    ]
+  },
+  {
+    "e": "pulmonary embolism",
+    "c": "A blood clot that travels to the lungs and blocks blood flow.\n肺栓塞，血凝块移动到肺部并阻断血流。",
+    "sents": [
+      [
+        "Pulmonary embolism can cause sudden shortness of breath and chest pain.",
+        "肺栓塞可引起突然呼吸困难和胸痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "DVT",
+        "深静脉血栓"
+      ],
+      [
+        "thrombosis",
+        "血栓形成"
+      ]
+    ]
+  },
+  {
+    "e": "pulp",
+    "c": "The soft inner tissue of a tooth containing nerves and blood vessels.\n牙髓，牙齿内部含神经和血管的软组织。",
+    "sents": [
+      [
+        "Infection reaching the pulp often requires a root canal.",
+        "感染到达牙髓通常需要根管治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "root canal",
+        "根管治疗"
+      ],
+      [
+        "dentin",
+        "牙本质"
+      ]
+    ]
+  },
+  {
+    "e": "pulse",
+    "c": "The rhythmic expansion of an artery with each heartbeat.\n脉搏，每次心跳时动脉的节律性扩张。",
+    "sents": [
+      [
+        "The nurse checked his pulse at the wrist.",
+        "护士在手腕处检查了他的脉搏。"
+      ]
+    ],
+    "wg": [
+      [
+        "heart rate",
+        "心率"
+      ],
+      [
+        "vital signs",
+        "生命体征"
+      ]
+    ]
+  },
+  {
+    "e": "pyelonephritis",
+    "c": "A kidney infection, usually more serious than a bladder infection.\n肾盂肾炎，肾脏感染，通常比膀胱感染更严重。",
+    "sents": [
+      [
+        "Pyelonephritis often causes fever, flank pain and vomiting.",
+        "肾盂肾炎常引起发热、腰痛和呕吐。"
+      ]
+    ],
+    "wg": [
+      [
+        "UTI",
+        "尿路感染"
+      ],
+      [
+        "kidney",
+        "肾脏"
+      ]
+    ]
+  },
+  {
+    "e": "quarantine",
+    "c": "Separating someone who may have been exposed to a pathogen to prevent spread.\n隔离观察，将可能接触过病原体的人分开以防止传播。",
+    "sents": [
+      [
+        "Quarantine lasts until the incubation period has passed.",
+        "隔离观察持续到潜伏期结束。"
+      ]
+    ],
+    "wg": [
+      [
+        "isolation",
+        "隔离"
+      ],
+      [
+        "incubation period",
+        "潜伏期"
+      ]
+    ]
+  },
+  {
+    "e": "rapid antigen test",
+    "c": "A fast test that detects proteins from a pathogen, useful for quick screening but less sensitive than PCR.\n快速抗原检测，检测病原体蛋白的快速检测，适合快速筛查但灵敏度低于核酸检测。",
+    "sents": [
+      [
+        "A rapid antigen test can give results in minutes.",
+        "快速抗原检测几分钟就能出结果。"
+      ]
+    ],
+    "wg": [
+      [
+        "PCR test",
+        "核酸检测"
+      ],
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ]
+    ]
+  },
+  {
+    "e": "rash",
+    "c": "A change in skin color or texture, often red, itchy or bumpy.\n皮疹，皮肤颜色或质地的变化，常发红、瘙痒或起疹。",
+    "sents": [
+      [
+        "A rash after a new medicine may be an allergic reaction.",
+        "服用新药后出现皮疹可能是过敏反应。"
+      ]
+    ],
+    "wg": [
+      [
+        "hives",
+        "荨麻疹"
+      ],
+      [
+        "itching",
+        "瘙痒"
+      ]
+    ]
+  },
+  {
+    "e": "referral",
+    "c": "A clinician's request for a patient to see a specialist.\n转诊，医生要求患者去看专科医生的安排。",
+    "sents": [
+      [
+        "The doctor gave her a referral to a cardiologist.",
+        "医生把她转诊给心脏科医生。"
+      ]
+    ],
+    "wg": [
+      [
+        "appointment",
+        "预约"
+      ],
+      [
+        "specialist",
+        "专科医生"
+      ]
+    ]
+  },
+  {
+    "e": "refill",
+    "c": "An additional supply of a medicine authorized by a prescription.\n续配，处方授权的额外药品供应。",
+    "sents": [
+      [
+        "Ask the pharmacy for a refill before you run out.",
+        "在药吃完前向药房申请续配。"
+      ]
+    ],
+    "wg": [
+      [
+        "prescription",
+        "处方"
+      ],
+      [
+        "pharmacy",
+        "药房"
+      ]
+    ]
+  },
+  {
+    "e": "rehabilitation",
+    "c": "Training and therapy to restore function after injury or illness.\n康复，伤后或病后恢复功能的训练和治疗。",
+    "sents": [
+      [
+        "Rehabilitation after a stroke can take months.",
+        "中风后的康复可能需要数月。"
+      ]
+    ],
+    "wg": [
+      [
+        "therapy",
+        "疗法"
+      ],
+      [
+        "stroke",
+        "中风"
+      ]
+    ]
+  },
+  {
+    "e": "remdesivir",
+    "c": "An intravenous antiviral medicine used for COVID-19 and other viral infections.\n瑞德西韦，用于新冠和其他病毒感染的静脉抗病毒药。",
+    "sents": [
+      [
+        "Remdesivir is often used in hospitalized patients.",
+        "瑞德西韦常用于住院患者。"
+      ]
+    ],
+    "wg": [
+      [
+        "antiviral",
+        "抗病毒药"
+      ],
+      [
+        "Paxlovid",
+        "Paxlovid"
+      ]
+    ]
+  },
+  {
+    "e": "respiratory rate",
+    "c": "The number of breaths taken per minute.\n呼吸频率，每分钟呼吸次数。",
+    "sents": [
+      [
+        "An elevated respiratory rate can be an early sign of illness.",
+        "呼吸频率升高可能是疾病的早期信号。"
+      ]
+    ],
+    "wg": [
+      [
+        "oxygen saturation",
+        "血氧饱和度"
+      ],
+      [
+        "lung",
+        "肺"
+      ]
+    ]
+  },
+  {
+    "e": "retainer",
+    "c": "A device worn after braces to keep teeth in their new position.\n保持器，牙套拆除后用于维持牙齿新位置的装置。",
+    "sents": [
+      [
+        "Wear your retainer at night to prevent relapse.",
+        "夜间佩戴保持器以防复发。"
+      ]
+    ],
+    "wg": [
+      [
+        "braces",
+        "牙套"
+      ],
+      [
+        "clear aligners",
+        "隐形矫治器"
+      ]
+    ]
+  },
+  {
+    "e": "rheumatoid arthritis",
+    "c": "An autoimmune disease that causes chronic joint inflammation.\n类风湿关节炎，导致慢性关节炎症的自身免疫疾病。",
+    "sents": [
+      [
+        "Rheumatoid arthritis often affects joints on both sides of the body.",
+        "类风湿关节炎常影响身体两侧的关节。"
+      ]
+    ],
+    "wg": [
+      [
+        "arthritis",
+        "关节炎"
+      ],
+      [
+        "autoimmune",
+        "自身免疫的"
+      ]
+    ]
+  },
+  {
+    "e": "rhinovirus",
+    "c": "The most common virus family causing the common cold.\n鼻病毒，引起普通感冒的最常见病毒家族。",
+    "sents": [
+      [
+        "Rhinoviruses spread through droplets and contaminated surfaces.",
+        "鼻病毒通过飞沫和污染表面传播。"
+      ]
+    ],
+    "wg": [
+      [
+        "common cold",
+        "普通感冒"
+      ],
+      [
+        "virus",
+        "病毒"
+      ]
+    ]
+  },
+  {
+    "e": "root canal",
+    "c": "A treatment that removes infected pulp from inside a tooth and seals it.\n根管治疗，清除牙齿内部感染牙髓并封闭的治疗。",
+    "sents": [
+      [
+        "A root canal can save a tooth that would otherwise be extracted.",
+        "根管治疗可以保住本应拔除的牙齿。"
+      ]
+    ],
+    "wg": [
+      [
+        "pulp",
+        "牙髓"
+      ],
+      [
+        "crown",
+        "牙冠"
+      ]
+    ]
+  },
+  {
+    "e": "rubella",
+    "c": "A viral infection that is usually mild but dangerous during pregnancy.\n风疹，通常较轻但在孕期危险的病毒感染。",
+    "sents": [
+      [
+        "Rubella is prevented by the MMR vaccine.",
+        "风疹可通过 MMR 疫苗预防。"
+      ]
+    ],
+    "wg": [
+      [
+        "measles",
+        "麻疹"
+      ],
+      [
+        "pregnancy",
+        "妊娠"
+      ]
+    ]
+  },
+  {
+    "e": "runny nose",
+    "c": "Mucus draining from the nose, common in colds and allergies.\n流鼻涕，鼻腔流出黏液，常见于感冒和过敏。",
+    "sents": [
+      [
+        "A runny nose and sneezing often mean a viral cold or allergy.",
+        "流鼻涕和打喷嚏通常意味着病毒性感冒或过敏。"
+      ]
+    ],
+    "wg": [
+      [
+        "congestion",
+        "鼻塞"
+      ],
+      [
+        "sneezing",
+        "打喷嚏"
+      ]
+    ]
+  },
+  {
+    "e": "SARS-CoV-2",
+    "c": "The virus that causes COVID-19.\nSARS-CoV-2，导致新冠肺炎的病毒。",
+    "sents": [
+      [
+        "SARS-CoV-2 spreads mainly through respiratory droplets and aerosols.",
+        "SARS-CoV-2 主要通过呼吸道飞沫和气溶胶传播。"
+      ]
+    ],
+    "wg": [
+      [
+        "COVID-19",
+        "新冠肺炎"
+      ],
+      [
+        "coronavirus",
+        "冠状病毒"
+      ]
+    ]
+  },
+  {
+    "e": "scaling",
+    "c": "Professional removal of plaque and tartar from teeth.\n洁治，专业清除牙齿上的牙菌斑和牙结石。",
+    "sents": [
+      [
+        "Scaling is part of a routine dental cleaning.",
+        "洁治是常规洗牙的一部分。"
+      ]
+    ],
+    "wg": [
+      [
+        "tartar",
+        "牙结石"
+      ],
+      [
+        "deep cleaning",
+        "深度清洁"
+      ]
+    ]
+  },
+  {
+    "e": "sciatica",
+    "c": "Pain that travels along the sciatic nerve from the lower back down the leg.\n坐骨神经痛，沿坐骨神经从下背放射到腿部的疼痛。",
+    "sents": [
+      [
+        "Sciatica is often caused by a disc pressing on a nerve.",
+        "坐骨神经痛常由椎间盘压迫神经引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "back pain",
+        "背痛"
+      ],
+      [
+        "nerve",
+        "神经"
+      ]
+    ]
+  },
+  {
+    "e": "sealant",
+    "c": "A protective coating painted on molars to prevent decay.\n窝沟封闭剂，涂在磨牙上预防龋坏的保护性涂层。",
+    "sents": [
+      [
+        "Dental sealants are common for children.",
+        "窝沟封闭在儿童中很常见。"
+      ]
+    ],
+    "wg": [
+      [
+        "cavity",
+        "蛀牙洞"
+      ],
+      [
+        "fluoride",
+        "氟化物"
+      ]
+    ]
+  },
+  {
+    "e": "seizure",
+    "c": "A sudden burst of abnormal electrical activity in the brain.\n癫痫发作，大脑异常电活动的突然爆发。",
+    "sents": [
+      [
+        "A first seizure needs medical evaluation.",
+        "首次癫痫发作需要医学评估。"
+      ]
+    ],
+    "wg": [
+      [
+        "epilepsy",
+        "癫痫"
+      ],
+      [
+        "neurology",
+        "神经内科"
+      ]
+    ]
+  },
+  {
+    "e": "sensitivity",
+    "c": "Pain or discomfort in teeth when exposed to hot, cold or sweet things.\n牙齿敏感，牙齿遇冷热或甜食时疼痛或不适。",
+    "sents": [
+      [
+        "Tooth sensitivity can be caused by worn enamel.",
+        "牙齿敏感可能由牙釉质磨损引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "enamel",
+        "牙釉质"
+      ],
+      [
+        "dentin",
+        "牙本质"
+      ]
+    ]
+  },
+  {
+    "e": "sepsis",
+    "c": "A life-threatening organ dysfunction caused by a dysregulated response to infection.\n脓毒症，由感染反应失调导致、危及生命的器官功能障碍。",
+    "sents": [
+      [
+        "Sepsis needs urgent antibiotics and fluids.",
+        "脓毒症需要紧急抗生素和补液。"
+      ]
+    ],
+    "wg": [
+      [
+        "infection",
+        "感染"
+      ],
+      [
+        "fever",
+        "发热"
+      ]
+    ]
+  },
+  {
+    "e": "severe",
+    "c": "Very serious or intense.\n严重的，非常严重或剧烈的。",
+    "sents": [
+      [
+        "Severe chest pain should not wait for a routine appointment.",
+        "严重胸痛不应等待普通门诊预约。"
+      ]
+    ],
+    "wg": [
+      [
+        "mild",
+        "轻微的"
+      ],
+      [
+        "acute",
+        "急性的"
+      ]
+    ]
+  },
+  {
+    "e": "shingles",
+    "c": "A painful rash caused by reactivation of the chickenpox virus.\n带状疱疹，由水痘病毒再激活引起的疼痛性皮疹。",
+    "sents": [
+      [
+        "Shingles often appears in a band on one side of the body.",
+        "带状疱疹常出现在身体一侧的带状区域。"
+      ]
+    ],
+    "wg": [
+      [
+        "chickenpox",
+        "水痘"
+      ],
+      [
+        "nerve",
+        "神经"
+      ]
+    ]
+  },
+  {
+    "e": "shortness of breath",
+    "c": "Difficulty breathing or a feeling of not getting enough air.\n呼吸困难，呼吸费力或感觉空气不足。",
+    "sents": [
+      [
+        "Shortness of breath at rest is a red flag.",
+        "静息时呼吸困难是危险信号。"
+      ]
+    ],
+    "wg": [
+      [
+        "dyspnea",
+        "呼吸困难"
+      ],
+      [
+        "wheezing",
+        "喘鸣"
+      ]
+    ]
+  },
+  {
+    "e": "side effect",
+    "c": "An unintended effect of a medicine or treatment.\n副作用，药物或治疗的非预期效果。",
+    "sents": [
+      [
+        "Drowsiness is a common side effect of antihistamines.",
+        "嗜睡是抗组胺药的常见副作用。"
+      ]
+    ],
+    "wg": [
+      [
+        "drug interaction",
+        "药物相互作用"
+      ],
+      [
+        "prescription",
+        "处方"
+      ]
+    ]
+  },
+  {
+    "e": "sign",
+    "c": "An objective finding a clinician can observe, such as a rash, swelling or abnormal heart sound.\n体征，医生可以观察到的客观发现，如皮疹、肿胀或异常心音。",
+    "sents": [
+      [
+        "A rapid heart rate is an important sign of dehydration.",
+        "心率加快是脱水的重要体征。"
+      ]
+    ],
+    "wg": [
+      [
+        "symptom",
+        "症状"
+      ],
+      [
+        "physical examination",
+        "体格检查"
+      ]
+    ]
+  },
+  {
+    "e": "sinus",
+    "c": "An air-filled space in the facial bones connected to the nose.\n鼻窦，面部骨骼中与鼻腔相通的含气空腔。",
+    "sents": [
+      [
+        "The sinuses can become blocked during a cold.",
+        "感冒时鼻窦可能阻塞。"
+      ]
+    ],
+    "wg": [
+      [
+        "sinusitis",
+        "鼻窦炎"
+      ],
+      [
+        "congestion",
+        "鼻塞"
+      ]
+    ]
+  },
+  {
+    "e": "sinusitis",
+    "c": "Inflammation of the sinuses, causing facial pressure, congestion and headache.\n鼻窦炎，鼻窦发炎，导致面部压迫感、鼻塞和头痛。",
+    "sents": [
+      [
+        "Sinusitis often follows a cold and may last for weeks.",
+        "鼻窦炎常在感冒后发生，可能持续数周。"
+      ]
+    ],
+    "wg": [
+      [
+        "congestion",
+        "鼻塞"
+      ],
+      [
+        "sinus",
+        "鼻窦"
+      ]
+    ]
+  },
+  {
+    "e": "skin",
+    "c": "The body's outer covering, which protects against injury and infection.\n皮肤，身体的外层，保护身体免受损伤和感染。",
+    "sents": [
+      [
+        "The skin is the largest organ of the body.",
+        "皮肤是人体最大的器官。"
+      ]
+    ],
+    "wg": [
+      [
+        "rash",
+        "皮疹"
+      ],
+      [
+        "wound",
+        "伤口"
+      ]
+    ]
+  },
+  {
+    "e": "sleep hygiene",
+    "c": "Habits that support good sleep, such as a regular schedule and a dark room.\n睡眠卫生，支持良好睡眠的习惯，如规律作息和黑暗房间。",
+    "sents": [
+      [
+        "Good sleep hygiene can improve insomnia.",
+        "良好的睡眠卫生可以改善失眠。"
+      ]
+    ],
+    "wg": [
+      [
+        "insomnia",
+        "失眠"
+      ],
+      [
+        "melatonin",
+        "褪黑素"
+      ]
+    ]
+  },
+  {
+    "e": "smoking",
+    "c": "Inhaling tobacco smoke, a major cause of lung and heart disease.\n吸烟，吸入烟草烟雾，是肺病和心脏病的主要原因。",
+    "sents": [
+      [
+        "Smoking is the leading cause of COPD.",
+        "吸烟是慢阻肺的主要原因。"
+      ]
+    ],
+    "wg": [
+      [
+        "COPD",
+        "慢性阻塞性肺疾病"
+      ],
+      [
+        "lung",
+        "肺"
+      ]
+    ]
+  },
+  {
+    "e": "sneezing",
+    "c": "A sudden involuntary expulsion of air through the nose and mouth.\n打喷嚏，空气突然不自主地从鼻和口喷出。",
+    "sents": [
+      [
+        "Sneezing is a common allergy symptom.",
+        "打喷嚏是常见的过敏症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "runny nose",
+        "流鼻涕"
+      ],
+      [
+        "allergy",
+        "过敏"
+      ]
+    ]
+  },
+  {
+    "e": "sodium",
+    "c": "An electrolyte that helps control fluid balance and nerve function.\n钠，帮助控制体液平衡和神经功能的电解质。",
+    "sents": [
+      [
+        "Abnormal sodium levels can cause confusion.",
+        "钠水平异常可引起意识混乱。"
+      ]
+    ],
+    "wg": [
+      [
+        "potassium",
+        "钾"
+      ],
+      [
+        "dehydration",
+        "脱水"
+      ]
+    ]
+  },
+  {
+    "e": "sore throat",
+    "c": "Pain or irritation in the throat, often from infection or dryness.\n咽喉痛，喉咙疼痛或刺激，常由感染或干燥引起。",
+    "sents": [
+      [
+        "A sore throat with fever may be strep throat.",
+        "咽喉痛伴发热可能是链球菌性咽炎。"
+      ]
+    ],
+    "wg": [
+      [
+        "pharyngitis",
+        "咽炎"
+      ],
+      [
+        "tonsillitis",
+        "扁桃体炎"
+      ]
+    ]
+  },
+  {
+    "e": "specialist",
+    "c": "A doctor with advanced training in a particular area of medicine.\n专科医生，在特定医学领域受过高级培训的医生。",
+    "sents": [
+      [
+        "A specialist may order more tests.",
+        "专科医生可能会安排更多检查。"
+      ]
+    ],
+    "wg": [
+      [
+        "referral",
+        "转诊"
+      ],
+      [
+        "diagnosis",
+        "诊断"
+      ]
+    ]
+  },
+  {
+    "e": "spike protein",
+    "c": "The surface protein on SARS-CoV-2 that lets it enter cells and is the main target of mRNA vaccines.\n刺突蛋白，SARS-CoV-2 表面使其进入细胞的蛋白，也是 mRNA 疫苗的主要靶点。",
+    "sents": [
+      [
+        "Antibodies against the spike protein help neutralize the virus.",
+        "针对刺突蛋白的抗体有助于中和病毒。"
+      ]
+    ],
+    "wg": [
+      [
+        "mRNA vaccine",
+        "mRNA 疫苗"
+      ],
+      [
+        "SARS-CoV-2",
+        "SARS-CoV-2"
+      ]
+    ]
+  },
+  {
+    "e": "spinal cord",
+    "c": "The bundle of nerves that runs down the spine and connects the brain to the body.\n脊髓，沿脊柱下行、连接大脑与身体的神经束。",
+    "sents": [
+      [
+        "Spinal cord injury can cause paralysis.",
+        "脊髓损伤可导致瘫痪。"
+      ]
+    ],
+    "wg": [
+      [
+        "nerve",
+        "神经"
+      ],
+      [
+        "brain",
+        "大脑"
+      ]
+    ]
+  },
+  {
+    "e": "sprain",
+    "c": "An injury to a ligament from stretching or tearing.\n扭伤，韧带被拉伸或撕裂造成的损伤。",
+    "sents": [
+      [
+        "An ankle sprain is treated with rest, ice and elevation.",
+        "踝关节扭伤用休息、冰敷和抬高治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "strain",
+        "拉伤"
+      ],
+      [
+        "fracture",
+        "骨折"
+      ]
+    ]
+  },
+  {
+    "e": "sputum",
+    "c": "Material coughed up from the respiratory tract.\n痰，从呼吸道咳出的物质。",
+    "sents": [
+      [
+        "The doctor asked for a sputum sample.",
+        "医生要求留取痰液样本。"
+      ]
+    ],
+    "wg": [
+      [
+        "productive cough",
+        "湿咳"
+      ],
+      [
+        "phlegm",
+        "痰液"
+      ]
+    ]
+  },
+  {
+    "e": "SSRI",
+    "c": "Selective serotonin reuptake inhibitor: a common class of antidepressant.\n选择性 5-羟色胺再摄取抑制剂，常见的抗抑郁药类别。",
+    "sents": [
+      [
+        "SSRIs usually take several weeks to work fully.",
+        "SSRI 通常需要数周才能充分发挥作用。"
+      ]
+    ],
+    "wg": [
+      [
+        "antidepressant",
+        "抗抑郁药"
+      ],
+      [
+        "depression",
+        "抑郁症"
+      ]
+    ]
+  },
+  {
+    "e": "statin",
+    "c": "A medicine that lowers cholesterol and reduces cardiovascular risk.\n他汀类药物，降低胆固醇并降低心血管风险的药物。",
+    "sents": [
+      [
+        "Statins are widely used after heart attacks.",
+        "他汀类药物在心脏病发作后广泛使用。"
+      ]
+    ],
+    "wg": [
+      [
+        "cholesterol",
+        "胆固醇"
+      ],
+      [
+        "heart attack",
+        "心脏病发作"
+      ]
+    ]
+  },
+  {
+    "e": "STI",
+    "c": "Sexually transmitted infection: an infection passed through sexual contact.\n性传播感染，通过性接触传播的感染。",
+    "sents": [
+      [
+        "STIs are often preventable and treatable.",
+        "性传播感染通常可预防、可治疗。"
+      ]
+    ],
+    "wg": [
+      [
+        "HIV",
+        "人类免疫缺陷病毒"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "stimulant",
+    "c": "A medicine or substance that increases alertness and activity.\n兴奋剂，提高警觉性和活动水平的药物或物质。",
+    "sents": [
+      [
+        "Stimulants are used to treat ADHD.",
+        "兴奋剂用于治疗多动症。"
+      ]
+    ],
+    "wg": [
+      [
+        "ADHD",
+        "注意缺陷多动障碍"
+      ],
+      [
+        "attention",
+        "注意力"
+      ]
+    ]
+  },
+  {
+    "e": "stomach",
+    "c": "The organ that stores and breaks down food with acid and enzymes.\n胃，用酸和酶储存并分解食物的器官。",
+    "sents": [
+      [
+        "The stomach produces acid to digest food.",
+        "胃产生胃酸来消化食物。"
+      ]
+    ],
+    "wg": [
+      [
+        "esophagus",
+        "食管"
+      ],
+      [
+        "intestine",
+        "肠"
+      ]
+    ]
+  },
+  {
+    "e": "stomachache",
+    "c": "A general term for pain in the stomach or belly.\n胃痛或肚子痛，胃部或腹部疼痛的泛称。",
+    "sents": [
+      [
+        "A stomachache after eating may be indigestion or gastritis.",
+        "进食后胃痛可能是消化不良或胃炎。"
+      ]
+    ],
+    "wg": [
+      [
+        "abdominal pain",
+        "腹痛"
+      ],
+      [
+        "indigestion",
+        "消化不良"
+      ]
+    ]
+  },
+  {
+    "e": "strain",
+    "c": "An injury to a muscle or tendon from overstretching.\n拉伤，肌肉或肌腱过度拉伸造成的损伤。",
+    "sents": [
+      [
+        "A back strain can cause sudden sharp pain.",
+        "背部拉伤可引起突然的尖锐疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "sprain",
+        "扭伤"
+      ],
+      [
+        "muscle pain",
+        "肌肉疼痛"
+      ]
+    ]
+  },
+  {
+    "e": "strep throat",
+    "c": "A bacterial throat infection caused by group A Streptococcus, common in children and teens.\n链球菌性咽炎，由 A 组链球菌引起的细菌性咽喉感染，常见于儿童和青少年。",
+    "sents": [
+      [
+        "Strep throat usually needs antibiotics to prevent complications.",
+        "链球菌性咽炎通常需要抗生素以预防并发症。"
+      ]
+    ],
+    "wg": [
+      [
+        "sore throat",
+        "咽喉痛"
+      ],
+      [
+        "amoxicillin",
+        "阿莫西林"
+      ]
+    ]
+  },
+  {
+    "e": "stress",
+    "c": "Physical or emotional pressure that can affect health.\n压力，可能影响身体或情绪压力。",
+    "sents": [
+      [
+        "Stress can trigger headaches and stomach upset.",
+        "压力可诱发头痛和胃部不适。"
+      ]
+    ],
+    "wg": [
+      [
+        "tension headache",
+        "紧张性头痛"
+      ],
+      [
+        "anxiety",
+        "焦虑"
+      ]
+    ]
+  },
+  {
+    "e": "stroke",
+    "c": "Brain damage caused by blocked or ruptured blood flow to the brain.\n中风，脑部血流受阻或破裂导致的脑损伤。",
+    "sents": [
+      [
+        "Sudden weakness, facial droop or speech difficulty may be a stroke.",
+        "突然无力、面部下垂或说话困难可能是中风。"
+      ]
+    ],
+    "wg": [
+      [
+        "thrombosis",
+        "血栓形成"
+      ],
+      [
+        "hypertension",
+        "高血压"
+      ]
+    ]
+  },
+  {
+    "e": "surgery",
+    "c": "A medical procedure that physically changes or repairs body tissue.\n手术，对身体组织进行物理改变或修复的医疗操作。",
+    "sents": [
+      [
+        "Appendicitis usually requires surgery.",
+        "阑尾炎通常需要手术。"
+      ]
+    ],
+    "wg": [
+      [
+        "appendicitis",
+        "阑尾炎"
+      ],
+      [
+        "anesthesia",
+        "麻醉"
+      ]
+    ]
+  },
+  {
+    "e": "sweating",
+    "c": "Excessive perspiration, which can accompany fever, infection or low blood sugar.\n出汗，过度出汗，可能伴随发热、感染或低血糖。",
+    "sents": [
+      [
+        "Night sweats can be a sign of infection or other illness.",
+        "盗汗可能是感染或其他疾病的信号。"
+      ]
+    ],
+    "wg": [
+      [
+        "fever",
+        "发热"
+      ],
+      [
+        "night sweats",
+        "盗汗"
+      ]
+    ]
+  },
+  {
+    "e": "swelling",
+    "c": "Enlargement of a body part caused by fluid or inflammation.\n肿胀，由液体或炎症引起的身体部位肿大。",
+    "sents": [
+      [
+        "Swelling in one leg can be a sign of a blood clot.",
+        "单腿肿胀可能是血栓的迹象。"
+      ]
+    ],
+    "wg": [
+      [
+        "edema",
+        "水肿"
+      ],
+      [
+        "inflammation",
+        "炎症"
+      ]
+    ]
+  },
+  {
+    "e": "symptom",
+    "c": "A feeling or change in the body that may indicate illness, such as pain, cough or fatigue.\n症状，身体上可能提示疾病的感觉或变化，如疼痛、咳嗽或疲劳。",
+    "sents": [
+      [
+        "Fever and cough are common symptoms of respiratory infection.",
+        "发热和咳嗽是呼吸道感染的常见症状。"
+      ]
+    ],
+    "wg": [
+      [
+        "sign",
+        "体征"
+      ],
+      [
+        "complaint",
+        "主诉"
+      ]
+    ]
+  },
+  {
+    "e": "syncope",
+    "c": "The medical term for fainting.\n晕厥，昏倒的医学术语。",
+    "sents": [
+      [
+        "Syncope can have cardiac or neurological causes.",
+        "晕厥可能有心脏或神经系统原因。"
+      ]
+    ],
+    "wg": [
+      [
+        "fainting",
+        "晕厥"
+      ],
+      [
+        "dizziness",
+        "头晕"
+      ]
+    ]
+  },
+  {
+    "e": "tartar",
+    "c": "Hardened plaque that can only be removed by a professional cleaning, also called calculus.\n牙结石，只能通过专业清洁去除的硬化牙菌斑，也称牙垢。",
+    "sents": [
+      [
+        "Tartar builds up along the gum line.",
+        "牙结石会沿牙龈线堆积。"
+      ]
+    ],
+    "wg": [
+      [
+        "plaque",
+        "牙菌斑"
+      ],
+      [
+        "scaling",
+        "洁治"
+      ]
+    ]
+  },
+  {
+    "e": "teeth",
+    "c": "The hard structures in the mouth used for biting and chewing.\n牙齿，口腔中用于咬和咀嚼的坚硬结构。",
+    "sents": [
+      [
+        "Adults usually have thirty-two teeth including wisdom teeth.",
+        "成年人通常有三十二颗牙，包括智齿。"
+      ]
+    ],
+    "wg": [
+      [
+        "tooth",
+        "牙齿"
+      ],
+      [
+        "enamel",
+        "牙釉质"
+      ]
+    ]
+  },
+  {
+    "e": "temperature",
+    "c": "A measure of body heat, usually taken orally, rectally or in the ear.\n体温，身体热度的测量，通常经口、直肠或耳温测量。",
+    "sents": [
+      [
+        "A temperature above 38°C is considered a fever.",
+        "体温超过 38°C 视为发热。"
+      ]
+    ],
+    "wg": [
+      [
+        "fever",
+        "发热"
+      ],
+      [
+        "vital signs",
+        "生命体征"
+      ]
+    ]
+  },
+  {
+    "e": "tension headache",
+    "c": "A common headache caused by muscle tension, usually mild and pressing.\n紧张性头痛，由肌肉紧张引起的常见头痛，通常较轻且有压迫感。",
+    "sents": [
+      [
+        "Tension headaches often improve with rest and pain relievers.",
+        "紧张性头痛常通过休息和止痛药缓解。"
+      ]
+    ],
+    "wg": [
+      [
+        "headache",
+        "头痛"
+      ],
+      [
+        "stress",
+        "压力"
+      ]
+    ]
+  },
+  {
+    "e": "therapy",
+    "c": "A structured treatment, such as physical therapy or psychotherapy.\n疗法，结构化的治疗，如物理治疗或心理治疗。",
+    "sents": [
+      [
+        "Physical therapy helped her recover from the injury.",
+        "物理治疗帮助她从损伤中恢复。"
+      ]
+    ],
+    "wg": [
+      [
+        "treatment",
+        "治疗"
+      ],
+      [
+        "rehabilitation",
+        "康复"
+      ]
+    ]
+  },
+  {
+    "e": "thrombosis",
+    "c": "Formation of a blood clot inside a blood vessel.\n血栓形成，血管内形成血凝块。",
+    "sents": [
+      [
+        "Thrombosis can block blood flow to the heart, brain or lungs.",
+        "血栓可阻断心脏、大脑或肺部的血流。"
+      ]
+    ],
+    "wg": [
+      [
+        "DVT",
+        "深静脉血栓"
+      ],
+      [
+        "pulmonary embolism",
+        "肺栓塞"
+      ]
+    ]
+  },
+  {
+    "e": "tingling",
+    "c": "A prickling or “pins and needles” sensation.\n刺痛或针刺感，像“针扎”一样的感觉。",
+    "sents": [
+      [
+        "Tingling in the feet can be a sign of nerve damage.",
+        "脚部刺痛可能是神经损伤的迹象。"
+      ]
+    ],
+    "wg": [
+      [
+        "numbness",
+        "麻木"
+      ],
+      [
+        "neuropathy",
+        "神经病变"
+      ]
+    ]
+  },
+  {
+    "e": "TMJ",
+    "c": "The temporomandibular joint, which connects the jaw to the skull.\n颞下颌关节，连接下颌与颅骨的关节。",
+    "sents": [
+      [
+        "TMJ disorders can cause clicking and jaw pain.",
+        "颞下颌关节紊乱可引起弹响和颌痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "bruxism",
+        "磨牙症"
+      ],
+      [
+        "night guard",
+        "夜磨牙垫"
+      ]
+    ]
+  },
+  {
+    "e": "tonsillitis",
+    "c": "Inflammation of the tonsils, often causing sore throat and difficulty swallowing.\n扁桃体炎，扁桃体发炎，常导致咽喉痛和吞咽困难。",
+    "sents": [
+      [
+        "Tonsillitis can be viral or bacterial.",
+        "扁桃体炎可以是病毒性或细菌性。"
+      ]
+    ],
+    "wg": [
+      [
+        "sore throat",
+        "咽喉痛"
+      ],
+      [
+        "strep throat",
+        "链球菌性咽炎"
+      ]
+    ]
+  },
+  {
+    "e": "tooth",
+    "c": "A single hard structure in the mouth used for biting and chewing.\n牙齿，口腔中用于咬和咀嚼的单个坚硬结构。",
+    "sents": [
+      [
+        "A cracked tooth can be painful when you chew.",
+        "牙齿开裂时咀嚼会疼痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "teeth",
+        "牙齿"
+      ],
+      [
+        "enamel",
+        "牙釉质"
+      ]
+    ]
+  },
+  {
+    "e": "tooth decay",
+    "c": "Damage to a tooth caused by acid from bacteria, also called caries.\n龋齿，细菌产生的酸对牙齿造成的损伤，也称蛀牙。",
+    "sents": [
+      [
+        "Frequent sugary drinks increase the risk of tooth decay.",
+        "频繁喝含糖饮料会增加龋齿风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "cavity",
+        "蛀牙洞"
+      ],
+      [
+        "plaque",
+        "牙菌斑"
+      ]
+    ]
+  },
+  {
+    "e": "treatment",
+    "c": "Medical care intended to cure, control or relieve a condition.\n治疗，旨在治愈、控制或缓解疾病的医疗护理。",
+    "sents": [
+      [
+        "Treatment depends on the cause and severity.",
+        "治疗取决于病因和严重程度。"
+      ]
+    ],
+    "wg": [
+      [
+        "diagnosis",
+        "诊断"
+      ],
+      [
+        "therapy",
+        "疗法"
+      ]
+    ]
+  },
+  {
+    "e": "tremor",
+    "c": "An involuntary shaking movement.\n震颤，不自主的抖动。",
+    "sents": [
+      [
+        "A tremor can be caused by Parkinson's, medication or anxiety.",
+        "震颤可能由帕金森病、药物或焦虑引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "Parkinson's disease",
+        "帕金森病"
+      ],
+      [
+        "neurology",
+        "神经内科"
+      ]
+    ]
+  },
+  {
+    "e": "troponin",
+    "c": "A heart muscle protein released into the blood after heart damage.\n肌钙蛋白，心脏受损后释放到血液中的心肌蛋白。",
+    "sents": [
+      [
+        "High troponin suggests a heart attack.",
+        "肌钙蛋白升高提示心脏病发作。"
+      ]
+    ],
+    "wg": [
+      [
+        "heart attack",
+        "心脏病发作"
+      ],
+      [
+        "blood test",
+        "血液检查"
+      ]
+    ]
+  },
+  {
+    "e": "tuberculosis",
+    "c": "A bacterial infection that usually affects the lungs and can be latent or active.\n结核病，通常影响肺部的细菌感染，可为潜伏性或活动性。",
+    "sents": [
+      [
+        "Tuberculosis requires a long course of multiple antibiotics.",
+        "结核病需要长期联合使用多种抗生素。"
+      ]
+    ],
+    "wg": [
+      [
+        "pneumonia",
+        "肺炎"
+      ],
+      [
+        "antibiotic",
+        "抗生素"
+      ]
+    ]
+  },
+  {
+    "e": "type 1 diabetes",
+    "c": "Diabetes caused by the immune destruction of insulin-producing cells, requiring insulin.\n1 型糖尿病，免疫系统破坏产胰岛素细胞导致的糖尿病，需要胰岛素治疗。",
+    "sents": [
+      [
+        "Type 1 diabetes usually begins in childhood or early adulthood.",
+        "1 型糖尿病通常始于儿童或青年期。"
+      ]
+    ],
+    "wg": [
+      [
+        "type 2 diabetes",
+        "2 型糖尿病"
+      ],
+      [
+        "insulin",
+        "胰岛素"
+      ]
+    ]
+  },
+  {
+    "e": "type 2 diabetes",
+    "c": "Diabetes caused by insulin resistance and relative insulin deficiency, often linked to weight and lifestyle.\n2 型糖尿病，由胰岛素抵抗和相对胰岛素缺乏引起，常与体重和生活方式相关。",
+    "sents": [
+      [
+        "Type 2 diabetes is often managed with metformin, diet and exercise.",
+        "2 型糖尿病通常用二甲双胍、饮食和运动管理。"
+      ]
+    ],
+    "wg": [
+      [
+        "type 1 diabetes",
+        "1 型糖尿病"
+      ],
+      [
+        "metformin",
+        "二甲双胍"
+      ]
+    ]
+  },
+  {
+    "e": "ulcer",
+    "c": "An open sore in the stomach or intestinal lining.\n溃疡，胃或肠道内壁的开放性损伤。",
+    "sents": [
+      [
+        "Peptic ulcers are often linked to H. pylori infection or NSAID use.",
+        "消化性溃疡常与幽门螺杆菌感染或非甾体抗炎药使用有关。"
+      ]
+    ],
+    "wg": [
+      [
+        "gastritis",
+        "胃炎"
+      ],
+      [
+        "abdominal pain",
+        "腹痛"
+      ]
+    ]
+  },
+  {
+    "e": "ulcerative colitis",
+    "c": "A type of inflammatory bowel disease that affects the colon and rectum.\n溃疡性结肠炎，影响结肠和直肠的炎症性肠病。",
+    "sents": [
+      [
+        "Ulcerative colitis usually causes bloody diarrhea.",
+        "溃疡性结肠炎通常导致血性腹泻。"
+      ]
+    ],
+    "wg": [
+      [
+        "IBD",
+        "炎症性肠病"
+      ],
+      [
+        "Crohn's disease",
+        "克罗恩病"
+      ]
+    ]
+  },
+  {
+    "e": "ultrasound",
+    "c": "An imaging test that uses sound waves to view organs and blood flow.\n超声，利用声波观察器官和血流的影像检查。",
+    "sents": [
+      [
+        "Ultrasound is often used in pregnancy.",
+        "超声常用于孕期。"
+      ]
+    ],
+    "wg": [
+      [
+        "MRI",
+        "磁共振成像"
+      ],
+      [
+        "pregnancy",
+        "妊娠"
+      ]
+    ]
+  },
+  {
+    "e": "underbite",
+    "c": "A bite where the lower front teeth sit in front of the upper front teeth.\n反颌，下前牙位于上前牙前方的咬合。",
+    "sents": [
+      [
+        "An underbite can affect speech and chewing.",
+        "反颌会影响说话和咀嚼。"
+      ]
+    ],
+    "wg": [
+      [
+        "overbite",
+        "深覆合"
+      ],
+      [
+        "malocclusion",
+        "错颌畸形"
+      ]
+    ]
+  },
+  {
+    "e": "uric acid",
+    "c": "A waste product that can form crystals in joints and cause gout.\n尿酸，可在关节中形成结晶并引起痛风的废物。",
+    "sents": [
+      [
+        "High uric acid increases the risk of gout.",
+        "高尿酸会增加痛风风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "gout",
+        "痛风"
+      ],
+      [
+        "joint",
+        "关节"
+      ]
+    ]
+  },
+  {
+    "e": "urinalysis",
+    "c": "A test of urine that checks for infection, sugar, protein and blood.\n尿液分析，检查尿液中感染、糖、蛋白和血的化验。",
+    "sents": [
+      [
+        "Urinalysis is commonly done for urinary symptoms.",
+        "有泌尿症状时通常会做尿液分析。"
+      ]
+    ],
+    "wg": [
+      [
+        "urinary tract infection",
+        "尿路感染"
+      ],
+      [
+        "blood test",
+        "血液检查"
+      ]
+    ]
+  },
+  {
+    "e": "urinary tract infection",
+    "c": "An infection of the bladder, urethra or kidneys, often shortened to UTI.\n尿路感染，膀胱、尿道或肾脏的感染，常简称 UTI。",
+    "sents": [
+      [
+        "A urinary tract infection can cause burning and frequent urination.",
+        "尿路感染可引起灼痛和尿频。"
+      ]
+    ],
+    "wg": [
+      [
+        "UTI",
+        "尿路感染"
+      ],
+      [
+        "bladder",
+        "膀胱"
+      ]
+    ]
+  },
+  {
+    "e": "UTI",
+    "c": "Urinary tract infection: a bacterial infection of the bladder, urethra or kidneys.\n尿路感染，膀胱、尿道或肾脏的细菌感染。",
+    "sents": [
+      [
+        "A UTI can cause burning urination, frequency and lower abdominal pain.",
+        "尿路感染可引起尿痛、尿频和下腹痛。"
+      ]
+    ],
+    "wg": [
+      [
+        "bladder",
+        "膀胱"
+      ],
+      [
+        "nitrofurantoin",
+        "呋喃妥因"
+      ]
+    ]
+  },
+  {
+    "e": "vaccine",
+    "c": "A preparation that trains the immune system to recognize and fight a specific pathogen.\n疫苗，训练免疫系统识别并对抗特定病原体的制剂。",
+    "sents": [
+      [
+        "Vaccines reduce the risk of severe disease and death.",
+        "疫苗降低重症和死亡风险。"
+      ]
+    ],
+    "wg": [
+      [
+        "mRNA vaccine",
+        "mRNA 疫苗"
+      ],
+      [
+        "immunity",
+        "免疫力"
+      ]
+    ]
+  },
+  {
+    "e": "variant",
+    "c": "A version of a virus with genetic changes that may affect spread or immune escape.\n变异株，带有基因变化、可能影响传播或免疫逃逸的病毒版本。",
+    "sents": [
+      [
+        "Omicron was a highly transmissible variant of SARS-CoV-2.",
+        "奥密克戎是传播力很强的 SARS-CoV-2 变异株。"
+      ]
+    ],
+    "wg": [
+      [
+        "SARS-CoV-2",
+        "SARS-CoV-2"
+      ],
+      [
+        "herd immunity",
+        "群体免疫"
+      ]
+    ]
+  },
+  {
+    "e": "vein",
+    "c": "A blood vessel that carries blood back toward the heart.\n静脉，把血液送回心脏的血管。",
+    "sents": [
+      [
+        "Veins in the legs can form clots after long inactivity.",
+        "长时间不活动后腿部静脉可能形成血栓。"
+      ]
+    ],
+    "wg": [
+      [
+        "artery",
+        "动脉"
+      ],
+      [
+        "DVT",
+        "深静脉血栓"
+      ]
+    ]
+  },
+  {
+    "e": "veneers",
+    "c": "Thin shells bonded to the front of teeth to improve their appearance.\n瓷贴面，粘在牙齿正面以改善外观的薄壳。",
+    "sents": [
+      [
+        "Veneers can change the shape and color of front teeth.",
+        "贴面可以改变前牙的形状和颜色。"
+      ]
+    ],
+    "wg": [
+      [
+        "whitening",
+        "牙齿美白"
+      ],
+      [
+        "bonding",
+        "树脂粘接"
+      ]
+    ]
+  },
+  {
+    "e": "ventilation",
+    "c": "The movement of fresh air through a space, important for reducing airborne transmission.\n通风，新鲜空气在空间中的流动，对减少空气传播很重要。",
+    "sents": [
+      [
+        "Open windows and use filters to improve ventilation.",
+        "开窗并使用过滤器以改善通风。"
+      ]
+    ],
+    "wg": [
+      [
+        "aerosol",
+        "气溶胶"
+      ],
+      [
+        "N95 mask",
+        "N95 口罩"
+      ]
+    ]
+  },
+  {
+    "e": "ventilator",
+    "c": "A machine that helps a patient breathe when they cannot breathe adequately on their own.\n呼吸机，在患者无法自主充分呼吸时帮助其呼吸的机器。",
+    "sents": [
+      [
+        "Severe COVID-19 pneumonia can require a ventilator.",
+        "严重的新冠肺炎可能需要呼吸机。"
+      ]
+    ],
+    "wg": [
+      [
+        "pneumonia",
+        "肺炎"
+      ],
+      [
+        "oxygen saturation",
+        "血氧饱和度"
+      ]
+    ]
+  },
+  {
+    "e": "vertigo",
+    "c": "The false sensation that you or the room is spinning.\n眩晕，你或周围环境在旋转的虚假感觉。",
+    "sents": [
+      [
+        "Vertigo is often related to the inner ear.",
+        "眩晕通常与内耳有关。"
+      ]
+    ],
+    "wg": [
+      [
+        "dizziness",
+        "头晕"
+      ],
+      [
+        "inner ear",
+        "内耳"
+      ]
+    ]
+  },
+  {
+    "e": "viral vector vaccine",
+    "c": "A vaccine that uses a harmless virus to deliver genetic instructions for a pathogen protein.\n病毒载体疫苗，使用无害病毒递送病原体蛋白遗传指令的疫苗。",
+    "sents": [
+      [
+        "AstraZeneca and Johnson & Johnson made viral vector COVID-19 vaccines.",
+        "阿斯利康和强生生产了病毒载体新冠疫苗。"
+      ]
+    ],
+    "wg": [
+      [
+        "vaccine",
+        "疫苗"
+      ],
+      [
+        "mRNA vaccine",
+        "mRNA 疫苗"
+      ]
+    ]
+  },
+  {
+    "e": "virus",
+    "c": "A tiny infectious agent that reproduces inside living cells.\n病毒，在活细胞内复制的微小感染因子。",
+    "sents": [
+      [
+        "Most colds are caused by viruses.",
+        "大多数感冒由病毒引起。"
+      ]
+    ],
+    "wg": [
+      [
+        "bacteria",
+        "细菌"
+      ],
+      [
+        "antiviral",
+        "抗病毒药"
+      ]
+    ]
+  },
+  {
+    "e": "vital signs",
+    "c": "Basic body measurements such as temperature, pulse, breathing rate and blood pressure.\n生命体征，体温、脉搏、呼吸频率和血压等基本身体测量。",
+    "sents": [
+      [
+        "Nurses check vital signs before the doctor sees you.",
+        "护士在医生看诊前检查生命体征。"
+      ]
+    ],
+    "wg": [
+      [
+        "blood pressure",
+        "血压"
+      ],
+      [
+        "heart rate",
+        "心率"
+      ]
+    ]
+  },
+  {
+    "e": "vomiting",
+    "c": "Forcefully expelling stomach contents through the mouth.\n呕吐，胃内容物经口强力排出。",
+    "sents": [
+      [
+        "Persistent vomiting prevents oral medicines from staying down.",
+        "持续呕吐会让口服药物无法保留。"
+      ]
+    ],
+    "wg": [
+      [
+        "nausea",
+        "恶心"
+      ],
+      [
+        "diarrhea",
+        "腹泻"
+      ]
+    ]
+  },
+  {
+    "e": "warfarin",
+    "c": "An oral anticoagulant that requires regular blood monitoring.\n华法林，需要定期血液监测的口服抗凝药。",
+    "sents": [
+      [
+        "Warfarin interacts with many foods and drugs.",
+        "华法林与许多食物和药物相互作用。"
+      ]
+    ],
+    "wg": [
+      [
+        "anticoagulant",
+        "抗凝药"
+      ],
+      [
+        "drug interaction",
+        "药物相互作用"
+      ]
+    ]
+  },
+  {
+    "e": "weakness",
+    "c": "Reduced strength or power in the body or a limb.\n乏力或无力，身体或肢体力量下降。",
+    "sents": [
+      [
+        "Sudden weakness on one side of the body may be a stroke.",
+        "身体一侧突然无力可能是中风。"
+      ]
+    ],
+    "wg": [
+      [
+        "fatigue",
+        "疲劳"
+      ],
+      [
+        "numbness",
+        "麻木"
+      ]
+    ]
+  },
+  {
+    "e": "wheezing",
+    "c": "A whistling sound when breathing, often from narrowed airways.\n喘鸣，呼吸时的哨音，常由气道狭窄引起。",
+    "sents": [
+      [
+        "Wheezing is common in asthma and allergic reactions.",
+        "喘鸣常见于哮喘和过敏反应。"
+      ]
+    ],
+    "wg": [
+      [
+        "asthma",
+        "哮喘"
+      ],
+      [
+        "shortness of breath",
+        "呼吸困难"
+      ]
+    ]
+  },
+  {
+    "e": "whitening",
+    "c": "A cosmetic treatment that lightens the color of teeth.\n牙齿美白，使牙齿颜色变浅的美容治疗。",
+    "sents": [
+      [
+        "Professional whitening is stronger than store-bought kits.",
+        "专业美白比市售套装更强效。"
+      ]
+    ],
+    "wg": [
+      [
+        "bleaching",
+        "漂白"
+      ],
+      [
+        "veneers",
+        "瓷贴面"
+      ]
+    ]
+  },
+  {
+    "e": "wisdom tooth",
+    "c": "The last molar to erupt, often impacted and removed.\n智齿，最后萌出的磨牙，常阻生并被拔除。",
+    "sents": [
+      [
+        "Her wisdom tooth was growing sideways.",
+        "她的智齿横向生长。"
+      ]
+    ],
+    "wg": [
+      [
+        "extraction",
+        "拔牙"
+      ],
+      [
+        "impacted tooth",
+        "阻生牙"
+      ]
+    ]
+  },
+  {
+    "e": "wound",
+    "c": "An injury that breaks the skin or tissue.\n伤口，皮肤或组织破损的损伤。",
+    "sents": [
+      [
+        "Clean the wound and check whether a tetanus shot is needed.",
+        "清洁伤口并确认是否需要破伤风疫苗。"
+      ]
+    ],
+    "wg": [
+      [
+        "burn",
+        "烧伤"
+      ],
+      [
+        "infection",
+        "感染"
+      ]
+    ]
+  },
+  {
+    "e": "X-ray",
+    "c": "A quick imaging test that uses radiation to show bones and some soft tissues.\nX 光，使用辐射显示骨骼和部分软组织的快速影像检查。",
+    "sents": [
+      [
+        "An X-ray can show a fracture.",
+        "X 光可以显示骨折。"
+      ]
+    ],
+    "wg": [
+      [
+        "fracture",
+        "骨折"
+      ],
+      [
+        "CT scan",
+        "CT 扫描"
+      ]
+    ]
+  }
+]
