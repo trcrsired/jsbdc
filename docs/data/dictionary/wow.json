@@ -10548,6 +10548,30 @@
     ]
   },
   {
+    "e": "The Last Titan",
+    "c": "The third expansion of the Worldsoul Saga, following Midnight, expected to return the story to Northrend and the titans.\n《最后的泰坦》，世界之魂传奇的第三部资料片，接续《午夜》，预计把故事带回诺森德与泰坦。",
+    "sents": [
+      [
+        "The Last Titan is expected to conclude the Worldsoul Saga.",
+        "《最后的泰坦》预计将为世界之魂传奇收尾。"
+      ]
+    ],
+    "wg": [
+      [
+        "Worldsoul Saga",
+        "世界之魂传奇"
+      ],
+      [
+        "Midnight",
+        "《午夜》"
+      ],
+      [
+        "Titan",
+        "泰坦"
+      ]
+    ]
+  },
+  {
     "e": "The War Within",
     "c": "The expansion that begins the Worldsoul Saga, set partly in Khaz Algar.\n《地心之战》，开启世界之魂传奇的资料片，部分发生在卡兹阿加。",
     "sents": [
