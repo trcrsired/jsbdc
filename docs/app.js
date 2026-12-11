@@ -3803,9 +3803,6 @@ const renderWordPreview = () => {
               )}</button>`
             : ''
         }
-        <button type="button" class="button button--ghost button--block" data-action="back">${esc(
-          t('preview.return'),
-        )}</button>
         ${
           hasNav
             ? `<div class="preview-nav">
