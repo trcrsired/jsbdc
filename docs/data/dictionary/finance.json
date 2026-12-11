@@ -104,11 +104,11 @@
   },
   {
     "e": "actively managed fund",
-    "c": "A fund whose manager picks investments in an attempt to beat a benchmark.\n主动管理基金，由基金经理挑选投资、试图跑赢基准的基金。",
+    "c": "A fund whose manager picks investments in an attempt to beat a benchmark. In practice, after fees, active funds never beat a passive index fund over the long run.\n主动管理基金，由基金经理挑选投资、试图跑赢基准的基金。实际上，扣除费用后，主动基金长期永远跑不赢被动指数基金。",
     "sents": [
       [
-        "The average actively managed mutual fund carries an annual expense of 1.3%.",
-        "主动管理型共同基金的平均年费为 1.3%。"
+        "After fees, the average actively managed fund never beats a passive index fund over the long run.",
+        "扣除费用后，主动管理基金平均而言长期永远跑不赢被动指数基金。"
       ]
     ],
     "wg": [
