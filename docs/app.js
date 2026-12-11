@@ -3793,6 +3793,18 @@ const renderWordPreview = () => {
       </div>
       <div class="review-actions preview-actions">
         ${
+          knownBackup
+            ? `<button type="button" class="button button--ghost button--block" data-action="restore-known" data-word="${esc(
+                record.english,
+              )}" ${state.busy ? 'disabled' : ''}>${esc(
+                t('preview.restoreKnown'),
+              )}</button>`
+            : ''
+        }
+        <button type="button" class="button button--ghost button--block" data-action="back">${esc(
+          t('preview.return'),
+        )}</button>
+        ${
           hasNav
             ? `<div class="preview-nav">
                 <button type="button" class="button button--ghost" data-action="preview-prev" ${
@@ -3810,18 +3822,6 @@ const renderWordPreview = () => {
               </div>`
             : ''
         }
-        ${
-          knownBackup
-            ? `<button type="button" class="button button--ghost button--block" data-action="restore-known" data-word="${esc(
-                record.english,
-              )}" ${state.busy ? 'disabled' : ''}>${esc(
-                t('preview.restoreKnown'),
-              )}</button>`
-            : ''
-        }
-        <button type="button" class="button button--ghost button--block" data-action="back">${esc(
-          t('preview.return'),
-        )}</button>
       </div>
     </div>
   `;
