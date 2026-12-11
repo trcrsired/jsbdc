@@ -8800,6 +8800,26 @@
     ]
   },
   {
+    "e": "Retail",
+    "c": "The current, continuously updated version of World of Warcraft, as opposed to Classic versions; Chinese players call it 正式服.\n正式服，持续更新的当前版本《魔兽世界》，区别于经典服。",
+    "sents": [
+      [
+        "Retail and Classic WoW play very differently.",
+        "正式服和经典服的玩法差异很大。"
+      ]
+    ],
+    "wg": [
+      [
+        "retail WoW",
+        "正式服"
+      ],
+      [
+        "Classic WoW",
+        "经典服"
+      ]
+    ]
+  },
+  {
     "e": "retail WoW",
     "c": "The current, continuously updated version of World of Warcraft, as opposed to Classic versions.\n正式服，持续更新的当前版本《魔兽世界》，区别于经典服。",
     "sents": [
@@ -11816,66 +11836,6 @@
       [
         "Pandaria",
         "潘达利亚"
-      ]
-    ]
-  },
-  {
-    "e": "正式服",
-    "c": "The Chinese community term for retail WoW, the current continuously updated version.\nretail WoW 的中文社区称呼，即持续更新的当前版本。",
-    "sents": [
-      [
-        "正式服和经典服的玩法差异很大。",
-        "Retail WoW and Classic WoW play very differently."
-      ]
-    ],
-    "wg": [
-      [
-        "retail WoW",
-        "正式服"
-      ],
-      [
-        "Classic WoW",
-        "经典服"
-      ]
-    ]
-  },
-  {
-    "e": "魔兽世界",
-    "c": "The Chinese name for World of Warcraft.\nWorld of Warcraft 的中文名称。",
-    "sents": [
-      [
-        "魔兽世界已经运营了二十多年。",
-        "World of Warcraft has been running for more than twenty years."
-      ]
-    ],
-    "wg": [
-      [
-        "World of Warcraft",
-        "《魔兽世界》"
-      ],
-      [
-        "WoW",
-        "WoW"
-      ]
-    ]
-  },
-  {
-    "e": "魔兽世界无限",
-    "c": "The Chinese name for WoW Forever, Blizzard's permanent Classic-style progression server that players often call “Classic+”.\nWoW Forever 的中文名称，暴雪新加入的永久经典风格进度服务器，玩家常称其为“Classic+”。",
-    "sents": [
-      [
-        "魔兽世界无限是暴雪对永久经典进度服的正式尝试。",
-        "WoW Forever is Blizzard's official attempt at a permanent Classic progression server."
-      ]
-    ],
-    "wg": [
-      [
-        "WoW Forever",
-        "“魔兽世界无限”的社区英文称呼"
-      ],
-      [
-        "Classic Era",
-        "经典旧世永久服"
       ]
     ]
   }
