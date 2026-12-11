@@ -300,6 +300,26 @@
     ]
   },
   {
+    "e": "Alexandros Mograine",
+    "c": "The former wielder of the Ashbringer and a founding leader of the Scarlet Crusade, later slain by his son Renault.\n亚历山德罗斯·莫格莱尼，灰烬使者前持有者、血色十字军创始领袖之一，后来被儿子雷诺杀害。",
+    "sents": [
+      [
+        "Alexandros Mograine was betrayed by his son Renault.",
+        "亚历山德罗斯·莫格莱尼被儿子雷诺背叛。"
+      ]
+    ],
+    "wg": [
+      [
+        "Ashbringer",
+        "灰烬使者"
+      ],
+      [
+        "Scarlet Crusade",
+        "血色十字军"
+      ]
+    ]
+  },
+  {
     "e": "Alexstrasza",
     "c": "The red dragon aspect and guardian of life.\n阿莱克丝塔萨，红龙守护者、生命的守护者。",
     "sents": [
@@ -656,6 +676,26 @@
       [
         "cooldown",
         "冷却"
+      ]
+    ]
+  },
+  {
+    "e": "Ashbringer",
+    "c": "The legendary sword once wielded by Alexandros Mograine and later by Tirion Fordring.\n灰烬使者，曾由亚历山德罗斯·莫格莱尼持有、后来由提里奥·弗丁使用的传说之剑。",
+    "sents": [
+      [
+        "The Ashbringer is one of the most famous weapons in Warcraft.",
+        "灰烬使者是《魔兽》中最著名的武器之一。"
+      ]
+    ],
+    "wg": [
+      [
+        "Alexandros Mograine",
+        "亚历山德罗斯·莫格莱尼"
+      ],
+      [
+        "Scarlet Crusade",
+        "血色十字军"
       ]
     ]
   },
@@ -2404,6 +2444,30 @@
     ]
   },
   {
+    "e": "Deadmines",
+    "c": "The mine and pirate stronghold in Westfall where Edwin VanCleef and the Defias Brotherhood were defeated.\n死亡矿井，西部荒野的矿坑和海盗据点，埃德温·范克里夫和迪菲亚兄弟会在此被击败。",
+    "sents": [
+      [
+        "The Deadmines is one of the classic low-level dungeons.",
+        "死亡矿井是经典的低等级地下城之一。"
+      ]
+    ],
+    "wg": [
+      [
+        "Edwin VanCleef",
+        "埃德温·范克里夫"
+      ],
+      [
+        "Defias Brotherhood",
+        "迪菲亚兄弟会"
+      ],
+      [
+        "Westfall",
+        "西部荒野"
+      ]
+    ]
+  },
+  {
     "e": "death",
     "c": "A character's defeat, which in Hardcore mode is permanent.\n死亡，角色被击败；在硬核模式中是永久性的。",
     "sents": [
@@ -2560,6 +2624,30 @@
       [
         "cooldown",
         "冷却"
+      ]
+    ]
+  },
+  {
+    "e": "Defias Brotherhood",
+    "c": "A criminal organization of former Stonemasons' Guild workers and outlaws based in Westfall, founded after Stormwind's nobles refused to pay for rebuilding the city.\n迪菲亚兄弟会，由前石匠公会工人和亡命徒组成、盘踞西部的犯罪组织，起源于暴风城贵族拒绝支付重建城市费用。",
+    "sents": [
+      [
+        "The Defias Brotherhood terrorized Westfall for years.",
+        "迪菲亚兄弟会多年来祸害着西部荒野。"
+      ]
+    ],
+    "wg": [
+      [
+        "Edwin VanCleef",
+        "埃德温·范克里夫"
+      ],
+      [
+        "Westfall",
+        "西部荒野"
+      ],
+      [
+        "Stonemasons' Guild",
+        "石匠公会"
       ]
     ]
   },
@@ -3160,6 +3248,30 @@
       [
         "Liquid",
         "Liquid"
+      ]
+    ]
+  },
+  {
+    "e": "Edwin VanCleef",
+    "c": "The rogue who founded and led the Defias Brotherhood until his death in the Deadmines.\n埃德温·范克里夫，创立并领导迪菲亚兄弟会的盗贼，最终死于死亡矿井。",
+    "sents": [
+      [
+        "Edwin VanCleef was killed in the Deadmines.",
+        "埃德温·范克里夫在死亡矿井中被击杀。"
+      ]
+    ],
+    "wg": [
+      [
+        "Defias Brotherhood",
+        "迪菲亚兄弟会"
+      ],
+      [
+        "Deadmines",
+        "死亡矿井"
+      ],
+      [
+        "Westfall",
+        "西部荒野"
       ]
     ]
   },
@@ -9388,6 +9500,70 @@
     ]
   },
   {
+    "e": "Scarlet Crusade",
+    "c": "A zealous human faction dedicated to destroying the undead in Lordaeron, later corrupted by extremism and demonic influence.\n血色十字军，致力于消灭洛丹伦亡灵的狂热人类阵营，后来被极端主义和恶魔影响腐化。",
+    "sents": [
+      [
+        "The Scarlet Crusade saw all undead as enemies to be destroyed.",
+        "血色十字军把所有亡灵都视为必须消灭的敌人。"
+      ]
+    ],
+    "wg": [
+      [
+        "Scarlet Crusader",
+        "血色十字军成员"
+      ],
+      [
+        "Scarlet Monastery",
+        "血色修道院"
+      ],
+      [
+        "Lordaeron",
+        "洛丹伦"
+      ]
+    ]
+  },
+  {
+    "e": "Scarlet Crusader",
+    "c": "A member of the Scarlet Crusade.\n血色十字军成员。",
+    "sents": [
+      [
+        "Scarlet Crusaders attack undead and outsiders alike.",
+        "血色十字军既攻击亡灵也攻击外来者。"
+      ]
+    ],
+    "wg": [
+      [
+        "Scarlet Crusade",
+        "血色十字军"
+      ],
+      [
+        "Scarlet Monastery",
+        "血色修道院"
+      ]
+    ]
+  },
+  {
+    "e": "Scarlet Monastery",
+    "c": "The Scarlet Crusade's fortified monastery in Tirisfal Glades, a classic dungeon.\n血色修道院，血色十字军在提瑞斯法林地的要塞化修道院，也是经典地下城。",
+    "sents": [
+      [
+        "The Scarlet Monastery was divided into several wings.",
+        "血色修道院分为多个区域。"
+      ]
+    ],
+    "wg": [
+      [
+        "Scarlet Crusade",
+        "血色十字军"
+      ],
+      [
+        "Tirisfal Glades",
+        "提瑞斯法林地"
+      ]
+    ]
+  },
+  {
     "e": "score",
     "c": "A numerical rating of a player's experience, such as Mythic+ rating or Raider.IO score.\n评分，玩家经验的数值评价，如史诗钥石评分或 Raider.IO 分数。",
     "sents": [
@@ -10388,6 +10564,26 @@
     ]
   },
   {
+    "e": "Stonemasons' Guild",
+    "c": "The guild of architects and builders that rebuilt Stormwind after the First War; when the nobles refused to pay them, many became the Defias Brotherhood.\n石匠公会，第一次大战后重建暴风城的建筑师和工匠行会；贵族拒绝付钱后，许多人变成了迪菲亚兄弟会。",
+    "sents": [
+      [
+        "The Stonemasons' Guild rebuilt Stormwind after its destruction.",
+        "石匠公会在暴风城被毁后重建了城市。"
+      ]
+    ],
+    "wg": [
+      [
+        "Defias Brotherhood",
+        "迪菲亚兄弟会"
+      ],
+      [
+        "Stormwind",
+        "暴风城"
+      ]
+    ]
+  },
+  {
     "e": "Storming",
     "c": "A Mythic+ affix that spawns moving tornadoes which damage players.\n暴风，史诗钥石词缀，生成移动旋风伤害玩家。",
     "sents": [
@@ -10972,6 +11168,30 @@
       [
         "haste",
         "急速"
+      ]
+    ]
+  },
+  {
+    "e": "Tirisfal Glades",
+    "c": "The gloomy forested region in northern Lordaeron, home to the Undercity and the Scarlet Monastery.\n提瑞斯法林地，洛丹伦北部阴森的森林地区，幽暗城和血色修道院所在地。",
+    "sents": [
+      [
+        "Tirisfal Glades is the starting zone for the undead.",
+        "提瑞斯法林地是亡灵的新手区域。"
+      ]
+    ],
+    "wg": [
+      [
+        "Undercity",
+        "幽暗城"
+      ],
+      [
+        "Lordaeron",
+        "洛丹伦"
+      ],
+      [
+        "Scarlet Monastery",
+        "血色修道院"
       ]
     ]
   },
@@ -11752,6 +11972,26 @@
       [
         "WA",
         "WA"
+      ]
+    ]
+  },
+  {
+    "e": "Westfall",
+    "c": "A ruined farming region in Azeroth plagued by the Defias Brotherhood and poverty.\n西部荒野，艾泽拉斯一片破败的农业地区，饱受迪菲亚兄弟会和贫困困扰。",
+    "sents": [
+      [
+        "Westfall's farms collapsed after the Defias took over.",
+        "迪菲亚接管后，西部荒野的农场纷纷破产。"
+      ]
+    ],
+    "wg": [
+      [
+        "Defias Brotherhood",
+        "迪菲亚兄弟会"
+      ],
+      [
+        "Deadmines",
+        "死亡矿井"
       ]
     ]
   },
