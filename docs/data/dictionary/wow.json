@@ -3960,6 +3960,30 @@
     ]
   },
   {
+    "e": "Forsaken kingdom",
+    "c": "The undead realm founded by Sylvanas and the free-willed undead after they broke from the Lich King, ruled from the Undercity beneath Lordaeron.\n被遗忘者王国，希尔瓦娜斯和摆脱巫妖王控制的自由意志亡灵建立的亡者国度，以洛丹伦地下的幽暗城为都城。",
+    "sents": [
+      [
+        "The Forsaken kingdom rose from the ruins of Lordaeron.",
+        "被遗忘者王国从洛丹伦的废墟中崛起。"
+      ]
+    ],
+    "wg": [
+      [
+        "Forsaken",
+        "被遗忘者"
+      ],
+      [
+        "Undercity",
+        "幽暗城"
+      ],
+      [
+        "Lordaeron",
+        "洛丹伦"
+      ]
+    ]
+  },
+  {
     "e": "Fortified",
     "c": "A Mythic+ affix that increases the health and damage of non-boss enemies.\n强韧，提高史诗钥石地下城非首领敌人生命和伤害的词缀。",
     "sents": [
@@ -8688,6 +8712,30 @@
     ]
   },
   {
+    "e": "Reign of Chaos",
+    "c": "The base campaign of Warcraft III, covering the Third War from the fall of Lordaeron to the Battle of Mount Hyjal.\n《混乱之治》，《魔兽争霸 III》的基础战役，讲述从洛丹伦陷落到海加尔山之战期间的第三次大战。",
+    "sents": [
+      [
+        "Reign of Chaos ends with the defeat of Archimonde at Mount Hyjal.",
+        "《混乱之治》以阿克蒙德在海加尔山被击败告终。"
+      ]
+    ],
+    "wg": [
+      [
+        "Warcraft III",
+        "《魔兽争霸 III》"
+      ],
+      [
+        "The Frozen Throne",
+        "《冰封王座》"
+      ],
+      [
+        "Arthas Menethil",
+        "阿尔萨斯·米奈希尔"
+      ]
+    ]
+  },
+  {
     "e": "Rejuvenation",
     "c": "A druid heal over time that restores health periodically.\n回春术，德鲁伊的持续治疗技能，定期恢复生命。",
     "sents": [
@@ -10548,6 +10596,30 @@
     ]
   },
   {
+    "e": "The Frozen Throne",
+    "c": "The expansion to Warcraft III, continuing the story of Arthas, Illidan and the Frozen Throne in Northrend.\n《冰封王座》，《魔兽争霸 III》的资料片，延续阿尔萨斯、伊利丹和诺森德冰封王座的故事。",
+    "sents": [
+      [
+        "The Frozen Throne sets up Arthas becoming the Lich King.",
+        "《冰封王座》为阿尔萨斯成为巫妖王埋下伏笔。"
+      ]
+    ],
+    "wg": [
+      [
+        "Warcraft III",
+        "《魔兽争霸 III》"
+      ],
+      [
+        "Reign of Chaos",
+        "《混乱之治》"
+      ],
+      [
+        "Illidan Stormrage",
+        "伊利丹·怒风"
+      ]
+    ]
+  },
+  {
     "e": "The Last Titan",
     "c": "The third expansion of the Worldsoul Saga, following Midnight, expected to return the story to Northrend and the titans.\n《最后的泰坦》，世界之魂传奇的第三部资料片，接续《午夜》，预计把故事带回诺森德与泰坦。",
     "sents": [
@@ -11408,6 +11480,26 @@
       [
         "account-wide",
         "账号共享"
+      ]
+    ]
+  },
+  {
+    "e": "Warcraft III",
+    "c": "The real-time strategy game released in 2002, whose story sets up much of modern World of Warcraft lore.\n《魔兽争霸 III》，2002 年发行的即时战略游戏，其剧情为现代《魔兽世界》的大量设定奠定基础。",
+    "sents": [
+      [
+        "Warcraft III follows Arthas's fall and the rise of the Scourge.",
+        "《魔兽争霸 III》讲述了阿尔萨斯的堕落和天灾军团的崛起。"
+      ]
+    ],
+    "wg": [
+      [
+        "Reign of Chaos",
+        "《混乱之治》"
+      ],
+      [
+        "The Frozen Throne",
+        "《冰封王座》"
       ]
     ]
   },
