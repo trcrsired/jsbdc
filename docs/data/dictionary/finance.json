@@ -6852,7 +6852,7 @@
       ],
       [
         "QQQ",
-        "Invesco QQQ 信托"
+        "景顺 QQQ 信托"
       ]
     ]
   },
@@ -6868,11 +6868,11 @@
     "wg": [
       [
         "QQQ",
-        "Invesco QQQ 信托"
+        "景顺 QQQ 信托"
       ],
       [
         "QQQM",
-        "Invesco 纳斯达克 100 ETF"
+        "景顺纳斯达克 100 ETF"
       ]
     ]
   },
@@ -8167,7 +8167,7 @@
   },
   {
     "e": "QQQ",
-    "c": "Invesco QQQ Trust, tracking the Nasdaq-100 index; heavily weighted toward large technology companies.\nInvesco QQQ 信托，追踪纳斯达克 100 指数，重仓大型科技公司。",
+    "c": "景顺 QQQ Trust, tracking the Nasdaq-100 index; heavily weighted toward large technology companies.\n景顺 QQQ 信托，追踪纳斯达克 100 指数，重仓大型科技公司。",
     "sents": [
       [
         "QQQ is one of the most actively traded ETFs.",
@@ -8177,7 +8177,7 @@
     "wg": [
       [
         "QQQM",
-        "Invesco 纳斯达克 100 ETF"
+        "景顺纳斯达克 100 ETF"
       ],
       [
         "Nasdaq-100",
@@ -8187,7 +8187,7 @@
   },
   {
     "e": "QQQJ",
-    "c": "Invesco Nasdaq Next Gen 100 ETF, tracking an index of newer Nasdaq companies outside the Nasdaq-100.\nInvesco 纳斯达克下一代 100 ETF，追踪纳斯达克 100 之外较新公司的指数。",
+    "c": "Invesco Nasdaq Next Gen 100 ETF, tracking an index of newer Nasdaq companies outside the Nasdaq-100.\n景顺纳斯达克下一代 100 ETF，追踪纳斯达克 100 之外较新公司的指数。",
     "sents": [
       [
         "QQQJ offers exposure to smaller growth companies.",
@@ -8197,17 +8197,17 @@
     "wg": [
       [
         "QQQ",
-        "Invesco QQQ 信托"
+        "景顺 QQQ 信托"
       ],
       [
         "QQQM",
-        "Invesco 纳斯达克 100 ETF"
+        "景顺纳斯达克 100 ETF"
       ]
     ]
   },
   {
     "e": "QQQM",
-    "c": "Invesco Nasdaq 100 ETF, a lower-cost share class of the Nasdaq-100 exposure with a 0.15% expense ratio (as of late 2026). This book prefers QQQM over QQQ for long-term holding because it is cheaper; fees can change.\nInvesco 纳斯达克 100 ETF，是纳斯达克 100 敞口的低成本份额类别，费用率 0.15%（截至 2026 年底）。本书偏好长期持有 QQQM 而非 QQQ，因为成本更低；费用可能变化。",
+    "c": "景顺纳斯达克 100 ETF, a lower-cost share class of the Nasdaq-100 exposure with a 0.15% expense ratio (as of late 2026). This book prefers QQQM over QQQ for long-term holding because it is cheaper; fees can change.\n景顺纳斯达克 100 ETF，是纳斯达克 100 敞口的低成本份额类别，费用率 0.15%（截至 2026 年底）。本书偏好长期持有 QQQM 而非 QQQ，因为成本更低；费用可能变化。",
     "sents": [
       [
         "QQQM tracks the same index as QQQ but charges a lower fee.",
@@ -8217,7 +8217,7 @@
     "wg": [
       [
         "QQQ",
-        "Invesco QQQ 信托"
+        "景顺 QQQ 信托"
       ],
       [
         "Nasdaq-100",
@@ -10000,11 +10000,11 @@
   },
   {
     "e": "SPY",
-    "c": "The SPDR S&P 500 ETF Trust, the oldest and most heavily traded US ETF. Its expense ratio is about 0.09%, higher than newer S&P 500 funds.\nSPDR 标普 500 ETF 信托，美国历史最悠久、成交量最大的 ETF。费用率约 0.09%，高于较新的标普 500 基金。",
+    "c": "The SPDR S&P 500 ETF Trust, the oldest and most heavily traded US ETF. Its expense ratio is about 0.09%, higher than newer S&P 500 funds, and its share price is much higher than SPYM's.\nSPDR 标普 500 ETF 信托，美国历史最悠久、成交量最大的 ETF。费用率约 0.09%，高于较新的标普 500 基金，且每股价格远高于 SPYM。",
     "sents": [
       [
-        "SPY is popular with traders because of its deep liquidity.",
-        "SPY 因流动性极深而受交易者欢迎。"
+        "SPY is popular with traders because of its deep liquidity, but long-term buyers often prefer cheaper funds such as SPYM.",
+        "SPY 因流动性极深而受交易者欢迎，但长期买家通常更喜欢 SPYM 等更便宜的基金。"
       ]
     ],
     "wg": [
@@ -10040,11 +10040,11 @@
   },
   {
     "e": "SPYM",
-    "c": "State Street SPDR Portfolio S&P 500 ETF, formerly SPLG, tracking the S&P 500 with a 0.02% expense ratio (as of late 2026). This book prefers SPYM for long-term S&P 500 exposure because of its very low cost; fees can change, so verify before buying.\nState Street SPDR 投资组合标普 500 ETF，原代码 SPLG，以 0.02% 的费用率追踪标普 500（截至 2026 年底）。本书偏好用 SPYM 做长期标普 500 配置，因为成本极低；费用可能变化，购买前请核实。",
+    "c": "State Street SPDR Portfolio S&P 500 ETF, formerly SPLG, tracking the S&P 500 with a 0.02% expense ratio (as of late 2026). This book prefers SPYM over VOO and SPY for long-term S&P 500 exposure: it is cheaper than SPY, comparable to VOO, and its lower share price makes whole-share purchases easier. Fees can change, so verify before buying.\nState Street SPDR 投资组合标普 500 ETF，原代码 SPLG，以 0.02% 的费用率追踪标普 500（截至 2026 年底）。本书在长期标普 500 配置上偏好 SPYM 而非 VOO 和 SPY：它比 SPY 便宜，费用与 VOO 相当，而且每股价格更低，更容易按整股买入。费用可能变化，购买前请核实。",
     "sents": [
       [
-        "SPYM offers S&P 500 exposure at one of the lowest expense ratios available.",
-        "SPYM 以市场上最低的费用率之一提供标普 500 敞口。"
+        "SPYM is cheaper per share than VOO and SPY, so a small monthly budget can buy whole shares more easily.",
+        "SPYM 的每股价格低于 VOO 和 SPY，因此小额月度预算更容易买到整股。"
       ]
     ],
     "wg": [
@@ -11364,7 +11364,7 @@
   },
   {
     "e": "UUP",
-    "c": "Invesco DB US Dollar Index Bullish Fund, tracking the US dollar against major currencies.\nInvesco 美元指数看涨基金，追踪美元兑主要货币的走势。",
+    "c": "Invesco DB US Dollar Index Bullish Fund, tracking the US dollar against major currencies.\n景顺美元指数看涨基金，追踪美元兑主要货币的走势。",
     "sents": [
       [
         "UUP often rises when US rates rise relative to other countries.",
@@ -11554,7 +11554,7 @@
     "wg": [
       [
         "QQQ",
-        "Invesco QQQ 信托"
+        "景顺 QQQ 信托"
       ],
       [
         "SMH",
@@ -11664,11 +11664,11 @@
   },
   {
     "e": "VOO",
-    "c": "Vanguard S&P 500 ETF, tracking the S&P 500 with an expense ratio of about 0.03%.\n先锋标普 500 ETF，追踪标普 500，费用率约 0.03%。",
+    "c": "Vanguard S&P 500 ETF, tracking the S&P 500 with an expense ratio of about 0.03%. It is low-cost, but its share price is much higher than SPYM's.\n先锋标普 500 ETF，追踪标普 500，费用率约 0.03%。它成本很低，但每股价格远高于 SPYM。",
     "sents": [
       [
-        "VOO is a low-cost alternative to SPY.",
-        "VOO 是 SPY 的低成本替代品。"
+        "VOO is a low-cost alternative to SPY, though SPYM is cheaper per share.",
+        "VOO 是 SPY 的低成本替代品，不过 SPYM 的每股价格更低。"
       ]
     ],
     "wg": [

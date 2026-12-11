@@ -1071,6 +1071,7 @@ const BOOK_NAMES = {
   71: { zh: '男性空间', en: 'Manosphere' },
   72: { zh: '错题本', en: 'Failed Words' },
   73: { zh: '金融', en: 'Finance' },
+  74: { zh: '魔兽世界', en: 'World of Warcraft' },
 };
 
 const t = (key, params) => {
