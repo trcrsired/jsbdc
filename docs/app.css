@@ -119,9 +119,11 @@
 .kana-input{width:100%;min-height:56px;border:1px solid var(--accent-border);background:var(--card);color:var(--fg);border-radius:16px;text-align:center;font-size:22px;letter-spacing:.08em;padding:0 14px;outline:none;appearance:none}
 .kana-input:focus{box-shadow:0 0 0 3px var(--accent-soft)}
 .preview-actions{grid-template-columns:1fr}
-.preview-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;grid-column:1/-1}
+.preview-nav{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;grid-column:1/-1;width:100%}
+.preview-nav .button:first-child{justify-self:start}
+.preview-nav .button:last-child{justify-self:end}
 .preview-nav .button{min-height:44px;padding:0 10px;font-size:14px}
-.preview-nav__jump{justify-content:center;color:var(--muted);font-size:12px}
+.preview-nav__jump{justify-self:center;justify-content:center;color:var(--muted);font-size:12px}
 .preview-nav__input{width:56px;height:36px;font-size:13px}
 @media (min-width:900px){
   .preview-actions{grid-template-columns:minmax(0,320px);justify-content:flex-end}
