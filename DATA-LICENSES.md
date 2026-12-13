@@ -55,7 +55,14 @@
   <https://github.com/xenohunter/ankenning>
 - 词库数据使用 **Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）** 许可，署名：Ankenning vocabulary, <https://github.com/xenohunter/ankenning>。
 - 词条和例句由 AI 起草并由社区逐步校对，可能存在错误；法语名词标注阴阳性，西语和葡语标注词性。
-- 三种语言各整理为一个综合词汇词书，不按 CEFR 或官方考试大纲分级，仅作个人学习用途。
+
+### 分级词汇（DELF / DALF、DELE、CAPLE）
+
+- 三种语言各有一个综合词汇词书，以及按 CEFR 等级拆分的考试词汇词书：法语对应 DELF A1–B2、DALF C1–C2，西班牙语对应 DELE A1–C2，葡萄牙语对应 CAPLE（ACESSO A1、CIPLE A2、DEPLE B1、DIPLE B2、DAPLE C1、DUPLE C2）。
+- 等级划分参考以下标准分级词表；词条本身的释义和例句仍来自 Ankenning，只有同时具备可靠中文释义的词条才会进入分级词书，未匹配到等级的词条只保留在综合词汇词书中：
+  - 法语：**FLELex / Beacco** 分级词表（Université catholique de Louvain，CEFRLex 项目），许可为 **CC BY-NC-SA 4.0**：<https://cental.uclouvain.be/cefrlex/flelex/>
+  - 西班牙语、葡萄牙语及英语辅助等级：**cefr-vocabulary-dataset**（社区整理的非官方 CEFR 词表，可能包含错误和缺漏）：<https://github.com/Talhakasikci/cefr-vocabulary-dataset>
+- 分级词书仅作个人学习用途，不代表任何考试机构的官方词表，也不保证覆盖考试大纲。
 
 ## 发音
 
