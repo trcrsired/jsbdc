@@ -149,3 +149,12 @@
 .sheet__body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:8px}
 .sheet__body::-webkit-scrollbar{display:none}
 .segmented--failed-words{margin-top:10px}
+
+/* ---------- In-app widget scaling (no browser page zoom) ---------- */
+html,body{touch-action:pan-x pan-y}
+body{overscroll-behavior:none}
+.scale-root{position:fixed;top:0;left:0;width:calc(100% / var(--ui-scale,1));height:calc(100dvh / var(--ui-scale,1));transform:scale(var(--ui-scale,1));transform-origin:top left;overflow:hidden;background:var(--bg)}
+.scale-root .app-shell{height:100%}
+@supports not (height: 100dvh){.scale-root{height:calc(100vh / var(--ui-scale,1))}}
+.scale-root .sheet{max-height:80%}
+.scale-root .toast{max-width:calc(100% - 32px)}

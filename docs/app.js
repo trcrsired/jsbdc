@@ -226,6 +226,8 @@ const DEFAULT_SETTINGS = {
   language: detectLanguage(),
   learnerLanguage: 'zh',
   theme: 'system',
+  uiScale: 100,
+  disableScaling: false,
 };
 
 const loadSettings = () => {
@@ -255,6 +257,10 @@ const loadSettings = () => {
         saved.theme === 'light' || saved.theme === 'dark' || saved.theme === 'system'
           ? saved.theme
           : 'system',
+      uiScale: [100, 110, 125, 150].includes(Number(saved.uiScale))
+        ? Number(saved.uiScale)
+        : 100,
+      disableScaling: saved.disableScaling === true,
       webttsVoiceUri: typeof saved.webttsVoiceUri === 'string' ? saved.webttsVoiceUri : '',
     };
   } catch {
@@ -297,6 +303,11 @@ const applyTheme = () => {
   document.documentElement.style.colorScheme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', resolved === 'dark' ? '#000000' : '#f5f7fa');
+};
+
+const applyUiScale = () => {
+  const percent = settings.disableScaling ? 100 : settings.uiScale;
+  document.documentElement.style.setProperty('--ui-scale', String(percent / 100));
 };
 
 /* ---------- 翻译 ---------- */
@@ -626,6 +637,10 @@ const STRINGS = {
     'settings.learnerLanguage': '学习者语言',
     'settings.learnerLanguageDesc': '词义和解释使用的语言，目前仅支持简体中文',
     'settings.appearance': '外观',
+    'settings.scaling': '界面缩放',
+    'settings.scalingDesc': '只在应用内放大界面控件，不使用浏览器页面缩放。100% 为原始大小',
+    'settings.disableScaling': '禁用界面缩放',
+    'settings.disableScalingDesc': '开启后强制恢复 100%，忽略上面的缩放比例',
     'settings.themeDesc': '选择浅色、深色或跟随系统',
     'settings.theme.light': '浅色',
     'settings.theme.dark': '深色',
@@ -995,6 +1010,10 @@ const STRINGS = {
     'settings.learnerLanguage': 'Learner language',
     'settings.learnerLanguageDesc': 'Language used for word meanings and explanations. Simplified Chinese only for now',
     'settings.appearance': 'Appearance',
+    'settings.scaling': 'Interface scale',
+    'settings.scalingDesc': 'Enlarges widgets inside the app without using browser page zoom. 100% is the original size',
+    'settings.disableScaling': 'Disable interface scaling',
+    'settings.disableScalingDesc': 'Forces 100% and ignores the scale chosen above',
     'settings.themeDesc': 'Light, dark, or follow the system',
     'settings.theme.light': 'Light',
     'settings.theme.dark': 'Dark',
@@ -4501,6 +4520,29 @@ const renderOption = () => `
     <section class="settings-section">
       <h2 class="section-title">${esc(t('settings.appearance'))}</h2>
       <div class="setting-row setting-row--stack">
+        <div>
+          <h3 class="setting-row__title">${esc(t('settings.scaling'))}</h3>
+          <p class="setting-row__desc">${esc(t('settings.scalingDesc'))}</p>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="${esc(t('settings.scaling'))}">
+          ${[100, 110, 125, 150]
+            .map(
+              (value) => `
+            <button type="button" class="segmented__item ${
+              settings.uiScale === value && !settings.disableScaling ? 'is-active' : ''
+            }" role="radio" aria-checked="${
+              settings.uiScale === value && !settings.disableScaling
+            }" data-action="segment" data-key="uiScale" data-value="${value}">${value}%</button>`,
+            )
+            .join('')}
+        </div>
+      </div>
+      ${toggleRow(
+        t('settings.disableScaling'),
+        t('settings.disableScalingDesc'),
+        'disableScaling',
+      )}
+      <div class="setting-row setting-row--stack">
         <p class="setting-row__desc">${esc(t('settings.themeDesc'))}</p>
         ${segmented('theme', settings.theme, [
           { value: 'system', label: t('settings.theme.system') },
@@ -5260,6 +5302,7 @@ const idleExam = () => ({
 
 const reloadAfterImport = async () => {
   applyTheme();
+  applyUiScale();
   document.documentElement.lang = settings.language === 'zh' ? 'zh-CN' : 'en';
   state.examRecords = readExamRecords();
   state.exam = idleExam();
@@ -5843,6 +5886,7 @@ const handleAction = (action, element, event) => {
       if (!key) break;
       settings[key] = !settings[key];
       saveSettings();
+      if (key === 'disableScaling') applyUiScale();
       render();
       break;
     }
@@ -5850,6 +5894,16 @@ const handleAction = (action, element, event) => {
       const key = element.dataset.key;
       const value = element.dataset.value;
       if (!key) break;
+      if (key === 'uiScale') {
+        settings.uiScale = [100, 110, 125, 150].includes(Number(value))
+          ? Number(value)
+          : 100;
+        settings.disableScaling = false;
+        saveSettings();
+        applyUiScale();
+        render();
+        break;
+      }
       if (key === 'orderType') {
         settings.orderType = Number(value) === 0 ? 0 : 1;
         saveSettings();
@@ -6032,6 +6086,7 @@ const init = async () => {
   state.loadMessage = t('loading.books');
   state.view = initialView();
   applyTheme();
+  applyUiScale();
   saveSettings();
   render();
 
@@ -6073,6 +6128,22 @@ const init = async () => {
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
   if (settings.theme === 'system') applyTheme();
 });
+
+const preventPageZoom = () => {
+  const block = (event) => event.preventDefault();
+  document.addEventListener('gesturestart', block, { passive: false });
+  document.addEventListener('gesturechange', block, { passive: false });
+  document.addEventListener('gestureend', block, { passive: false });
+  document.addEventListener(
+    'touchmove',
+    (event) => {
+      if (event.touches.length > 1) event.preventDefault();
+    },
+    { passive: false },
+  );
+};
+
+preventPageZoom();
 
 const reportUnexpectedError = (reason) => {
   console.error('Unexpected error', reason);
