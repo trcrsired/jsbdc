@@ -368,7 +368,7 @@ const STRINGS = {
     'about.title': '关于',
     'about.lead': '学习英语是长期过程，如不坚持，本应用对您的帮助甚微。',
     'about.text':
-      '本应用基于 2013 年 Windows Phone 版《极速背单词 免费版》逆向重写，保留原版的词库、记忆曲线、学习队列和成绩体系，并适配现代手机浏览器与 PWA。',
+      '本应用基于 2013 年 Windows Phone 版《极速背单词 免费版》逆向重写，保留原版的词库、记忆曲线、学习队列和成绩体系，可在手机、平板、桌面和 VR 等任何现代浏览器中运行，并支持 PWA。',
     'about.books': '本词书',
     'about.entries': '个词条',
     'about.offline': '离线',
@@ -602,7 +602,7 @@ const STRINGS = {
       '有道接口没有返回 CORS 头，浏览器只能直接播放，不能把 MP3 读入本地缓存。词库和学习记录仍可离线使用，但发音需要联网。',
     'voice.noSoundTitle': '听不到声音？',
     'voice.noSoundText':
-      '检查系统音量和静音开关；确认当前网络能访问 dict.youdao.com；如果是移动浏览器，首次播放需要点击喇叭。',
+      '检查系统音量和静音开关；确认当前网络能访问 dict.youdao.com；受浏览器自动播放限制，首次播放需要点击喇叭。',
     'voice.youdaoFailed': '有道发音加载失败',
     'voice.networkFailed': '有道发音加载失败，请检查网络连接',
     'voice.blocked': '浏览器阻止了播放，请再次点击喇叭',
@@ -741,7 +741,7 @@ const STRINGS = {
     'about.title': 'About',
     'about.lead': 'Learning English takes time. Without consistency, this app can only help a little.',
     'about.text':
-      'This app is an unofficial rewrite of the 2013 Windows Phone app “极速背单词 免费版”. It keeps the original word books, forgetting curve, study queue and scoring system, adapted for modern mobile browsers and PWA.',
+      'This app is an unofficial rewrite of the 2013 Windows Phone app “极速背单词 免费版”. It keeps the original word books, forgetting curve, study queue and scoring system, and runs in any modern browser on phones, tablets, desktops and VR, with PWA support.',
     'about.books': 'word books',
     'about.entries': 'entries',
     'about.offline': 'Offline',
@@ -978,7 +978,7 @@ const STRINGS = {
       'The Youdao endpoint does not send CORS headers, so the browser can only play audio directly; MP3 files cannot be read into the local cache. Word books and study records still work offline, but pronunciation needs a network connection.',
     'voice.noSoundTitle': 'No sound?',
     'voice.noSoundText':
-      'Check the system volume and mute switch; make sure dict.youdao.com is reachable; on mobile browsers the first playback needs a tap on the speaker.',
+      'Check the system volume and mute switch; make sure dict.youdao.com is reachable; browsers block autoplay, so the first playback needs a tap on the speaker.',
     'voice.youdaoFailed': 'Failed to load Youdao audio',
     'voice.networkFailed': 'Failed to load Youdao audio. Check your network connection.',
     'voice.blocked': 'The browser blocked playback. Tap the speaker again.',
