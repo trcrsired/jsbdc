@@ -42,16 +42,26 @@
 
 - 阿拉伯语词条、转写、中文释义、相关词和例句来自 **Ankenning**：
   <https://github.com/xenohunter/ankenning>
-  该项目使用 **MIT License**。词条和例句由 AI 起草并由社区逐步校对，可能存在错误。
+  项目代码使用 **MIT License**，词库数据使用 **CC BY-SA 4.0**。词条和例句由 AI 起草并由社区逐步校对，可能存在错误。
 - CEFR 等级参考 **Kelly Project** 阿拉伯语频率表（University of Leeds / University of Gothenburg）：
   <https://ssharoff.github.io/kelly/>，CC BY-NC-SA 2.0。
 - 阿拉伯语仅作为个人学习用途，不保证覆盖任何官方考试大纲。
 
+## 法语、西班牙语、葡萄牙语词库
+
+### 综合词汇
+
+- 法语、西班牙语和葡萄牙语的词条、IPA、词性、中文释义、相关词和例句来自 **Ankenning**：
+  <https://github.com/xenohunter/ankenning>
+- 词库数据使用 **Creative Commons Attribution-ShareAlike 4.0 International（CC BY-SA 4.0）** 许可，署名：Ankenning vocabulary, <https://github.com/xenohunter/ankenning>。
+- 词条和例句由 AI 起草并由社区逐步校对，可能存在错误；法语名词标注阴阳性，西语和葡语标注词性。
+- 三种语言各整理为一个综合词汇词书，不按 CEFR 或官方考试大纲分级，仅作个人学习用途。
+
 ## 发音
 
-- 英语、日语、俄语在线发音使用有道 `dictvoice` 接口，音频由浏览器直接播放，不经过本项目服务器。日语使用 `le=ja`，俄语使用 `le=ru`。
+- 英语、日语、俄语、法语、西班牙语、葡萄牙语在线发音使用有道 `dictvoice` 接口，音频由浏览器直接播放，不经过本项目服务器。日语使用 `le=ja`，俄语使用 `le=ru`，法语使用 `le=fr`，西班牙语使用 `le=es`，葡萄牙语使用 `le=pt`。
 - 阿拉伯语不提供有道发音，仅使用浏览器 WebTTS（`ar-SA`）。
-- 浏览器语音（WebTTS）由系统语音引擎生成；日语使用 `ja-JP`，俄语使用 `ru-RU`，阿拉伯语使用 `ar-SA`，英语使用 `en-US` / `en-GB`。
+- 浏览器语音（WebTTS）由系统语音引擎生成；日语使用 `ja-JP`，俄语使用 `ru-RU`，阿拉伯语使用 `ar-SA`，法语使用 `fr-FR`，西班牙语使用 `es-ES`，葡萄牙语使用 `pt-PT`，英语使用 `en-US` / `en-GB`。
 
 ## Manosphere 词库
 

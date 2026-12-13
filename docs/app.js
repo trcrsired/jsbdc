@@ -533,6 +533,9 @@ const STRINGS = {
     'voice.russianNote':
       '选择有道发音时，俄语单词、相关词和例句会使用有道俄语音频（le=ru），点击朗读时缓存到 OPFS；接口失败自动改用浏览器 ru-RU 语音。',
     'voice.testRu': '试听 привет',
+    'voice.romanceTitle': '法语 / 西班牙语 / 葡萄牙语发音',
+    'voice.romanceNote':
+      '选择有道发音时，法语、西班牙语和葡萄牙语单词、相关词和例句会使用有道教发音（le=fr / es / pt），点击朗读时缓存到 OPFS；接口失败自动改用浏览器 fr-FR / es-ES / pt-PT 语音。',
     'voice.arabicTitle': '阿拉伯语发音',
     'voice.arabicNote':
       '阿拉伯语只使用浏览器 ar-SA 语音（WebTTS），不提供有道发音和离线语音包；请先在系统中安装阿拉伯语语音。',
@@ -903,6 +906,9 @@ const STRINGS = {
     'voice.russianNote':
       'When Youdao is selected, Russian words, related words and examples use Youdao Russian audio (le=ru), cached in OPFS when read; fallback to browser ru-RU on failure.',
     'voice.testRu': 'Test привет',
+    'voice.romanceTitle': 'French / Spanish / Portuguese speech',
+    'voice.romanceNote':
+      'When Youdao is selected, French, Spanish and Portuguese words, related words and examples use Youdao audio (le=fr / es / pt), cached in OPFS when read; fallback to browser fr-FR / es-ES / pt-PT on failure.',
     'voice.arabicTitle': 'Arabic speech',
     'voice.arabicNote':
       'Arabic uses browser ar-SA WebTTS only. Youdao audio and offline audio packs are not offered for Arabic; install an Arabic system voice first.',
@@ -1100,6 +1106,9 @@ const BOOK_NAMES = {
   73: { zh: '金融', en: 'Finance' },
   74: { zh: '魔兽世界', en: 'World of Warcraft' },
   75: { zh: '医学', en: 'Medical' },
+  81: { zh: '法语 综合词汇', en: 'French Vocabulary' },
+  82: { zh: '西班牙语 综合词汇', en: 'Spanish Vocabulary' },
+  83: { zh: '葡萄牙语 综合词汇', en: 'Portuguese Vocabulary' },
 };
 
 const t = (key, params) => {
@@ -1251,6 +1260,9 @@ const dictGroupForWord = (word, language = 'en') => {
   if (language === 'ja') return `ja-${code % DICT_GROUP_COUNT}`;
   if (language === 'ru') return `ru-${code % DICT_GROUP_COUNT}`;
   if (language === 'ar') return `ar-${code % DICT_GROUP_COUNT}`;
+  if (language === 'fr') return `fr-${code % DICT_GROUP_COUNT}`;
+  if (language === 'es') return `es-${code % DICT_GROUP_COUNT}`;
+  if (language === 'pt') return `pt-${code % DICT_GROUP_COUNT}`;
   const lower = first
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -1332,11 +1344,15 @@ const pickVoice = (lang, voiceUri) => {
   );
 };
 
-// Youdao supports Japanese (le=ja) and Russian (le=ru) dictionary audio.
+// Youdao supports Japanese (le=ja), Russian (le=ru), French (le=fr),
+// Spanish (le=es) and Portuguese (le=pt) dictionary audio.
 // Arabic sentence audio is unreliable, so Arabic deliberately uses WebTTS only.
 const youdaoLanguage = (language) => {
   if (language === 'ja') return 'ja';
   if (language === 'ru') return 'ru';
+  if (language === 'fr') return 'fr';
+  if (language === 'es') return 'es';
+  if (language === 'pt') return 'pt';
   return null;
 };
 
@@ -1349,6 +1365,9 @@ const speechLang = (language, type) => {
   if (language === 'ja') return 'ja-JP';
   if (language === 'ru') return 'ru-RU';
   if (language === 'ar') return 'ar-SA';
+  if (language === 'fr') return 'fr-FR';
+  if (language === 'es') return 'es-ES';
+  if (language === 'pt') return 'pt-PT';
   if (language === 'zh') return 'zh-CN';
   return type === 'uk' ? 'en-GB' : 'en-US';
 };
@@ -4822,6 +4841,9 @@ const renderVoice = () => {
       </p>
       <p class="note">
         <strong>${esc(t('voice.russianTitle'))}</strong>${esc(t('voice.russianNote'))}
+      </p>
+      <p class="note">
+        <strong>${esc(t('voice.romanceTitle'))}</strong>${esc(t('voice.romanceNote'))}
       </p>
       <p class="note">
         <strong>${esc(t('voice.arabicTitle'))}</strong>${esc(t('voice.arabicNote'))}
