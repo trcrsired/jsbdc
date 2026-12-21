@@ -76,6 +76,174 @@ const kanaAnswerVariants = (romaji) => {
   return variants;
 };
 
+const INPUT_BOOK_IDS = new Set([41, 102, 103, 104, 105, 106, 107]);
+const isInputBook = (bookId) => INPUT_BOOK_IDS.has(Number(bookId));
+const inputBookKind = (bookId) => {
+  switch (Number(bookId)) {
+    case 41:
+      return 'kana';
+    case 106:
+      return 'bingji';
+    case 107:
+      return 'code-case';
+    case 102:
+    case 103:
+    case 104:
+    case 105:
+      return 'code';
+    default:
+      return null;
+  }
+};
+
+const BINGJI_CHORDS = {
+  a: ['a;'],
+  b: ['an'],
+  c: ['a,'],
+  d: ['ak'],
+  e: ['ai'],
+  f: ['aj'],
+  g: ['ah'],
+  h: ['ajo'],
+  i: ['aio'],
+  j: ['ajk'],
+  k: ['akl'],
+  l: ['ajl'],
+  m: ['am,', 'anm,'],
+  n: ['aml', 'a,l', 'anml'],
+  o: ['auo'],
+  p: ['aup'],
+  q: ['ap'],
+  r: ['au'],
+  s: ['al'],
+  t: ['ay'],
+  u: ['aui'],
+  v: ['am', 'anm'],
+  w: ['ao'],
+  x: ['a.'],
+  y: ['aji'],
+  z: ['a/'],
+};
+
+const bingjiMatches = (word, typed) => {
+  const letters = String(word || '').toLowerCase();
+  const text = String(typed || '').trim().toLowerCase().replace(/\s+/g, '');
+  let positions = new Set([0]);
+  for (const letter of letters) {
+    const chords = BINGJI_CHORDS[letter];
+    if (!chords) return false;
+    const next = new Set();
+    for (const position of positions) {
+      for (const chord of chords) {
+        if (text.startsWith(chord, position)) next.add(position + chord.length);
+      }
+    }
+    if (!next.size) return false;
+    positions = next;
+  }
+  return positions.has(text.length);
+};
+
+const inputEntryFor = (word) => state.bookEntries?.get(word) ?? null;
+
+const inputAnswer = (bookId, word) => {
+  const kind = inputBookKind(bookId);
+  if (!kind) return null;
+  if (kind === 'kana') {
+    const expected = KANA_ROMAJI[word];
+    if (!expected) return null;
+    return {
+      expected,
+      check: (answer) => kanaAnswerVariants(expected).has(answer),
+    };
+  }
+  const entry = inputEntryFor(word);
+  const expected = entry?.ans?.[0] ?? '';
+  if (!expected) return null;
+  if (kind === 'bingji') {
+    return { expected, check: (answer) => bingjiMatches(word, answer) };
+  }
+  const accepted = new Set(entry.ans || []);
+  return { expected, check: (answer) => accepted.has(answer) };
+};
+
+const normalizeInputAnswer = (bookId, raw) => {
+  const compact = String(raw || '').trim().replace(/\s+/g, '');
+  return inputBookKind(bookId) === 'code-case' ? compact : compact.toLowerCase();
+};
+
+const inputPromptInfo = (bookId, word) => {
+  const kind = inputBookKind(bookId);
+  if (kind === 'kana') {
+    return {
+      title: t('kana.prompt'),
+      hint: t('kana.hint'),
+      placeholder: t('kana.placeholder'),
+      check: t('kana.check'),
+      extra: '',
+    };
+  }
+  const entry = inputEntryFor(word);
+  const extraParts = [];
+  if (entry?.pyt) extraParts.push(entry.pyt);
+  if (entry?.ex) extraParts.push(entry.ex);
+  const isBingji = kind === 'bingji';
+  return {
+    title: t(isBingji ? 'input.chordPrompt' : 'input.codePrompt'),
+    hint: t(isBingji ? 'input.chordHint' : 'input.codeHint'),
+    placeholder: t(isBingji ? 'input.chordPlaceholder' : 'input.codePlaceholder'),
+    check: t('input.check'),
+    extra: extraParts.join(' · '),
+  };
+};
+
+const renderInputPractice = (bookId, word, options = {}) => {
+  const info = inputPromptInfo(bookId, word);
+  const exam = options.exam === true;
+  const disabled = options.busy ? ' disabled' : '';
+  return `<div class="review-prompt">
+      <p class="review-prompt__title">${esc(info.title)}</p>
+      ${info.extra ? `<p class="input-prompt__extra">${esc(info.extra)}</p>` : ''}
+      <p class="review-prompt__hint">${esc(info.hint)}</p>
+    </div>
+    <form class="kana-form" id="${exam ? 'examKanaForm' : 'kanaForm'}" data-role="kana-form"${
+      exam ? ' data-mode="exam"' : ''
+    } autocomplete="off">
+      <input
+        type="text"
+        class="kana-input"
+        data-role="kana-input"
+        name="answer"
+        placeholder="${esc(info.placeholder)}"
+        aria-label="${esc(info.title)}"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="done"
+        autofocus
+      />
+      <button type="submit" class="button button--primary kana-submit"${disabled}>${esc(
+        info.check,
+      )}</button>
+    </form>`;
+};
+
+const speakInputAnswer = (bookId, word) => {
+  if (!settings.autoPlayVoice) return;
+  const id = Number(bookId);
+  if (id === 41) {
+    speakWord(word, 'ja');
+    return;
+  }
+  if (id === 104) {
+    const example = inputEntryFor(word)?.ex;
+    if (example) speakWord(example, 'zh');
+    return;
+  }
+  speakWord(word, currentLanguage(word));
+};
+
 const VIEWS = new Set([
   'review',
   'select-book',
@@ -354,6 +522,10 @@ const STRINGS = {
     'word.empty': '词典中暂无该词条。',
     'word.phonetic': '音标',
     'word.reading': '假名',
+    'word.pinyin': '拼音',
+    'word.exampleChar': '例字',
+    'word.inputCode': '输入编码',
+    'word.keyMapping': '键位说明',
     'word.meaning': '释义',
     'word.synonym': '同义',
     'word.phrase': '词组',
@@ -419,6 +591,15 @@ const STRINGS = {
     'kana.check': '检查',
     'kana.correct': '正确！',
     'kana.wrong': '错误！罗马字：{answer}',
+    'input.codePrompt': '输入编码',
+    'input.codeHint': '按回车检查。',
+    'input.codePlaceholder': '编码',
+    'input.chordPrompt': '输入 Bingji 键位',
+    'input.chordHint': '按字母顺序依次输入每个字母对应的键位，再按回车检查。',
+    'input.chordPlaceholder': '键位序列',
+    'input.check': '检查',
+    'input.correct': '正确！',
+    'input.wrong': '错误！编码：{answer}',
     'review.dontKnow': '不认识',
     'review.know': '认识',
     'review.next': '下一个',
@@ -727,6 +908,10 @@ const STRINGS = {
     'word.empty': 'This word is not in the dictionary.',
     'word.phonetic': 'Phonetic',
     'word.reading': 'Reading',
+    'word.pinyin': 'Pinyin',
+    'word.exampleChar': 'Example character',
+    'word.inputCode': 'Input code',
+    'word.keyMapping': 'Key mapping',
     'word.meaning': 'Meaning',
     'word.synonym': 'Synonyms',
     'word.phrase': 'Phrases',
@@ -791,6 +976,15 @@ const STRINGS = {
     'kana.check': 'Check',
     'kana.correct': 'Right!',
     'kana.wrong': 'Wrong! Romaji: {answer}',
+    'input.codePrompt': 'Type the code',
+    'input.codeHint': 'Press Enter to check.',
+    'input.codePlaceholder': 'code',
+    'input.chordPrompt': 'Type the Bingji chords',
+    'input.chordHint': 'Type the chord keys for each letter in order, then press Enter to check.',
+    'input.chordPlaceholder': 'chord keys',
+    'input.check': 'Check',
+    'input.correct': 'Right!',
+    'input.wrong': 'Wrong! Code: {answer}',
     'review.dontKnow': 'Don’t know',
     'review.know': 'Know',
     'review.next': 'Next',
@@ -1127,6 +1321,12 @@ const BOOK_NAMES = {
   99: { zh: '葡萄牙语 CAPLE B2', en: 'Portuguese CAPLE B2' },
   100: { zh: '葡萄牙语 CAPLE C1', en: 'Portuguese CAPLE C1' },
   101: { zh: '葡萄牙语 CAPLE C2', en: 'Portuguese CAPLE C2' },
+  102: { zh: '五笔 86', en: 'Wubi 86' },
+  103: { zh: '五笔 98', en: 'Wubi 98' },
+  104: { zh: '小鹤双拼 · 拼音', en: 'Xiaohe Shuangpin · Pinyin' },
+  105: { zh: '小鹤双拼 · 汉字', en: 'Xiaohe Shuangpin · Characters' },
+  106: { zh: 'English Bingji', en: 'English Bingji' },
+  107: { zh: '空明码', en: 'Kongming Ma' },
 };
 
 const t = (key, params) => {
@@ -3169,7 +3369,7 @@ const maybePromptExam = async () => {
 /* ---------- 自动发音 ---------- */
 
 const maybeAutoPlay = () => {
-  if (state.currentBook?.id === 41) return;
+  if (isInputBook(state.currentBook?.id)) return;
   const word = state.currentWord;
   if (!word || !settings.autoPlayVoice || state.lastAutoPlayed === word) return;
   state.lastAutoPlayed = word;
@@ -3393,6 +3593,22 @@ const renderDetails = (entry, loading, language) => {
       ),
     );
   }
+  if (entry.pyt || entry.py) {
+    sections.push(
+      detailSection(
+        t('word.pinyin'),
+        `<p class="detail-soundmark">${esc(entry.pyt || entry.py)}</p>`,
+      ),
+    );
+  }
+  if (entry.ex) {
+    sections.push(
+      detailSection(
+        t('word.exampleChar'),
+        `<p class="detail-soundmark">${esc(entry.ex)}</p>`,
+      ),
+    );
+  }
   if (entry.c) {
     const speech = meaningSpeech(entry.c, language);
     sections.push(
@@ -3406,6 +3622,22 @@ const renderDetails = (entry, loading, language) => {
               : ''
           }
         </div>`,
+      ),
+    );
+  }
+  if (Array.isArray(entry.ans) && entry.ans.length) {
+    sections.push(
+      detailSection(
+        t('word.inputCode'),
+        `<p class="detail-input-code">${esc(entry.ans.join(' / '))}</p>`,
+      ),
+    );
+  }
+  if (entry.note) {
+    sections.push(
+      detailSection(
+        t('word.keyMapping'),
+        `<p class="detail-key-mapping">${esc(entry.note)}</p>`,
       ),
     );
   }
@@ -3555,7 +3787,7 @@ const renderReview = () => {
   const progress = currentBookProgress();
   const progressPercent =
     progress.total > 0 ? Math.min(100, (progress.done / progress.total) * 100) : 0;
-  const kanaMode = book.id === 41 && state.reviewMode === 'ask';
+  const inputMode = isInputBook(book.id) && state.reviewMode === 'ask';
 
   let body = '';
   if (record) {
@@ -3567,7 +3799,7 @@ const renderReview = () => {
               language,
             )}">${esc(record.english)}</h1>
             ${
-              kanaMode
+              inputMode
                 ? ''
                 : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
                     t('review.play'),
@@ -3580,30 +3812,8 @@ const renderReview = () => {
           </div>
           ${
             state.reviewMode === 'ask'
-              ? kanaMode
-                ? `<div class="review-prompt">
-                    <p class="review-prompt__title">${esc(t('kana.prompt'))}</p>
-                    <p class="review-prompt__hint">${esc(t('kana.hint'))}</p>
-                  </div>
-                  <form class="kana-form" id="kanaForm" data-role="kana-form" autocomplete="off">
-                    <input
-                      type="text"
-                      class="kana-input"
-                      data-role="kana-input"
-                      name="romaji"
-                      placeholder="${esc(t('kana.placeholder'))}"
-                      aria-label="${esc(t('kana.prompt'))}"
-                      autocomplete="off"
-                      autocapitalize="off"
-                      autocorrect="off"
-                      spellcheck="false"
-                      enterkeyhint="done"
-                      autofocus
-                    />
-                    <button type="submit" class="button button--primary kana-submit" ${
-                      state.busy ? 'disabled' : ''
-                    }>${esc(t('kana.check'))}</button>
-                  </form>`
+              ? inputMode
+                ? renderInputPractice(book.id, record.english, { busy: state.busy })
                 : `<div class="review-prompt">
                     <p class="review-prompt__title">${esc(t('review.promptTitle'))}</p>
                     <p class="review-prompt__hint">${esc(t('review.promptHint'))}</p>
@@ -3612,10 +3822,10 @@ const renderReview = () => {
           }
         </div>
       </div>
-      <div class="review-actions${kanaMode ? ' review-actions--empty' : ''}">
+      <div class="review-actions${inputMode ? ' review-actions--empty' : ''}">
         ${
           state.reviewMode === 'ask'
-            ? kanaMode
+            ? inputMode
               ? ''
               : `<button type="button" class="review-choice" data-action="dont-know" ${
                   state.busy ? 'disabled' : ''
@@ -4183,7 +4393,7 @@ const renderExam = () => {
       0,
       (exam.startedAt || Date.now()) + (exam.timeLimitMs || 0) - Date.now(),
     );
-    const kanaExam = book.id === 41;
+    const inputExam = isInputBook(book.id);
     return `
       <div class="review-page exam-running">
         ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
@@ -4208,7 +4418,7 @@ const renderExam = () => {
                   language,
                 )}">${esc(word)}</h1>
                 ${
-                  kanaExam || !exam.revealed
+                  inputExam || !exam.revealed
                     ? ''
                     : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
                         t('review.play'),
@@ -4220,30 +4430,8 @@ const renderExam = () => {
                 }
               </div>
               ${
-                kanaExam
-                  ? `<div class="review-prompt">
-                      <p class="review-prompt__title">${esc(t('kana.prompt'))}</p>
-                      <p class="review-prompt__hint">${esc(t('kana.hint'))}</p>
-                    </div>
-                    <form class="kana-form" id="examKanaForm" data-role="kana-form" data-mode="exam" autocomplete="off">
-                      <input
-                        type="text"
-                        class="kana-input"
-                        data-role="kana-input"
-                        name="romaji"
-                        placeholder="${esc(t('kana.placeholder'))}"
-                        aria-label="${esc(t('kana.prompt'))}"
-                        autocomplete="off"
-                        autocapitalize="off"
-                        autocorrect="off"
-                        spellcheck="false"
-                        enterkeyhint="done"
-                        autofocus
-                      />
-                      <button type="submit" class="button button--primary kana-submit" ${
-                        exam.busy ? 'disabled' : ''
-                      }>${esc(t('kana.check'))}</button>
-                    </form>`
+                inputExam
+                  ? renderInputPractice(book.id, word, { exam: true, busy: exam.busy })
                   : exam.revealed
                     ? renderDetails(state.entry, state.entryLoading, language)
                     : `<div class="review-prompt">
@@ -4254,9 +4442,9 @@ const renderExam = () => {
             </div>
           </div>
         </div>
-        <div class="review-actions exam-actions${kanaExam ? ' review-actions--empty' : ''}">
+        <div class="review-actions exam-actions${inputExam ? ' review-actions--empty' : ''}">
           ${
-            kanaExam
+            inputExam
               ? ''
               : !exam.revealed
                 ? `<button type="button" class="review-choice" data-action="exam-dont-know" ${
@@ -4959,7 +5147,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">41,521</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">54,310</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
@@ -5123,7 +5311,7 @@ const renderToast = () => {
 };
 
 const focusKanaInput = () => {
-  if (state.currentBook?.id !== 41 || state.menuOpen || state.confirm) return;
+  if (!isInputBook(state.currentBook?.id) || state.menuOpen || state.confirm) return;
   const active =
     state.view === 'review'
       ? state.reviewMode === 'ask'
@@ -5681,44 +5869,51 @@ const handleMarkKnown = async () => {
 
 const handleKanaSubmit = async () => {
   if (state.busy) return;
+  const book = state.currentBook;
   const word = state.currentWord;
-  const expected = KANA_ROMAJI[word];
+  if (!book || !word) return;
+  const expected = inputAnswer(book.id, word);
   const input = document.querySelector('[data-role="kana-input"]');
   if (!expected || !(input instanceof HTMLInputElement)) return;
-  const answer = input.value.trim().toLowerCase().replace(/\s+/g, '');
+  const answer = normalizeInputAnswer(book.id, input.value);
   if (!answer) {
     input.focus();
     return;
   }
-  if (settings.autoPlayVoice) speakWord(word, 'ja');
-  if (kanaAnswerVariants(expected).has(answer)) {
-    showToast(t('kana.correct'), 'success');
+  speakInputAnswer(book.id, word);
+  const prefix = Number(book.id) === 41 ? 'kana' : 'input';
+  if (expected.check(answer)) {
+    showToast(t(`${prefix}.correct`), 'success');
     await rememberWord();
   } else {
     vibratePenalty();
-    showToast(t('kana.wrong', { answer: expected }), 'error');
+    showToast(t(`${prefix}.wrong`, { answer: expected.expected }), 'error');
     await forgetWord();
   }
 };
 
 const handleExamKanaSubmit = async () => {
   if (state.busy || state.exam.phase !== 'running' || state.exam.busy) return;
+  const book = state.currentBook;
   const word = state.exam.words[state.exam.index];
-  const expected = KANA_ROMAJI[word];
+  if (!book || !word) return;
+  const expected = inputAnswer(book.id, word);
   const input = document.querySelector('[data-role="kana-input"]');
   if (!expected || !(input instanceof HTMLInputElement)) return;
-  const answer = input.value.trim().toLowerCase().replace(/\s+/g, '');
+  const answer = normalizeInputAnswer(book.id, input.value);
   if (!answer) {
     input.focus();
     return;
   }
-  if (settings.autoPlayVoice) speakWord(word, 'ja');
-  if (kanaAnswerVariants(expected).has(answer)) {
-    showToast(t('kana.correct'), 'success');
+  speakInputAnswer(book.id, word);
+  const prefix = Number(book.id) === 41 ? 'kana' : 'input';
+  if (expected.check(answer)) {
+    showToast(t(`${prefix}.correct`), 'success');
     await examAnswer(true);
   } else {
     vibratePenalty();
-    showToast(t('kana.wrong', { answer: expected }), 'error');
+    markExamWordFailed(word);
+    showToast(t(`${prefix}.wrong`, { answer: expected.expected }), 'error');
     await examAnswer(false);
   }
 };

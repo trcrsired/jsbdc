@@ -158,3 +158,8 @@ body{overscroll-behavior:none}
 @supports not (height: 100dvh){.scale-root{height:calc(100vh / var(--ui-scale,1))}}
 .scale-root .sheet{max-height:80%}
 .scale-root .toast{max-width:calc(100% - 32px)}
+
+/* ---------- Input-method practice books ---------- */
+.input-prompt__extra{color:var(--fg-soft);margin-top:10px;font-size:18px;line-height:1.5;letter-spacing:.02em}
+.detail-input-code{color:var(--fg);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.7;word-break:break-word;-webkit-user-select:text;user-select:text}
+.detail-key-mapping{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.8;word-break:break-word;-webkit-user-select:text;user-select:text}
