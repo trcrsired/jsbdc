@@ -119,7 +119,7 @@
 - **新华字典数据**：汉字拼音与简明释义整理自 **pwxcoo/chinese-xinhua**（<https://github.com/pwxcoo/chinese-xinhua>，MIT License）；部分多音字读音参考 ibus-table 拼音表。词库仅保留简明释义，缺失字（囱、啰、屎、铝）由本项目补充。
 - **五笔 86**：编码来自 Rime 五笔 86 词库（`rime/rime-wubi`，LGPLv3）；词条取自常用字表中的单字编码，接受该字在词库中的全部编码，规范答案取最长编码。
 - **五笔 98**：编码来自 **yanhuacuo/98wubi**（五笔小筑，<https://github.com/yanhuacuo/98wubi>，Apache License 2.0）；同样接受该字的全部单字编码，规范答案取最长编码。
-- **小鹤双拼**：编码规则来自 Rime 小鹤双拼方案（`double_pinyin_flypy`，<https://github.com/rime/rime-double-pinyin>，作者鹤 / 佛振）；由本项目按 `flypy.yaml` 规则推导全部拼音音节编码，拼音练习覆盖 413 个音节，汉字练习覆盖常用 3500 字及其全部读音。
+- **小鹤双拼**：编码规则来自 Rime 小鹤双拼方案（`double_pinyin_flypy`，<https://github.com/rime/rime-double-pinyin>，作者鹤 / 佛振）；由本项目按 `flypy.yaml` 规则推导全部拼音音节编码，拼音练习覆盖 23 个声母与 35 个韵母（只练声母 / 韵母，不收录完整音节），汉字练习覆盖常用 3500 字及其全部读音。
 - **空明码**：编码与键位来自 **miounet/rime-kmm-big**（<https://github.com/miounet/rime-kmm-big>）；上游仓库未提供明确的 LICENSE 文件（`kmm.LICENSE` 返回 404），如使用受限请以原权利人的许可为准。词条接受该字在词库中的全部大小写敏感编码，规范答案取词库中首次出现的可解码编码，详情中尽量解码为物理键位。
 - **English Bingji**：收录 26 个小写英文字母，每个字母的 Bingji 左手键 / 右手键由空明码方案推导（同一字母存在多个合法键位变体时均接受）；按普通键盘依次输入左手键和右手键，不检测同时按键，详情中列出左右手键位。
 - 上述输入法词库仅用于输入练习与语言学习；五笔、小鹤双拼、空明码等输入方案名称归各自作者所有。
