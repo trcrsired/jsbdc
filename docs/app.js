@@ -3862,7 +3862,18 @@ const renderReview = () => {
                 <span>${esc(t('review.know'))}</span>
               </button>`
             : state.reviewMode === 'next'
-              ? `<button type="button" class="review-choice review-choice--wide" data-action="${
+              ? `${
+                  state.inputResult === 'correct'
+                    ? `<button type="button" class="review-known-row" data-action="mark-known" ${
+                        state.busy ? 'disabled' : ''
+                      }>
+                      <span class="review-known-row__body">
+                        <span class="review-known-row__title">${esc(t('review.addKnown'))}</span>
+                        <span class="review-known-row__hint">${esc(t('review.markKnownHint'))}</span>
+                      </span>
+                    </button>`
+                    : ''
+                }<button type="button" class="review-choice review-choice--wide" data-action="${
                   state.inputResult ? 'input-next' : 'next'
                 }" ${
                   state.busy ? 'disabled' : ''
