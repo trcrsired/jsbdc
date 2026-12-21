@@ -1336,7 +1336,7 @@ const BOOK_NAMES = {
   103: { zh: '五笔 98', en: 'Wubi 98' },
   104: { zh: '小鹤双拼 · 拼音', en: 'Xiaohe Shuangpin · Pinyin' },
   105: { zh: '小鹤双拼 · 汉字', en: 'Xiaohe Shuangpin · Characters' },
-  106: { zh: 'English Bingji', en: 'English Bingji' },
+  106: { zh: '并击', en: 'Chord Type' },
   107: { zh: '空明码', en: 'Kongming Ma' },
   108: { zh: '自然码双拼 · 拼音', en: 'Ziranma Shuangpin · Pinyin' },
   109: { zh: '自然码双拼 · 汉字', en: 'Ziranma Shuangpin · Characters' },
