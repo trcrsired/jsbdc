@@ -1957,6 +1957,7 @@ const state = {
   completedRatio: 0,
   busy: false,
   reviewMode: 'ask',
+  inputResult: null,
   markKnown: false,
   entry: null,
   entryWord: null,
@@ -1970,6 +1971,7 @@ const state = {
     words: [],
     index: 0,
     revealed: false,
+    inputResult: null,
     results: {},
     busy: false,
   },
@@ -2597,6 +2599,7 @@ const updateTodayScore = async () => {
 const resetReviewState = () => {
   state.currentWord = state.queue[0] ?? null;
   state.reviewMode = 'ask';
+  state.inputResult = null;
   state.markKnown = false;
   state.entry = null;
   state.entryWord = null;
@@ -3014,6 +3017,7 @@ const loadBook = async (bookId, options = {}) => {
     state.completedRatio =
       state.currentBook.count > 0 ? (currentScore / state.currentBook.count) * 100 : 0;
     state.reviewMode = 'ask';
+    state.inputResult = null;
     state.markKnown = false;
     state.entry = null;
     state.entryWord = null;
@@ -3044,6 +3048,7 @@ const selectBook = async (bookId) => {
     words: [],
     index: 0,
     revealed: false,
+    inputResult: null,
     results: {},
     busy: false,
   };
@@ -3157,6 +3162,7 @@ const startExam = (bookId) => {
     words,
     index: 0,
     revealed: false,
+    inputResult: null,
     results: {},
     busy: false,
     startedAt: Date.now(),
@@ -3298,6 +3304,7 @@ const examAnswer = async (passed) => {
       results,
       index: exam.index + 1,
       revealed: false,
+      inputResult: null,
       dontKnow: false,
     };
     state.entry = null;
@@ -3321,6 +3328,7 @@ const retakeExam = () => {
     words: [],
     index: 0,
     revealed: false,
+    inputResult: null,
     results: {},
     busy: false,
   };
@@ -3344,6 +3352,7 @@ const quitExam = async () => {
     words: [],
     index: 0,
     revealed: false,
+    inputResult: null,
     results: {},
     busy: false,
     startedAt: 0,
@@ -3849,7 +3858,9 @@ const renderReview = () => {
                 <span>${esc(t('review.know'))}</span>
               </button>`
             : state.reviewMode === 'next'
-              ? `<button type="button" class="review-choice review-choice--wide" data-action="next" ${
+              ? `<button type="button" class="review-choice review-choice--wide" data-action="${
+                  state.inputResult ? 'input-next' : 'next'
+                }" ${
                   state.busy ? 'disabled' : ''
                 }>
                   <img src="${asset('assets/nav-next.webp')}" alt="" />
@@ -4467,7 +4478,14 @@ const renderExam = () => {
                   }><img src="${asset('assets/nav-yes.webp')}" alt="" /><span>${esc(
                     t('exam.know'),
                   )}</span></button>`
-                : exam.dontKnow
+                : typeof exam.inputResult === 'boolean'
+                  ? `<button type="button" class="review-choice review-choice--wide" data-action="exam-input-next" ${
+                      exam.busy ? 'disabled' : ''
+                    }>
+                      <img src="${asset('assets/nav-next.webp')}" alt="" />
+                      <span>${esc(t('review.next'))}</span>
+                    </button>`
+                  : exam.dontKnow
                   ? `<button type="button" class="review-choice review-choice--wide" data-action="exam-next" ${
                       exam.busy ? 'disabled' : ''
                     }>
@@ -5534,6 +5552,7 @@ const idleExam = () => ({
   words: [],
   index: 0,
   revealed: false,
+  inputResult: null,
   results: {},
   busy: false,
 });
@@ -5600,6 +5619,7 @@ const reloadAfterImport = async () => {
         book.count > 0 ? (currentScore / book.count) * 100 : 0;
       state.queue = readQueue(book.id).filter((word) => Boolean(words[word]));
       state.reviewMode = 'ask';
+      state.inputResult = null;
       state.markKnown = false;
       state.entry = null;
       state.entryWord = null;
@@ -5892,14 +5912,18 @@ const handleKanaSubmit = async () => {
   }
   speakInputAnswer(book.id, word);
   const prefix = Number(book.id) === 41 ? 'kana' : 'input';
-  if (expected.check(answer)) {
+  const correct = expected.check(answer);
+  if (correct) {
     showToast(t(`${prefix}.correct`), 'success');
-    await rememberWord();
   } else {
     vibratePenalty();
     showToast(t(`${prefix}.wrong`, { answer: expected.expected }), 'error');
-    await forgetWord();
   }
+  state.inputResult = correct ? 'correct' : 'wrong';
+  state.reviewMode = 'next';
+  void ensureEntry(word, currentLanguage(word));
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
 };
 
 const handleExamKanaSubmit = async () => {
@@ -5917,15 +5941,18 @@ const handleExamKanaSubmit = async () => {
   }
   speakInputAnswer(book.id, word);
   const prefix = Number(book.id) === 41 ? 'kana' : 'input';
-  if (expected.check(answer)) {
+  const correct = expected.check(answer);
+  if (correct) {
     showToast(t(`${prefix}.correct`), 'success');
-    await examAnswer(true);
   } else {
     vibratePenalty();
     markExamWordFailed(word);
     showToast(t(`${prefix}.wrong`, { answer: expected.expected }), 'error');
-    await examAnswer(false);
   }
+  state.exam = { ...state.exam, revealed: true, inputResult: correct };
+  void ensureEntry(word, currentLanguage(word));
+  render();
+  $('#view')?.scrollTo({ top: 0, behavior: 'auto' });
 };
 
 const handleAction = (action, element, event) => {
@@ -5999,6 +6026,16 @@ const handleAction = (action, element, event) => {
     case 'next':
       void forgetWord();
       break;
+    case 'input-next': {
+      const correct = state.inputResult === 'correct';
+      state.inputResult = null;
+      if (correct) {
+        void rememberWord();
+      } else {
+        void forgetWord();
+      }
+      break;
+    }
     case 'wrong':
       vibratePenalty();
       void forgetWord();
@@ -6056,6 +6093,9 @@ const handleAction = (action, element, event) => {
     case 'exam-next':
       markExamWordFailed(state.exam.words[state.exam.index]);
       void examAnswer(false);
+      break;
+    case 'exam-input-next':
+      void examAnswer(state.exam.inputResult === true);
       break;
     case 'exam-wrong':
       vibratePenalty();
