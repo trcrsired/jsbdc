@@ -76,7 +76,7 @@ const kanaAnswerVariants = (romaji) => {
   return variants;
 };
 
-const INPUT_BOOK_IDS = new Set([41, 102, 103, 104, 105, 106, 107]);
+const INPUT_BOOK_IDS = new Set([41, 102, 103, 104, 105, 106, 107, 108, 109]);
 const isInputBook = (bookId) => INPUT_BOOK_IDS.has(Number(bookId));
 const inputBookKind = (bookId) => {
   switch (Number(bookId)) {
@@ -90,6 +90,8 @@ const inputBookKind = (bookId) => {
     case 103:
     case 104:
     case 105:
+    case 108:
+    case 109:
       return 'code';
     default:
       return null;
@@ -245,7 +247,7 @@ const speakInputAnswer = (bookId, word) => {
     speakWord(word, 'ja');
     return;
   }
-  if (id === 104) {
+  if (id === 104 || id === 108) {
     const example = inputEntryFor(word)?.ex;
     if (example) speakWord(example, 'zh');
     return;
@@ -1336,6 +1338,8 @@ const BOOK_NAMES = {
   105: { zh: '小鹤双拼 · 汉字', en: 'Xiaohe Shuangpin · Characters' },
   106: { zh: 'English Bingji', en: 'English Bingji' },
   107: { zh: '空明码', en: 'Kongming Ma' },
+  108: { zh: '自然码双拼 · 拼音', en: 'Ziranma Shuangpin · Pinyin' },
+  109: { zh: '自然码双拼 · 汉字', en: 'Ziranma Shuangpin · Characters' },
 };
 
 const t = (key, params) => {
