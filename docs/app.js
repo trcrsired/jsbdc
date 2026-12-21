@@ -594,9 +594,9 @@ const STRINGS = {
     'input.codePrompt': '输入编码',
     'input.codeHint': '按回车检查。',
     'input.codePlaceholder': '编码',
-    'input.chordPrompt': '输入 Bingji 键位',
-    'input.chordHint': '按字母顺序依次输入每个字母对应的键位，再按回车检查。',
-    'input.chordPlaceholder': '键位序列',
+    'input.chordPrompt': '输入左手键和右手键',
+    'input.chordHint': '依次输入该字母对应的左手键和右手键，再按回车检查。',
+    'input.chordPlaceholder': '左手键 + 右手键',
     'input.check': '检查',
     'input.correct': '正确！',
     'input.wrong': '错误！编码：{answer}',
@@ -979,9 +979,9 @@ const STRINGS = {
     'input.codePrompt': 'Type the code',
     'input.codeHint': 'Press Enter to check.',
     'input.codePlaceholder': 'code',
-    'input.chordPrompt': 'Type the Bingji chords',
-    'input.chordHint': 'Type the chord keys for each letter in order, then press Enter to check.',
-    'input.chordPlaceholder': 'chord keys',
+    'input.chordPrompt': 'Type the left- and right-hand keys',
+    'input.chordHint': 'Type the left-hand and right-hand keys for this letter, then press Enter to check.',
+    'input.chordPlaceholder': 'left-hand + right-hand keys',
     'input.check': 'Check',
     'input.correct': 'Right!',
     'input.wrong': 'Wrong! Code: {answer}',
@@ -5147,7 +5147,7 @@ const renderAbout = () => `
       <div class="about-fact"><span class="about-fact__value">${
         state.books.length || 33
       }</span><span class="about-fact__label">${esc(t('about.books'))}</span></div>
-      <div class="about-fact"><span class="about-fact__value">54,310</span><span class="about-fact__label">${esc(
+      <div class="about-fact"><span class="about-fact__value">54,331</span><span class="about-fact__label">${esc(
         t('about.entries'),
       )}</span></div>
       <div class="about-fact"><span class="about-fact__value">${esc(
