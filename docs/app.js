@@ -209,6 +209,15 @@ const renderInputPractice = (bookId, word, options = {}) => {
     <form class="kana-form" id="${exam ? 'examKanaForm' : 'kanaForm'}" data-role="kana-form"${
       exam ? ' data-mode="exam"' : ''
     } autocomplete="off">
+      <button
+        type="button"
+        class="input-not-known"
+        data-action="${exam ? 'exam-dont-know' : 'dont-know'}"
+        ${disabled}
+      >
+        <img src="${asset('assets/nav-no.webp')}" alt="" />
+        <span>${esc(t(exam ? 'exam.dontKnow' : 'review.dontKnow'))}</span>
+      </button>
       <input
         type="text"
         class="kana-input"
@@ -4394,6 +4403,7 @@ const renderExam = () => {
       (exam.startedAt || Date.now()) + (exam.timeLimitMs || 0) - Date.now(),
     );
     const inputExam = isInputBook(book.id);
+    const inputAsking = inputExam && !exam.revealed;
     return `
       <div class="review-page exam-running">
         ${pageHeader(t('exam.title'), bookName(book), true, 'exam-back')}
@@ -4418,7 +4428,7 @@ const renderExam = () => {
                   language,
                 )}">${esc(word)}</h1>
                 ${
-                  inputExam || !exam.revealed
+                  !exam.revealed
                     ? ''
                     : `<button type="button" class="speaker-button" data-action="play-word" aria-label="${esc(
                         t('review.play'),
@@ -4430,7 +4440,7 @@ const renderExam = () => {
                 }
               </div>
               ${
-                inputExam
+                inputAsking
                   ? renderInputPractice(book.id, word, { exam: true, busy: exam.busy })
                   : exam.revealed
                     ? renderDetails(state.entry, state.entryLoading, language)
@@ -4442,9 +4452,9 @@ const renderExam = () => {
             </div>
           </div>
         </div>
-        <div class="review-actions exam-actions${inputExam ? ' review-actions--empty' : ''}">
+        <div class="review-actions exam-actions${inputAsking ? ' review-actions--empty' : ''}">
           ${
-            inputExam
+            inputAsking
               ? ''
               : !exam.revealed
                 ? `<button type="button" class="review-choice" data-action="exam-dont-know" ${
