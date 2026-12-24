@@ -78,6 +78,12 @@ const kanaAnswerVariants = (romaji) => {
 
 const INPUT_BOOK_IDS = new Set([41, 102, 103, 104, 105, 106, 107, 108, 109]);
 const isInputBook = (bookId) => INPUT_BOOK_IDS.has(Number(bookId));
+// Input-method books share characters/letters but not answers, so each input
+// book gets its own progress (and backup/failed-word) namespace. Normal books
+// keep sharing progress by word.
+const scopedRecordKey = (bookId, word) =>
+  isInputBook(bookId) ? `input:${Number(bookId)}:${word}` : word;
+const recordKey = (record) => record?.key || record?.english || '';
 const inputBookKind = (bookId) => {
   switch (Number(bookId)) {
     case 41:
@@ -1364,11 +1370,28 @@ let dbPromise = null;
 const openDb = () => {
   if (dbPromise) return dbPromise;
   dbPromise = new Promise((resolve, reject) => {
-    const request = indexedDB.open('jsbdc', 1);
+    const request = indexedDB.open('jsbdc', 2);
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains('userWords')) {
-        db.createObjectStore('userWords', { keyPath: 'english' });
+        db.createObjectStore('userWords', { keyPath: 'key' });
+      } else {
+        const store = request.transaction.objectStore('userWords');
+        if (store.keyPath !== 'key') {
+          // Version 1 used english as the primary key. Migrate existing
+          // global records to key = english so normal books keep them.
+          const getAll = store.getAll();
+          getAll.onsuccess = () => {
+            const rows = getAll.result || [];
+            db.deleteObjectStore('userWords');
+            const upgraded = db.createObjectStore('userWords', { keyPath: 'key' });
+            for (const row of rows) {
+              const key =
+                typeof row.key === 'string' && row.key ? row.key : row.english;
+              if (key) upgraded.put({ ...row, key });
+            }
+          };
+        }
       }
       if (!db.objectStoreNames.contains('scores')) {
         db.createObjectStore('scores', { keyPath: 'id' });
@@ -2417,10 +2440,10 @@ const writeKnownBackups = (backups) => {
   }
 };
 
-const saveKnownBackup = (word, record) => {
+const saveKnownBackup = (key, record) => {
   const backups = readKnownBackups();
-  if (backups[word]) return;
-  backups[word] = {
+  if (backups[key]) return;
+  backups[key] = {
     rememberLevel: record.rememberLevel,
     rememberTimes: record.rememberTimes,
     startRememberingAt: record.startRememberingAt,
@@ -2432,10 +2455,10 @@ const saveKnownBackup = (word, record) => {
   writeKnownBackups(backups);
 };
 
-const removeKnownBackup = (word) => {
+const removeKnownBackup = (key) => {
   const backups = readKnownBackups();
-  if (!backups[word]) return;
-  delete backups[word];
+  if (!backups[key]) return;
+  delete backups[key];
   writeKnownBackups(backups);
 };
 
@@ -2464,13 +2487,27 @@ const writeFailedWords = (records) => {
   }
 };
 
-const failedWordList = () =>
-  Object.values(readFailedWords())
-    .sort((left, right) => (right.failedAt || 0) - (left.failedAt || 0))
-    .map((record) => record.word)
-    .filter(Boolean);
+const failedWordStorageKey = (bookId, word) =>
+  isInputBook(bookId) ? `input:${Number(bookId)}:${word}` : word;
 
-const createRecord = (english, now = Date.now()) => ({
+const failedWordRecords = () => {
+  const byWord = new Map();
+  for (const record of Object.values(readFailedWords())) {
+    if (!record || !record.word) continue;
+    const previous = byWord.get(record.word);
+    if (!previous || (record.failedAt || 0) > (previous.failedAt || 0)) {
+      byWord.set(record.word, record);
+    }
+  }
+  return [...byWord.values()].sort(
+    (left, right) => (right.failedAt || 0) - (left.failedAt || 0),
+  );
+};
+
+const failedWordList = () => failedWordRecords().map((record) => record.word);
+
+const createRecord = (english, now = Date.now(), key = english) => ({
+  key,
   english,
   rememberLevel: 0,
   rememberTimes: 0,
@@ -2851,7 +2888,7 @@ const completeRememberWord = async () => {
     state.retryRounds.delete(record.english);
 
     if (record.rememberLevel !== ACHIEVEMENT_LEVEL) {
-      saveKnownBackup(word, record);
+      saveKnownBackup(recordKey(record), record);
     }
 
     if (!record.isInTheWordBook) {
@@ -2880,10 +2917,12 @@ const completeRememberWord = async () => {
 
 const restoreKnownWord = async (word) => {
   if (!word || state.busy) return;
-  const backup = readKnownBackups()[word];
+  const current = state.words[word];
+  const backupKey = recordKey(current);
+  const backup = readKnownBackups()[backupKey];
   if (!backup) return;
-  if (state.words[word]?.rememberLevel !== ACHIEVEMENT_LEVEL) {
-    removeKnownBackup(word);
+  if (current?.rememberLevel !== ACHIEVEMENT_LEVEL) {
+    removeKnownBackup(backupKey);
     render();
     return;
   }
@@ -2896,10 +2935,10 @@ const restoreKnownWord = async (word) => {
   if (!confirmed) return;
   state.busy = true;
   try {
-    const record = { ...backup, english: word };
+    const record = { ...backup, key: backupKey, english: word };
     await storePut('userWords', record);
     state.words = { ...state.words, [word]: record };
-    removeKnownBackup(word);
+    removeKnownBackup(backupKey);
     state.details = null;
     await updateTodayScore();
     await ensureQueue();
@@ -2970,25 +3009,23 @@ const loadBook = async (bookId, options = {}) => {
   render();
 
   try {
-    const failedRecords = book.failedBook ? readFailedWords() : null;
+    const failedRecords = book.failedBook ? failedWordRecords() : null;
     const relation = book.failedBook
-      ? Object.values(failedRecords)
-          .sort((left, right) => (right.failedAt || 0) - (left.failedAt || 0))
-          .map((record) => record.word)
-          .filter(Boolean)
+      ? failedRecords.map((record) => record.word)
       : await loadRelation(bookId);
     const bookEntries = book.failedBook
-      ? Object.values(failedRecords)
+      ? failedRecords
           .filter((record) => record.entry)
           .map((record) => [record.word, record.entry])
       : book.dictionary
         ? await fetchJson(`data/dictionary/${book.dictionary}.json`)
         : null;
-    const existing = await storeBulkGet('userWords', relation);
+    const keys = relation.map((word) => scopedRecordKey(bookId, word));
+    const existing = await storeBulkGet('userWords', keys);
     const now = Date.now();
     const words = {};
     relation.forEach((word, index) => {
-      words[word] = existing[index] ?? createRecord(word, now);
+      words[word] = existing[index] ?? createRecord(word, now, keys[index]);
     });
 
     const currentScore = computeCurrentScore(words);
@@ -3003,7 +3040,7 @@ const loadBook = async (bookId, options = {}) => {
         : null;
     state.wordLanguages = book.failedBook
       ? new Map(
-          Object.values(failedRecords).map((record) => [
+          failedRecords.map((record) => [
             record.word,
             record.language || 'en',
           ]),
@@ -3066,7 +3103,9 @@ const loadBookDetails = async () => {
   render();
   try {
     const allRecords = await storeGetAll('userWords');
-    const recordMap = new Map(allRecords.map((record) => [record.english, record]));
+    const recordMap = new Map(
+      allRecords.filter(Boolean).map((record) => [recordKey(record), record]),
+    );
     const relations = await Promise.all(
       state.books.map(async (book) => {
         try {
@@ -3082,7 +3121,7 @@ const loadBookDetails = async () => {
       let learningCount = 0;
       let learnedCount = 0;
       for (const word of relations[index]) {
-        const record = recordMap.get(word);
+        const record = recordMap.get(scopedRecordKey(book.id, word));
         if (!record) continue;
         if (record.isInTheWordBook && record.rememberLevel !== ACHIEVEMENT_LEVEL) {
           learningCount += 1;
@@ -3214,8 +3253,9 @@ const addFailedWordToBook = async (word, context) => {
   const { bookId, language, entry: snapshot } = context;
   const entry = snapshot ?? (await failedEntryFor(word, language));
   const stored = readFailedWords();
-  const existing = stored[word];
-  stored[word] = {
+  const key = failedWordStorageKey(bookId, word);
+  const existing = stored[key];
+  stored[key] = {
     word,
     bookId,
     language,
@@ -4053,7 +4093,7 @@ const renderWordPreview = () => {
   const language = currentLanguage(record.english);
   const knownBackup =
     record.rememberLevel === ACHIEVEMENT_LEVEL
-      ? readKnownBackups()[record.english]
+      ? readKnownBackups()[recordKey(record)]
       : null;
   const list = state.previewList;
   const index =
@@ -4376,7 +4416,7 @@ const renderAchievement = () => {
                       <span class="word-list__level">${word.rememberLevel}</span>
                     </button>
                     ${
-                      knownBackups[word.english] && word.rememberLevel === ACHIEVEMENT_LEVEL
+                      knownBackups[recordKey(word)] && word.rememberLevel === ACHIEVEMENT_LEVEL
                         ? `<button type="button" class="word-list__restore" data-action="restore-known" data-word="${esc(
                             word.english,
                           )}" aria-label="${esc(
@@ -5524,6 +5564,9 @@ const importNumber = (value, fallback) => {
 
 const normalizeImportedWord = (value) => {
   if (!value || typeof value.english !== 'string' || !value.english.trim()) return null;
+  const english = value.english.trim();
+  const key =
+    typeof value.key === 'string' && value.key.trim() ? value.key.trim() : english;
   const level = Math.max(
     0,
     Math.min(ACHIEVEMENT_LEVEL, Math.floor(importNumber(value.rememberLevel, 0))),
@@ -5531,7 +5574,8 @@ const normalizeImportedWord = (value) => {
   const inBook =
     typeof value.isInTheWordBook === 'boolean' ? value.isInTheWordBook : level > 0;
   return {
-    english: value.english.trim(),
+    key,
+    english,
     rememberLevel: level,
     rememberTimes: Math.max(0, Math.floor(importNumber(value.rememberTimes, 0))),
     startRememberingAt: importNumber(value.startRememberingAt, Date.now()),
@@ -5617,11 +5661,12 @@ const reloadAfterImport = async () => {
     if (state.currentBook?.id === book.id && state.wordOrder.length > 0) {
       // 同一本书：复用已加载的词表，只重新读取学习记录，避免二次网络请求。
       const relation = state.wordOrder;
-      const existing = await storeBulkGet('userWords', relation);
+      const keys = relation.map((word) => scopedRecordKey(book.id, word));
+      const existing = await storeBulkGet('userWords', keys);
       const now = Date.now();
       const words = {};
       relation.forEach((word, index) => {
-        words[word] = existing[index] ?? createRecord(word, now);
+        words[word] = existing[index] ?? createRecord(word, now, keys[index]);
       });
       state.currentBook = book;
       state.words = words;
@@ -5695,6 +5740,7 @@ const mergeWordRecord = (current, imported) => {
   const base = preferImported ? imported : current;
   return {
     ...base,
+    key: base.key || base.english,
     english: base.english,
     rememberLevel: Math.max(current.rememberLevel, imported.rememberLevel),
     rememberTimes: Math.max(current.rememberTimes, imported.rememberTimes),
@@ -5716,11 +5762,12 @@ const mergeWordRecord = (current, imported) => {
 const mergeWordCollections = (current, imported) => {
   const map = new Map();
   for (const record of current) {
-    if (record) map.set(record.english, record);
+    if (record) map.set(recordKey(record), record);
   }
   for (const record of imported) {
     if (!record) continue;
-    map.set(record.english, mergeWordRecord(map.get(record.english), record));
+    const key = recordKey(record);
+    map.set(key, mergeWordRecord(map.get(key), record));
   }
   return [...map.values()];
 };
